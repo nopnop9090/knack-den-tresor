@@ -1,0 +1,32 @@
+
+
+·
+
+Zahl der möglichen Ebenenwechsel in der Ebene DECKBLATT
+4
+9
+Dauer der An/Abbauzeit in Tagen
+364
+1274
+Dauer der Brachzeit in Tagen
+92
+317
+Lagerkapazität in den Plantagenstädten (Anbau)
+10000
+85000
+Lagerkapazität in den Plantagenstädten (Abbau)
+50000
+250000
+Ereignishäufigkeit
+6
+16
+Zeitraum der angeboten Termingeschäfte in Monaten
+6
+11
+Sabotagehäufigkeit vor Ausschluß einer Auktionstadt
+2
+7
+Mengenindex für die Berechnung der Erntemenge
+0.8
+1.3
+tresor.rsc'Ü'berblick der eingestellten Werte'E'ingestellte Werte abspeichernParameter:MINMAXParameter auswählen'A'USGANGMIN: MAX: Eingestellt: KLICK oder RETURN

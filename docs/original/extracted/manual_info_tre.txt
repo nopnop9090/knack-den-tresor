@@ -1,0 +1,180 @@
+
+
+
+
+Knack den Tresor
+Ein Public Domain Strategiespiel (Version 1.8) von
+Andreas Langmaack
+Asseburgstr. 17
+3000 Hannover 91
+Allgemeine Informationen:
+Zu dem Spiel gehören folgende Dateien
+- TRESOR.PRG
+- INFO_TRE.PRG und ab Version 1.8 -RSC_TRE.PRG
+- BILDER\ALL_STAR.DAT
+- BILDER\BANK.PIC
+- BILDER\DECKBLAT.PIC
+- BILDER\MARKT.PIC
+- BILDER\PLANTAGE.PIC
+- BILDER\REISEN.PIC
+- BILDER\STRING1.PIC
+- BILDER\STRING2.PIC
+- BILDER\TRANSPOR.PIC
+- BILDER\UEBERBLI.PIC
+- BILDER\ZENTRALE.PIC
+- BILDER\REBELLEN.PIC
+Die Dateien *.DAT und *.PIC müssen in dem Ordner BILDER bleiben.
+Dieses Spiel ist eine Public Domain Software. Jede kommerzielle
+Nutzung des Spieles, sowie Teile des Source-Listings sind verboten.
+Klick oder Return
+Das Source-Listing erhält man nach Einsendung von 30 DM an folgende
+Adresse.
+Bitte schickt es per Brief an:
+A. Langmaack
+Asseburgstr. 17
+3000 Hannover 91,
+oder überweist es auf das Postgirokonto mit der
+Kontonr.: 2090 45-206
+Postgiroamt Hamburg
+Blz.: 200 100 20
+Der Preis ist für ein Public Domain Programm ziemlich hoch.
+Aber mit dem Listing erhält man auch viele allgemeingültige
+Proceduren, wie zum Beispiel Maus- und Tastatur-Abfrage, Mausfelder
+Deklaration, Buttons, Dialogboxen, Rechner und Zahlenbox, sowie eine
+Beschreibung dieser Proceduren und des Spieles. Dazu wird dieses
+Listing auf einer BASF-Diskette verschickt. Zusendung von Updates
+sind selbstverständlich.
+Sollte Ihr kein Interesse an einem Source-Listing haben, aber das
+Spiel gefällt euch und Ihr erkennt wieviel Arbeit in diesem Spiel
+steckt, dann würde ich mich über eine kleine Spende in Höhe von 10 DM
+sehr freuen.
+
+Viel Spaß beim Spielen!!!
+Gleich kommen noch einige Hinweise zum Spiel.
+Klick oder Return
+Ziel des Spieles 'Knack den Tresor':
+Es geht darum 40 Orginal-Bilder zu ersteigern und diese auf einer
+Ausstellung zu zeigen. Der Austellungsort wird vom Computer be-
+stimmt und kann während des Spieles wechseln. Man kann in der Ebene
+GALERIE mit dem Button 'Transport' die Bilder in die betreffende Aus-
+stellungsstadt schicken. Gewonnen hat derjenige Spieler, der dies zu-
+erst schafft, oder das Jahr 1980 (Start bei 1960) erreicht ist.
+Auktion- und Ausstellungsstädte sind New York, London, Paris, Mexiko,
+Sydney und Tokio. Alle anderen Städte sind Plantagenstädte.
+Um das nötige Geld zu bekommen muß man Plantagen kaufen und diese
+dann bestellen. Vor Beginn des Spieles erhält jeder der Spieler eine
+Plantage, eine gewisse Anzahl von Aktien, eventuell auch ein paar
+Orginal-Bilder und Bargeld. Dies wird vom Computer zufällig bestimmt.
+
+Alle Buttons die durch Mausklick aktiviert werden können, invertieren
+beim Mauspositionieren. Man kann mit der Maus oder über Tastatur die
+jeweiligen Buttons aktivieren. Dies gilt auch für die Dialogboxen.
+Die Pfeiltasten und Return (bzw. Enter) ersetzen Mauspositionierung
+und Mausklick.
+
+Besonders gute Spieler können am Schluß des Spieles in eine Bestenliste
+kommen. Es wird dann auch gefragt ob man diese Liste löschen möchte.
+
+Zum Schluß noch einige Hinweise in Stichworten.
+Klick oder Return
+Reisen:
+Reiseziel anklicken oder mit Pfeiltasten und Return reisen.
+Auktion:
+Solange der Halbkreis nicht weiß ist kann geboten werden.
+Spielerauswahl durch Klick auf das Pfeilfeld oder ensprechender
+Taste. Gebot über Return oder Mausklick auf Spielernamen.
+Galerie:
+Befinden sich Orginal und Fälschung in der selben Stadt, können
+nur Beide zusammen verkauft werden. Transportiert werden nur Orginale.
+Sammlung:
+Letzter Kauf wird graphisch angezeit (Pfeil).
+Plantage:
+Felder 1-4 Pflanzenanbau, 5+6 Bodenschätze. An/Abbau anklicken dann
+die Nummer der Pflanze/Bodenschatz dann die Feldnummer anklicken.
+Bei Landreform entsprechenden Button aktivieren dann die Feldnummer.
+Transport:
+Von Richmond, Atlanta und Houston Transport nur nach New York möglich.
+Es kann nur der Exportanteil verschickt werden (gilt für alle Städte).
+Zentrale:
+Frachter wird mit Kauf der Plantage geliefert. Tanker muß gekauft
+werden. Es gibt jeweils nur ein Schiff für jede Plantage. Frachtzeiten
+zwischen den Auktionsstädten null Tage. Andere siehe Fahrzeiten.
+Markt:
+Gesamternte teilt sich auf in Innland und Export. In den Plantagen-
+Klick oder Return
+städten kann alles verkauft werden. Verkaufspreise sind unterschiedlich
+(Auktions-, Plantagenstadt, Termingeschäft).
+Bank:
+Maximale Aktienanzahl ist 600.000, maximaler Kredit ist 2,000,000 DM.
+Überweisung und Kredit werden am Jahresende abgezogen.
+Übersicht:
+Anzeige der Dauer von An/Abbau und der Dauer der Brachzeit (Reform).
+Normalerweise 1 Jahr Anbau dann 6 Jahre Brache. Hierzu siehe Button
+Ertrags- und Reforminformation. Für Abbau gilt das gleiche wie für
+Anbau nur ist keine Brachzeit erforderlich. Die in Transport und Markt
+angesprochene Aufteilung von Export und Innland ist in Statistik 2
+aufgeführt. Achte auch auf den Importanteil der Auktionsstädte (wichtig
+für Termingeschäfte).
+Rebellion:
+Hin und wieder kommt es zu Rebellionen in den Plantagenstädten. Dann
+wird die Plantage von Rebellen beschossen. Der Eigentümer muß die
+Plantage verteidigen. Schafft er es nicht, steht die Plantage wieder
+zum Kauf (was passiert wenn ein Geschoß ein Erdölfeld trifft?!?).
+Funktionstasten:
+Taste F1 zeigt die Belegung der Funktionstasten. Und eine Info über
+den Rechner.
+Rechner:
+Aktivierungsmöglichkeiten siehe F1. Aktivierung über Taste Help oder
+Mausklick rechts oben (639,0). Verschieben des Rechners über Pfeil-
+Klick oder Return
+tasten oder gedrückte Maustaste im Feld links oben (beim Rechner).
+Frachtroute und Orginal-Bilder:
+Als Zusatzhilfen können die Anzeigen der Frachtrouten und der Orginal-
+Bilder über die Funtionstasten F9 und F10, bzw. mit der Maus links
+oben (0,0) in der Deckblatt-Ebene aktiviert werden.
+Ereignisse:
+Alle Ereignisse werden zufällig vom Computer bestimmt. Mögliche
+Ereignisse siehe Überblick Statistik 1.
+Allgemeines:
+Es kann mit rechter oder linker Maustaste geklickt werden (auch bei den
+Dialogboxen). Spiel über Tastatur: Aktivierter Button wird umrandet.
+Der über Return zuerst aktivierbare Button (also ohne Bedienung der
+Pfeiltasten), ist in der Regel der AUSGANG-Button.
+
+Einseitige Laufwerke:
+Vor Beginn des Spieles wird nach der Laufwerkart gefragt. Bei Benutzung
+von einseitigen Laufwerken können die Dateien aufgeteilt werden.
+Es müssen folgende Dateien auf einer Diskette sein:
+Im BILDER-Ordner: BANK.PIC, DECKBLAT.PIC, MARKT.PIC, PLANTAGE.PIC,
+REISEN.PIC, TRANSPOR.PIC, UEBERBLI.PIC, REBELLEN.PIC.
+Im BILDER-Ordner: STRING1.PIC, STRING2.PIC, ZENTRALE.PIC, ALL_STAR.DAT.
+Die beiden Programme können Sie auf irgendeine Disketten mit drauf
+kopieren.
+
+Klick oder Return
+Nachtrag:
+Die oben aufgeführten Erläuterungen gehören zur Version 1.5, 1.6 und
+1.7. Die neue Version 1.8 bringt neben einiger Dialogabwicklungs-
+verbesserungen (siehe besonders das OK-Feld in den OK-Ebenen und die
+erweiterte Zahlenbox), auch ein paar Neuerungen bzw. Erweiterungen.
+Hier nun die Beschreibung der Erweiterungen:
+In den Testspielen hat sich das Reparieren der Schiffe (erst von der
+TRANSPORT-Ebene in die ZENTRALE-Ebene und zurück) als umständlich
+und lästig erwiesen. Es wird deshalb nach dem Kauf einer Plantage
+(bzw. nach dem Verlosen am Anfang) gefragt, ob die Schiffe selbst-
+ständig gewartet werden sollen. Der Schiffszustand beträgt dann immer
+100%. Es sind dann aber 10% höhere Kosten zu tragen. Schiffszustand und
+-kapazität werden jetzt rechts oben in der TRANSPORT-Ebene angezeigt.
+
+Da scheinbar kein gutes Wirtschaftstpiel ohne Sabotage auskommt, habe
+auch ich diese Möglichkeit geschaffen. Man kann eine Rebellion selbst
+anzetteln. Man muß zur betreffenden Plantagenstadt fahren und dort die
+PLANTAGE-Ebene aktivieren. Es kann aber nur einmal im Jahr sabotiert
+werden. Außerdem sollte man auf seinen Ruf achten!
+
+Mit dem Programm RSC_TRE.PRG kann man entscheidende Spielparameter
+variieren, sodaß die Spielschwierigkeit verringert bzw. erhöht werden
+kann. Einen Einfluß auf die Bestenliste hat dies allerdings nicht.
+
+AUSDRUCK DES TEXTES MIT RECHTER MAUSTASTE KLICK sonst Return.
+ Bitte die Diskette|mit dem BILDER-Ordner|(STRING2.PIC) einlegen.|   OK   bilder\string2.picPower onBitte den Seitenanfang|direkt über den|Druckerkopf einstellen.|

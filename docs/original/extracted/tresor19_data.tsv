@@ -1,0 +1,2751 @@
+idx	offset_in_file	text
+0	0x29aec	
+1	0x29aed	
+2	0x29aee	ⁿ
+3	0x29b82	8
+4	0x29b84	8
+5	0x29b86	10
+6	0x29b89	16
+7	0x29b8c	9
+8	0x29b8e	14
+9	0x29b91	4
+10	0x29b93	5
+11	0x29b95	7
+12	0x29b97	546
+13	0x29b9b	182
+14	0x29b9f	85000
+15	0x29ba5	250000
+16	0x29bac	8
+17	0x29bae	11
+18	0x29bb1	3
+19	0x29bb3	1
+20	0x29bb5	414
+21	0x29bb9	34
+22	0x29bbc	192
+23	0x29bc0	62
+24	0x29bc3	414
+25	0x29bc7	124
+26	0x29bcb	192
+27	0x29bcf	62
+28	0x29bd2	414
+29	0x29bd6	214
+30	0x29bda	192
+31	0x29bde	62
+32	0x29be1	414
+33	0x29be5	304
+34	0x29be9	192
+35	0x29bed	72
+36	0x29bf0	264
+37	0x29bf4	304
+38	0x29bf8	122
+39	0x29bfc	72
+40	0x29bff	124
+41	0x29c03	304
+42	0x29c07	112
+43	0x29c0b	72
+44	0x29c0e	22
+45	0x29c11	302
+46	0x29c15	76
+47	0x29c18	76
+48	0x29c1b	134
+49	0x29c1f	133
+50	0x29c23	70
+51	0x29c26	283
+52	0x29c2a	108
+53	0x29c2e	54
+54	0x29c31	294
+55	0x29c35	131
+56	0x29c39	46
+57	0x29c3c	36
+58	0x29c3f	181
+59	0x29c43	54
+60	0x29c46	499
+61	0x29c4a	325
+62	0x29c4e	54
+63	0x29c51	496
+64	0x29c55	137
+65	0x29c59	46
+66	0x29c5c	426
+67	0x29c60	178
+68	0x29c64	70
+69	0x29c67	406
+70	0x29c6b	248
+71	0x29c6f	62
+72	0x29c72	456
+73	0x29c76	285
+74	0x29c7a	70
+75	0x29c7d	291
+76	0x29c81	218
+77	0x29c85	46
+78	0x29c88	213
+79	0x29c8c	237
+80	0x29c90	46
+81	0x29c93	185
+82	0x29c97	306
+83	0x29c9b	118
+84	0x29c9f	199
+85	0x29ca3	271
+86	0x29ca7	70
+87	0x29caa	96
+88	0x29cad	256
+89	0x29cb1	54
+90	0x29cb4	66
+91	0x29cb7	223
+92	0x29cbb	78
+93	0x29cbe	124
+94	0x29cc2	156
+95	0x29cc6	70
+96	0x29cc9	105
+97	0x29ccd	179
+98	0x29cd1	62
+99	0x29cd4	36
+100	0x29cd7	151
+101	0x29cdb	62
+102	0x29cde	20
+103	0x29ce1	357
+104	0x29ce5	170
+105	0x29ce9	25
+106	0x29cec	20
+107	0x29cef	313
+108	0x29cf3	170
+109	0x29cf7	22
+110	0x29cfa	457
+111	0x29cfe	313
+112	0x29d02	152
+113	0x29d06	22
+114	0x29d09	457
+115	0x29d0d	357
+116	0x29d11	152
+117	0x29d15	22
+118	0x29d18	322
+119	0x29d1c	56
+120	0x29d1f	280
+121	0x29d23	16
+122	0x29d26	238
+123	0x29d2a	16
+124	0x29d2d	178
+125	0x29d31	36
+126	0x29d34	120
+127	0x29d38	36
+128	0x29d3b	8
+129	0x29d3d	5
+130	0x29d3f	20
+131	0x29d42	45
+132	0x29d45	5
+133	0x29d47	12
+134	0x29d4a	145
+135	0x29d4e	40
+136	0x29d51	5
+137	0x29d53	10
+138	0x29d56	30
+139	0x29d59	205
+140	0x29d5d	7
+141	0x29d5f	7
+142	0x29d61	240
+143	0x29d65	160
+144	0x29d69	5
+145	0x29d6b	5
+146	0x29d6d	520
+147	0x29d71	55
+148	0x29d74	6
+149	0x29d76	5
+150	0x29d78	510
+151	0x29d7c	185
+152	0x29d80	Aktien steigen
+153	0x29d8f	Aktien fallen
+154	0x29d9d	Geld entwendet
+155	0x29dac	Bild geschenkt
+156	0x29dbb	Aktien geschenkt
+157	0x29dcc	Preise steigen
+158	0x29ddb	Preise fallen
+159	0x29de9	Lottogewinn
+160	0x29df5	Bild gestohlen
+161	0x29e04	Reise verzögert
+162	0x29e14	Lagerhausbrand
+163	0x29e23	Naturkatastrophe
+164	0x29e34	Plantagen vernichtet
+165	0x29e49	LKW Reperatur
+166	0x29e57	Tanker gesunken
+167	0x29e67	Schiffe beschädigt
+168	0x29e7a	Ladung verloren
+169	0x29e8a	Vollständige Klassen
+170	0x29e9f	160
+171	0x29ea3	Klasse Langmaack vollständig
+172	0x29ec0	40
+173	0x29ec3	Bilder in Ausstellungsstadt
+174	0x29edf	80
+175	0x29ee2	Sonstige Orginal-Bilder
+176	0x29efa	40
+177	0x29efd	Fälschungen
+178	0x29f09	0
+179	0x29f0b	Aktienbesitz
+180	0x29f18	60
+181	0x29f1b	Plantagenbesitz
+182	0x29f2b	120
+183	0x29f2f	Montag
+184	0x29f36	Dienstag
+185	0x29f3f	Mittwoch
+186	0x29f48	Donnerstag
+187	0x29f53	Freitag
+188	0x29f5b	Sonnabend
+189	0x29f65	Sonntag
+190	0x29f6d	31
+191	0x29f70	Jan
+192	0x29f74	28
+193	0x29f77	Feb
+194	0x29f7b	31
+195	0x29f7e	Mär
+196	0x29f82	30
+197	0x29f85	Apr
+198	0x29f89	31
+199	0x29f8c	Mai
+200	0x29f90	30
+201	0x29f93	Jun
+202	0x29f97	31
+203	0x29f9a	Jul
+204	0x29f9e	31
+205	0x29fa1	Aug
+206	0x29fa5	30
+207	0x29fa8	Sep
+208	0x29fac	31
+209	0x29faf	Okt
+210	0x29fb3	30
+211	0x29fb6	Nov
+212	0x29fba	31
+213	0x29fbd	Dez
+214	0x29fc1	Dollar
+215	0x29fc8	Hanse
+216	0x29fce	Vermeer
+217	0x29fd6	Kaiser
+218	0x29fdd	Krone
+219	0x29fe3	Barlach
+220	0x29feb	Dürer
+221	0x29ff1	Ingres
+222	0x29ff8	Kollwitz
+223	0x2a001	Munch
+224	0x2a007	Rembrandt
+225	0x2a011	Hals
+226	0x2a016	Rubens
+227	0x2a01d	van Dyck
+228	0x2a026	Vermeer
+229	0x2a02e	David
+230	0x2a034	Goya
+231	0x2a039	Cornelius
+232	0x2a043	Chardin
+233	0x2a04b	Tischbein
+234	0x2a055	Turner
+235	0x2a05c	Schwind
+236	0x2a064	Friedrich
+237	0x2a06e	Runge
+238	0x2a074	Delacroix
+239	0x2a07e	Monet
+240	0x2a084	Pissarro
+241	0x2a08d	Sisley
+242	0x2a094	Renoir
+243	0x2a09b	Manet
+244	0x2a0a1	Redon
+245	0x2a0a7	Hodler
+246	0x2a0ae	Böcklin
+247	0x2a0b6	Ensor
+248	0x2a0bc	Moreau
+249	0x2a0c3	Heckel
+250	0x2a0ca	Derain
+251	0x2a0d1	Marc
+252	0x2a0d6	Macke
+253	0x2a0dc	Kirchner
+254	0x2a0e5	Van Gogh
+255	0x2a0ee	Gauguin
+256	0x2a0f6	Kandinsky
+257	0x2a100	Picasso
+258	0x2a108	Braque
+259	0x2a10f	New York
+260	0x2a118	London
+261	0x2a11f	Paris
+262	0x2a125	Mexiko
+263	0x2a12c	Sydney
+264	0x2a133	Tokio
+265	0x2a139	Kalkutta
+266	0x2a142	Colombo
+267	0x2a14a	Jakarta
+268	0x2a152	Lagos
+269	0x2a158	Akkra
+270	0x2a15e	Rio
+271	0x2a162	Salvador
+272	0x2a16b	Bogota
+273	0x2a172	Guatemala
+274	0x2a17c	Richmond
+275	0x2a185	Atlanta
+276	0x2a18d	Houston
+277	0x2a195	0
+278	0x2a197	14
+279	0x2a19a	15
+280	0x2a19d	8
+281	0x2a19f	45
+282	0x2a1a2	40
+283	0x2a1a5	29
+284	0x2a1a8	31
+285	0x2a1ab	39
+286	0x2a1ae	17
+287	0x2a1b1	15
+288	0x2a1b4	17
+289	0x2a1b7	14
+290	0x2a1ba	10
+291	0x2a1bd	8
+292	0x2a1bf	2
+293	0x2a1c1	3
+294	0x2a1c3	5
+295	0x2a1c5	0
+296	0x2a1c7	2
+297	0x2a1c9	22
+298	0x2a1cc	34
+299	0x2a1cf	26
+300	0x2a1d2	16
+301	0x2a1d5	20
+302	0x2a1d8	27
+303	0x2a1db	10
+304	0x2a1de	11
+305	0x2a1e1	20
+306	0x2a1e4	17
+307	0x2a1e7	20
+308	0x2a1ea	20
+309	0x2a1ed	0
+310	0x2a1ef	0
+311	0x2a1f1	0
+312	0x2a1f3	0
+313	0x2a1f5	22
+314	0x2a1f8	32
+315	0x2a1fb	25
+316	0x2a1fe	15
+317	0x2a201	18
+318	0x2a204	25
+319	0x2a207	9
+320	0x2a209	9
+321	0x2a20b	20
+322	0x2a20e	17
+323	0x2a211	20
+324	0x2a214	21
+325	0x2a217	0
+326	0x2a219	0
+327	0x2a21b	0
+328	0x2a21d	0
+329	0x2a21f	50
+330	0x2a222	46
+331	0x2a225	35
+332	0x2a228	37
+333	0x2a22b	44
+334	0x2a22e	22
+335	0x2a231	20
+336	0x2a234	16
+337	0x2a237	15
+338	0x2a23a	8
+339	0x2a23c	5
+340	0x2a23e	0
+341	0x2a240	0
+342	0x2a242	0
+343	0x2a244	0
+344	0x2a246	18
+345	0x2a249	17
+346	0x2a24c	14
+347	0x2a24f	7
+348	0x2a251	28
+349	0x2a254	29
+350	0x2a257	37
+351	0x2a25a	36
+352	0x2a25d	43
+353	0x2a260	47
+354	0x2a263	0
+355	0x2a265	0
+356	0x2a267	0
+357	0x2a269	0
+358	0x2a26b	11
+359	0x2a26e	12
+360	0x2a271	11
+361	0x2a274	26
+362	0x2a277	27
+363	0x2a27a	38
+364	0x2a27d	37
+365	0x2a280	42
+366	0x2a283	45
+367	0x2a286	0
+368	0x2a288	0
+369	0x2a28a	0
+370	0x2a28c	0
+371	0x2a28e	3
+372	0x2a290	10
+373	0x2a293	14
+374	0x2a296	16
+375	0x2a299	26
+376	0x2a29c	24
+377	0x2a29f	30
+378	0x2a2a2	33
+379	0x2a2a5	0
+380	0x2a2a7	0
+381	0x2a2a9	0
+382	0x2a2ab	0
+383	0x2a2ad	7
+384	0x2a2af	16
+385	0x2a2b2	17
+386	0x2a2b5	27
+387	0x2a2b8	25
+388	0x2a2bb	32
+389	0x2a2be	34
+390	0x2a2c1	0
+391	0x2a2c3	0
+392	0x2a2c5	0
+393	0x2a2c7	0
+394	0x2a2c9	23
+395	0x2a2cc	24
+396	0x2a2cf	33
+397	0x2a2d2	32
+398	0x2a2d5	38
+399	0x2a2d8	42
+400	0x2a2db	0
+401	0x2a2dd	0
+402	0x2a2df	0
+403	0x2a2e1	0
+404	0x2a2e3	2
+405	0x2a2e5	12
+406	0x2a2e8	10
+407	0x2a2eb	16
+408	0x2a2ee	19
+409	0x2a2f1	0
+410	0x2a2f3	0
+411	0x2a2f5	0
+412	0x2a2f7	0
+413	0x2a2f9	11
+414	0x2a2fc	9
+415	0x2a2fe	15
+416	0x2a301	18
+417	0x2a304	0
+418	0x2a306	0
+419	0x2a308	0
+420	0x2a30a	0
+421	0x2a30c	3
+422	0x2a30e	8
+423	0x2a310	12
+424	0x2a313	0
+425	0x2a315	0
+426	0x2a317	0
+427	0x2a319	0
+428	0x2a31b	7
+429	0x2a31d	12
+430	0x2a320	0
+431	0x2a322	0
+432	0x2a324	0
+433	0x2a326	0
+434	0x2a328	4
+435	0x2a32a	0
+436	0x2a32c	0
+437	0x2a32e	0
+438	0x2a330	0
+439	0x2a332	0
+440	0x2a334	0
+441	0x2a336	0
+442	0x2a338	0
+443	0x2a33a	2
+444	0x2a33c	4
+445	0x2a33e	0
+446	0x2a340	2
+447	0x2a342	0
+448	0x2a344	Baumwolle
+449	0x2a34e	Kaffee
+450	0x2a355	Kakao
+451	0x2a35b	Tabak
+452	0x2a361	Tee
+453	0x2a365	Zuckerrohr
+454	0x2a370	Reis
+455	0x2a375	Bananen
+456	0x2a37d	Erdnüsse
+457	0x2a386	Kautschuk
+458	0x2a390	Erdöl
+459	0x2a396	Eisenerz
+460	0x2a39f	Stahlveredler
+461	0x2a3ad	10
+462	0x2a3b0	0
+463	0x2a3b2	0
+464	0x2a3b4	12
+465	0x2a3b7	0
+466	0x2a3b9	0
+467	0x2a3bb	12
+468	0x2a3be	0
+469	0x2a3c0	0
+470	0x2a3c2	0
+471	0x2a3c4	10
+472	0x2a3c7	0
+473	0x2a3c9	0
+474	0x2a3cb	0
+475	0x2a3cd	10
+476	0x2a3d0	0
+477	0x2a3d2	10
+478	0x2a3d5	0
+479	0x2a3d7	0
+480	0x2a3d9	9
+481	0x2a3db	0
+482	0x2a3dd	10
+483	0x2a3e0	10
+484	0x2a3e3	0
+485	0x2a3e5	0
+486	0x2a3e7	9
+487	0x2a3e9	0
+488	0x2a3eb	0
+489	0x2a3ed	10
+490	0x2a3f0	9
+491	0x2a3f2	10
+492	0x2a3f5	0
+493	0x2a3f7	12
+494	0x2a3fa	0
+495	0x2a3fc	0
+496	0x2a3fe	0
+497	0x2a400	0
+498	0x2a402	0
+499	0x2a404	12
+500	0x2a407	0
+501	0x2a409	0
+502	0x2a40b	0
+503	0x2a40d	10
+504	0x2a410	12
+505	0x2a413	0
+506	0x2a415	0
+507	0x2a417	0
+508	0x2a419	0
+509	0x2a41b	10
+510	0x2a41e	0
+511	0x2a420	12
+512	0x2a423	0
+513	0x2a425	0
+514	0x2a427	8
+515	0x2a429	0
+516	0x2a42b	10
+517	0x2a42e	12
+518	0x2a431	0
+519	0x2a433	0
+520	0x2a435	0
+521	0x2a437	0
+522	0x2a439	12
+523	0x2a43c	0
+524	0x2a43e	0
+525	0x2a440	0
+526	0x2a442	0
+527	0x2a444	0
+528	0x2a446	0
+529	0x2a448	0
+530	0x2a44a	12
+531	0x2a44d	0
+532	0x2a44f	0
+533	0x2a451	12
+534	0x2a454	0
+535	0x2a456	0
+536	0x2a458	10
+537	0x2a45b	0
+538	0x2a45d	0
+539	0x2a45f	10
+540	0x2a462	0
+541	0x2a464	0
+542	0x2a466	0
+543	0x2a468	0
+544	0x2a46a	10
+545	0x2a46d	166.25
+546	0x2a474	266.98
+547	0x2a47b	162.74
+548	0x2a482	209.26
+549	0x2a489	270.09
+550	0x2a490	99.15
+551	0x2a496	85.52
+552	0x2a49c	89.96
+553	0x2a4a2	124.87
+554	0x2a4a9	99.87
+555	0x2a4af	63.28
+556	0x2a4b5	89.87
+557	0x2a4bb	332.52
+558	0x2a4c2	4.42
+559	0x2a4c7	131.24
+560	0x2a4ce	162.36
+561	0x2a4d5	153.58
+562	0x2a4dc	125.46
+563	0x2a4e3	0.3025
+564	0x2a4ea	0.2924
+565	0x2a4f1	0.2685
+566	0x2a4f8	0.2430
+567	0x2a4ff	0.2124
+568	0x2a506	0.1958
+569	0x2a50d	0.1785
+570	0x2a514	0.1552
+571	0x2a51b	0.1325
+572	0x2a522	0.1167
+573	0x2a529	0.1026
+574	0x2a530	0.0972
+575	0x2a537	0.0752
+576	0x2a53e	0.0589
+577	0x2a545	0.0324
+578	0x2a54c	0.0198
+579	0x2a553	0.0086
+580	0x2a55a	0.3146
+581	0x2a561	0.3520
+582	0x2a568	0.4308
+583	0x2a56f	-0.3025
+584	0x2a577	-0.2924
+585	0x2a57f	-0.2685
+586	0x2a587	-0.2430
+587	0x2a58f	-0.2124
+588	0x2a597	-0.1958
+589	0x2a59f	-0.1785
+590	0x2a5a7	-0.1552
+591	0x2a5af	-0.1325
+592	0x2a5b7	-0.1167
+593	0x2a5bf	-0.1026
+594	0x2a5c7	-0.0972
+595	0x2a5cf	-0.0752
+596	0x2a5d7	-0.0589
+597	0x2a5df	-0.0324
+598	0x2a5e7	-0.0198
+599	0x2a5ef	-0.0086
+600	0x2a5f7	-0.3146
+601	0x2a5ff	-0.3520
+602	0x2a607	-0.4308
+603	0x2a60f	0.6658
+604	0x2a616	0.6026
+605	0x2a61d	0.5610
+606	0x2a624	0.5268
+607	0x2a62b	0.4875
+608	0x2a632	0.4536
+609	0x2a639	0.4286
+610	0x2a640	0.3958
+611	0x2a647	0.3703
+612	0x2a64e	0.3252
+613	0x2a655	0.5487
+614	0x2a65c	0.4324
+615	0x2a663	0.6326
+616	0x2a66a	0.0869
+617	0x2a671	0.3450
+618	0x2a678	0.1008
+619	0x2a67f	0.2958
+620	0x2a686	0.1687
+621	0x2a68d	0.1248
+622	0x2a694	0.1596
+623	0x2a69b	0.6
+624	0x2a69f	0.65
+625	0x2a6a4	0.7
+626	0x2a6a8	0.75
+627	0x2a6ad	0.8
+628	0x2a6b1	0.85
+629	0x2a6b6	0.9
+630	0x2a6ba	0.95
+631	0x2a6bf	1
+632	0x2a6c1	1.05
+633	0x2a6c6	1.1
+634	0x2a6ca	1.15
+635	0x2a6cf	1.2
+636	0x2a6d3	1.25
+637	0x2a6d8	1.3
+638	0x2a6dc	1.35
+639	0x2a6e1	1.4
+640	0x2a6e5	1.5
+641	0x2a6e9	Langmaack
+642	0x2a6f3	Barock
+643	0x2a6fa	Klassizismus
+644	0x2a707	Romantik
+645	0x2a710	Impressionismus
+646	0x2a720	Symbolismus
+647	0x2a72c	Expressionismus
+648	0x2a73c	Moderne
+649	0x2a744	1960
+650	0x2a749	4
+651	0x2a74b	1
+652	0x2a74d	1
+653	0x2a74f	0.3
+654	0x2a753	5. Jan. 1960
+655	0x2a760	New York
+656	0x2a769	Vermeer
+657	0x2a771	80000
+658	0x2a777	7. Jan. 1960
+659	0x2a784	Tokio
+660	0x2a78a	Vermeer
+661	0x2a792	80000
+662	0x2a798	11. Jan. 1960
+663	0x2a7a6	Mexiko
+664	0x2a7ad	Vermeer
+665	0x2a7b5	80000
+666	0x2a7bb	15. Jan. 1960
+667	0x2a7c9	Sydney
+668	0x2a7d0	Vermeer
+669	0x2a7d8	80000
+670	0x2a7de	5
+671	0x2a7e0	2
+672	0x2a7e2	1960
+673	0x2a7e7	1
+674	0x2a7e9	3
+675	0x2a7eb	10
+676	0x2a7ee	2
+677	0x2a7f0	1960
+678	0x2a7f5	2
+679	0x2a7f7	4
+680	0x2a7f9	15
+681	0x2a7fc	2
+682	0x2a7fe	1960
+683	0x2a803	4
+684	0x2a805	1
+685	0x2a807	20
+686	0x2a80a	2
+687	0x2a80c	1960
+688	0x2a811	0
+689	0x2a813	12
+690	0x2a816	25
+691	0x2a819	2
+692	0x2a81b	1960
+693	0x2a820	3
+694	0x2a822	5
+695	0x2a824	41
+696	0x2a827	Europäische Freihandelszone gegründet
+697	0x2a84d	191
+698	0x2a851	Unterzeichnung des Sicherheitspaktes USA/Japan
+699	0x2a880	132
+700	0x2a884	Frankreichs erste Atombombe in der Sahara gezündet
+701	0x2a8b7	214
+702	0x2a8bb	Brasilia zur Hauptstadt Brasiliens proklamiert
+703	0x2a8ea	75
+704	0x2a8ed	Leonid Breschnjew neuer Staatpräsident der UdSSR
+705	0x2a91e	306
+706	0x2a922	Belgisch-Kongo in die Unabhängigkeit entlassen
+707	0x2a951	247
+708	0x2a955	Hans Albers gestorben
+709	0x2a96b	158
+710	0x2a96f	Zypern unabhängig
+711	0x2a981	188
+712	0x2a985	Erster Auftritt der Beattles in Hamburg
+713	0x2a9ad	149
+714	0x2a9b1	OPEC gegründet
+715	0x2a9c0	110
+716	0x2a9c4	Nigeria von Großbritannien unabhängig
+717	0x2a9ea	1210
+718	0x2a9ef	Chruschtschows Schuh-Auftritt vor der UN-Vollversammlung
+719	0x2aa28	911
+720	0x2aa2c	J. F. Kennedy zum US-Präsidenten gewählt
+721	0x2aa55	31
+722	0x2aa58	USA kappen diplomatische Beziehungen zu Kuba
+723	0x2aa85	201
+724	0x2aa89	John F. Kennedy als 35. Präsident der USA vereidigt
+725	0x2aabd	124
+726	0x2aac1	Sowjetrusse Gagarin als erster Mensch auf Erdumlaufbahn
+727	0x2aaf9	55
+728	0x2aafc	Erster Amerikaner Alan B. Shepard im Weltraum
+729	0x2ab2a	135
+730	0x2ab2e	Gary Cooper gestorben
+731	0x2ab44	106
+732	0x2ab48	Chruschtschow fordert freie Stadt West-Berlin
+733	0x2ab76	27
+734	0x2ab79	Ernest Hemingway tot
+735	0x2ab8e	147
+736	0x2ab92	Papst Johannes XXIII verkündet > Mater et Magistra <
+737	0x2abc7	138
+738	0x2abcb	Beginn des Baus der Berliner Mauer
+739	0x2abee	3010
+740	0x2abf3	Leichnam Stalins aus dem Mousoleum in Moskau verbannt
+741	0x2ac29	211
+742	0x2ac2d	Uraufführung von Max Frischs 'Andorra' in Zürich
+743	0x2ac5e	911
+744	0x2ac62	Beattles schließen mit Manager Brain Epstein einen Vertrag
+745	0x2ac9d	1012
+746	0x2aca2	UdSSR bricht diplomatische Beziehungen zu Albanien ab
+747	0x2acd8	172
+748	0x2acdc	Flutkatastrophe an der deutschen Nordseeküste
+749	0x2ad0a	202
+750	0x2ad0e	Erste Erdumkreisung durch Oberstleutnant John Glenn
+751	0x2ad42	212
+752	0x2ad46	Uraufführung von Friedrich Dürrenmatts 'Die Physiker' in Zürich
+753	0x2ad86	15
+754	0x2ad89	Erster unterirdischer Kernwaffenversuch Frankreichs in der Sahara
+755	0x2adcb	48
+756	0x2adce	Jamaika unabhängig
+757	0x2ade1	58
+758	0x2ade4	Marilyn Monroe tot
+759	0x2adf7	98
+760	0x2adfa	Herrman Hesse gestorben
+761	0x2ae12	19
+762	0x2ae15	12 000 Tote bei Erdbeben in Iran
+763	0x2ae36	29
+764	0x2ae39	UdSSR gibt Waffenlieferungen an Kuba bekannt
+765	0x2ae66	119
+766	0x2ae6a	UdSSR erhebt Kriegsdrohungen gegen die USA wegen Kuba
+767	0x2aea0	2210
+768	0x2aea5	Kennedy kündigt Maßnahmen gegen Waffenlieferungen an Kuba an
+769	0x2aee2	2610
+770	0x2aee7	Beginn der 'Spiegel'-Affäre in Hamburg
+771	0x2af0e	1610
+772	0x2af13	Charles Laughton gestorben
+773	0x2af2e	81
+774	0x2af31	Regierungen von USA und UdSSR erklären Kuba-Krise für beendet
+775	0x2af6f	114
+776	0x2af73	Papst Johannes XXIII verkündet > Pacem in Terra <
+777	0x2afa5	285
+778	0x2afa9	Wirbelsturm in Bangladesch fordert 30 000 Menschenleben
+779	0x2afe1	26
+780	0x2afe4	Formelle Aufhebung der Sklaverei in Saudi-Arabien
+781	0x2b016	36
+782	0x2b019	Papst Johannes XXIII gestorben
+783	0x2b038	166
+784	0x2b03c	Valentina Tereschkowa (UdSSR) erste Frau im Weltraum
+785	0x2b071	88
+786	0x2b074	Überfall auf den Postzug Glasgow-London
+787	0x2b09c	288
+788	0x2b0a0	Marsch von 200 000 Menschen mit Martin Luther King nach Washington
+789	0x2b0e3	810
+790	0x2b0e7	Gustaf Gründgens tot
+791	0x2b0fc	1110
+792	0x2b101	Edith Piaf gestorben
+793	0x2b116	111
+794	0x2b11a	Sturz der Regierung Diem in Süd-Vietnam
+795	0x2b142	2211
+796	0x2b147	John F. Kennedy in Dallas ermordet
+797	0x2b16a	2012
+798	0x2b16f	Begin des Ausschwitz-Prozesses in Frankfurt
+799	0x2b19b	271
+800	0x2b19f	Aufnahme diplomatischer Beziehungen zwischen Frankreich und China
+801	0x2b1e1	102
+802	0x2b1e5	Abbruch diplomatischer Beziehungen zwischen Frankreich und China
+803	0x2b226	252
+804	0x2b22a	Cassius Clay wird Boxweltmeister im Schwergewicht
+805	0x2b25c	123
+806	0x2b260	Ausschluß Robert Havemanns aus der SED
+807	0x2b287	125
+808	0x2b28b	Sepp Herberger nimmt Abschied als Fußball-Bundestrainer
+809	0x2b2c3	136
+810	0x2b2c7	Stapellauf der 'Otto Hahn'
+811	0x2b2e2	196
+812	0x2b2e6	Neue US-Gesetze zur Gleichstellung der Farbigen
+813	0x2b316	277
+814	0x2b31a	Winston Churchill zum letztenmal im britischen Unterhaus
+815	0x2b353	49
+816	0x2b356	Eduardo Frei zum Staatspräsidenten Chiles gewählt
+817	0x2b388	1410
+818	0x2b38d	Chruschtschow gestürzt. Nachfolger ist Leonid Breschnejew
+819	0x2b3c7	2410
+820	0x2b3cc	Britisch Nordrhodesien wird unter den Namen Sambia unabhängig
+821	0x2b40a	1012
+822	0x2b40f	Friedensnobelpreis für Pastor Martin Luther King
+823	0x2b440	1112
+824	0x2b445	Jean Paul Sartre schlägt Nobelpreis für Literatur aus
+825	0x2b47b	201
+826	0x2b47f	Lyndon B. Johnson als US-Präsident vereidigt
+827	0x2b4ac	241
+828	0x2b4b0	Sir Winston Churchill gestorben
+829	0x2b4d0	152
+830	0x2b4d4	Nat 'King' Cole gestorben
+831	0x2b4ee	73
+832	0x2b4f1	Operation 'Rollender Donner' angelaufen
+833	0x2b519	183
+834	0x2b51d	Alexej Leonow als erster Mensch im All außerhalb des Raumschiffes
+835	0x2b55f	94
+836	0x2b562	Verlängerung der Verjährungsfrist für NS-Verbrechen
+837	0x2b596	125
+838	0x2b59a	Aufnahme diplomatischer Beziehungen zwischen BRD und Israel
+839	0x2b5d6	198
+840	0x2b5da	Verkündung der Urteile im Frankfurter Auschwitz-Prozeß
+841	0x2b611	49
+842	0x2b614	Albert Schweitzer gestorben
+843	0x2b630	119
+844	0x2b634	Rolling Stones mit 'Satisfaction' auf Platz eins in Großbritanien
+845	0x2b676	810
+846	0x2b67a	IOC beschließt Teilung der deutschen Mannschaft bei olympischen Spielen
+847	0x2b6c2	1111
+848	0x2b6c7	Rhodesien erklärt seine Unabhängigkeit von Großbritanien
+849	0x2b700	1612
+850	0x2b705	Somerset Maugham gestorben
+851	0x2b720	181
+852	0x2b724	Indira Gandhi wird Premierministerin von Indien
+853	0x2b754	12
+854	0x2b757	Buster Keaton gestorben
+855	0x2b76f	212
+856	0x2b773	De Gaulle kündigt Frankreichs Austritt aus der NATO an
+857	0x2b7aa	13
+858	0x2b7ad	Sowjetische Raumsonde Venus 3 erreicht den Planeten Venus
+859	0x2b7e7	94
+860	0x2b7ea	400 Jahre alter Index für Katholiken wird abgeschafft
+861	0x2b820	26
+862	0x2b823	Weiche Landung der US-Mondsonde Surveyor 1
+863	0x2b84e	276
+864	0x2b852	Machtübernahme in Argentinien durch die Armee
+865	0x2b880	67
+866	0x2b883	Njassaland wird unter den Namen Malawi von Großbritanien unabhängig
+867	0x2b8c7	198
+868	0x2b8cb	2400 Tote bei Erdbeben in der Osttürkei
+869	0x2b8f3	298
+870	0x2b8f7	Letzter Konzertauftritt der Beattles in San Francisco
+871	0x2b92d	109
+872	0x2b931	Cassius Clay verteidigt seinen Box-Weltmeistertitel
+873	0x2b965	510
+874	0x2b969	Deutsche Erstaufführung des Films 'Doktor Schiwago'
+875	0x2b99d	1512
+876	0x2b9a2	Walt Disney gestorben
+877	0x2b9b8	271
+878	0x2b9bc	Vertrag zur friedlichen Nutzung des Weltraumes zwischen USA-UdSSR
+879	0x2b9fe	281
+880	0x2ba02	Beim Brand einer Appolo-Raumkapsel kommen drei US-Astronauten ums Leben
+881	0x2ba4a	62
+882	0x2ba4d	US-Luftwaffe fliegt erste Entlaubungseinsätze in Vietnam
+883	0x2ba86	182
+884	0x2ba8a	Robert Oppenheimer gestorben
+885	0x2baa7	194
+886	0x2baab	Konrad Adenauer gestorben
+887	0x2bac5	15
+888	0x2bac8	Elvis Presley heiratet in Las Vegas Priscilla Beaulieu
+889	0x2baff	16
+890	0x2bb02	Moshe Dayan israelischer Verteidigungsminister
+891	0x2bb31	176
+892	0x2bb35	China gibt Explosion seiner ersten Wasserstoffbombe bekannt
+893	0x2bb71	246
+894	0x2bb75	Cassius Clay erhält fünf Jahren Gefängnis wegen Wehrdienstverweigerung
+895	0x2bbbc	296
+896	0x2bbc0	Jane Mansfield bei einem Autounfall tödlich verunglückt
+897	0x2bbf8	258
+898	0x2bbfc	In Europa beginnt in der BRD die Ausstrahlung farbiger Sendungen
+899	0x2bc3d	910
+900	0x2bc41	Ernesto 'Che' Guevara bei Feuergefecht in Bolivien erschossen
+901	0x2bc7f	312
+902	0x2bc83	Erste Herzverpflanzung durch Professor Christiaan Barnard
+903	0x2bcbd	72
+904	0x2bcc0	Todesstrafe in Österreich abgeschafft
+905	0x2bce6	163
+906	0x2bcea	Robert Kennedy will für die Präsidentschaftswahlen kandidieren
+907	0x2bd29	44
+908	0x2bd2c	Pastor Martin Luther King in Memphis ermordet
+909	0x2bd5a	75
+910	0x2bd5d	Studentendemonstrationen und Streiks in Paris
+911	0x2bd8b	235
+912	0x2bd8f	Friedensgespräche zwischen USA und Nord-Vietnam
+913	0x2bdbf	315
+914	0x2bdc3	Sowjetische Truppen rücken zu 'Stabsmanövern' in die CSSR ein
+915	0x2be01	66
+916	0x2be04	Robert Kennedy erliegt einem Attentat
+917	0x2be2a	257
+918	0x2be2e	Pabst Paul VI verkündet seine Ehe-Enzyklika > Humanae Vitae <
+919	0x2be6c	208
+920	0x2be70	Einmarsch von Truppen des Warschauer-Paktes in die CSSR
+921	0x2bea8	129
+922	0x2beac	Formeller Austritt Albaniens aus dem Warschauer-Pakt
+923	0x2bee1	1110
+924	0x2bee6	Bemanntes Raumschiff Appolo 7 zur Mondumrundung gestartet
+925	0x2bf20	111
+926	0x2bf24	Einstellung der US-Bombenangriffe auf Nord-Vietnam
+927	0x2bf57	511
+928	0x2bf5b	Richard Nixon Sieger der Präsidentschaftswahlen in den USA
+929	0x2bf96	241
+930	0x2bf9a	Ganz Spanien nach Studentenunruhen im Ausnahmezustand
+931	0x2bfd0	173
+932	0x2bfd4	Golda Meir israelische Ministerpräsidentin
+933	0x2bfff	283
+934	0x2c003	Dwight D. Eisenhower gestorben
+935	0x2c022	226
+936	0x2c026	Judy Garland gestorben
+937	0x2c03d	87
+938	0x2c040	Beginn des 'Fußballkrieges' zwischen El Salvador und Honduras
+939	0x2c07e	217
+940	0x2c082	Neil A. Amstrong und Edwin Aldrin erste Menschen auf dem Mond
+941	0x2c0c0	58
+942	0x2c0c3	Dritter und letzter Tag des Rock-Festivals in Bethel/Woodstock
+943	0x2c102	98
+944	0x2c105	Sharon Tate auf einer Party in Los Angeles ermordet
+945	0x2c139	39
+946	0x2c13c	Ho Chi Minh gestorben
+947	0x2c152	2310
+948	0x2c157	Erste US-Truppen verlassen Vietnam
+949	0x2c17a	2411
+950	0x2c17f	Ratifizierung des Atomsperrvertrags durch USA und UdSSR
+951	0x2c1b7	612
+952	0x2c1bb	Meredith Hunter bei einem Rolling Stones Konzert in Altamont ermordet
+953	0x2c201	1812
+954	0x2c206	Todesstrafe in Großbritanien abgeschafft
+955	0x2c22f	182
+956	0x2c233	Verkündung der Nixon-Doktrin
+957	0x2c250	263
+958	0x2c254	Beginn der Vier-Mächte-Verhandlungen über die Lage Berlins
+959	0x2c28f	164
+960	0x2c293	Beginn der SALT-Verhandlungen in Genf
+961	0x2c2b9	128
+962	0x2c2bd	Unterzeichnung des Moskauer Vertrages zwischen der BRD und der UdSSR
+963	0x2c302	712
+964	0x2c306	Unterzeichnung des Warschauer Vertrages zwischen der BRD und Polen
+965	0x2c349	
+966	0x2c34a	
+967	0x2c34b	
+968	0x2c34c	
+969	0x2c34d	
+970	0x2c34e	
+971	0x2c34f	
+972	0x2c350	
+973	0x2c351	
+974	0x2c352	
+975	0x2c353	
+976	0x2c354	
+977	0x2c355	
+978	0x2c356	
+979	0x2c357	
+980	0x2c358	
+981	0x2c359	112
+982	0x2c35d	Vertrag über das Verbot von Kernwaffen auf dem Meeresboden
+983	0x2c398	104
+984	0x2c39c	Beginn einer Reise amerikanischer Tischtennis-Spieler durch China
+985	0x2c3de	35
+986	0x2c3e1	Erich Honecker wird zum Ersten Sekretär der SED gewählt
+987	0x2c419	97
+988	0x2c41c	Geheimbesuch Henry A.Kissingers in Peking
+989	0x2c446	39
+990	0x2c449	Unterzeichnung des Vier-Mächte-Abkommens
+991	0x2c472	2510
+992	0x2c477	VR China wird Mitglied der UNO
+993	0x2c496	1712
+994	0x2c49b	Unterzeichnung des Transitabkommens zwischen der BRD und der DDR
+995	0x2c4dc	
+996	0x2c4dd	
+997	0x2c4de	
+998	0x2c4df	
+999	0x2c4e0	
+1000	0x2c4e1	
+1001	0x2c4e2	
+1002	0x2c4e3	
+1003	0x2c4e4	
+1004	0x2c4e5	
+1005	0x2c4e6	
+1006	0x2c4e7	
+1007	0x2c4e8	212
+1008	0x2c4ec	Besuch Nixons in China
+1009	0x2c503	225
+1010	0x2c507	Besuch Nixons in der Sowjetunion
+1011	0x2c528	265
+1012	0x2c52c	Unterzeichnung des SALT-I-Vertrages in Moskau
+1013	0x2c55a	36
+1014	0x2c55d	Ostvertäge und Vier-Mächte-Abkommen über Berlin treten in Kraft
+1015	0x2c59d	610
+1016	0x2c5a1	Amnestie in der DDR bringt etwa 2000 Häftlingen die Freiheit
+1017	0x2c5de	2211
+1018	0x2c5e3	Beginn der KSZE-Vorgespräche in Helsinki
+1019	0x2c60c	2112
+1020	0x2c611	Unterzeichnung des Grundlagenvertrages
+1021	0x2c638	
+1022	0x2c639	
+1023	0x2c63a	
+1024	0x2c63b	
+1025	0x2c63c	
+1026	0x2c63d	
+1027	0x2c63e	
+1028	0x2c63f	
+1029	0x2c640	
+1030	0x2c641	
+1031	0x2c642	
+1032	0x2c643	
+1033	0x2c644	271
+1034	0x2c648	Waffenstillstand in Vietnam
+1035	0x2c664	185
+1036	0x2c668	Besuch Breschnews in der Bundesrepublik Deutschland
+1037	0x2c69c	186
+1038	0x2c6a0	Besuch Breschnews in den USA
+1039	0x2c6bd	226
+1040	0x2c6c1	Abkommen zwischen USA und UdSSR zur Verhinderung eines Atomkrieges
+1041	0x2c704	189
+1042	0x2c708	Aufnahme der Bundesrepublik und der DDR in die UNO
+1043	0x2c73b	259
+1044	0x2c73f	Beginn der SALT-II-Verhandlungen in Genf
+1045	0x2c768	3110
+1046	0x2c76d	Beginn der MBFR-Verhandlungen in Wien
+1047	0x2c793	
+1048	0x2c794	
+1049	0x2c795	
+1050	0x2c796	
+1051	0x2c797	
+1052	0x2c798	
+1053	0x2c799	
+1054	0x2c79a	
+1055	0x2c79b	
+1056	0x2c79c	
+1057	0x2c79d	
+1058	0x2c79e	
+1059	0x2c79f	24
+1060	0x2c7a2	Pompidous gestorben
+1061	0x2c7b6	254
+1062	0x2c7ba	Marcello Caetano durch die Armee in Portugal gestürzt
+1063	0x2c7f0	165
+1064	0x2c7f4	Der Bundestag wählt Helmut Schmidt zum Bundeskanzler
+1065	0x2c829	157
+1066	0x2c82d	Staatsstreich der Nationalgarde in Zypern
+1067	0x2c857	207
+1068	0x2c85b	Landung türkischer Truppen auf Zypern
+1069	0x2c881	88
+1070	0x2c884	Rücktritt Nixons als Folge der Watergate-Affäre
+1071	0x2c8b4	98
+1072	0x2c8b7	Gerald R. Ford neuer US-Präsident
+1073	0x2c8d9	148
+1074	0x2c8dd	Austritt Griechenlands aus der NATO
+1075	0x2c901	1212
+1076	0x2c906	UNO verabschiedet Charta der wirtschaftlichen Rechte und Pflichten
+1077	0x2c949	
+1078	0x2c94a	
+1079	0x2c94b	
+1080	0x2c94c	
+1081	0x2c94d	
+1082	0x2c94e	
+1083	0x2c94f	
+1084	0x2c950	
+1085	0x2c951	111
+1086	0x2c955	Handelsabkommen USA/UdSSR von 1972 durch die UdSSR gekündigt
+1087	0x2c992	151
+1088	0x2c996	Übergangsregelung für die Unabhängigkeit Angolas
+1089	0x2c9c7	13
+1090	0x2c9ca	Ausbruch von Machtkämpfen nach der Unabhängigkeit Angolas
+1091	0x2ca04	174
+1092	0x2ca08	Rote Khmer siegen über die Regierung Lon Nol in Kambodscha
+1093	0x2ca43	294
+1094	0x2ca47	Evakuierung amerikanischer Staatsbürger aus Süd-Vietnam
+1095	0x2ca7f	304
+1096	0x2ca83	Kapitulation Süd-Vietnams
+1097	0x2ca9d	18
+1098	0x2caa0	Unterzeichnung der KSZE-Akte von Helsinki
+1099	0x2caca	112
+1100	0x2cace	Besuch Präsident Fords in China
+1101	0x2caee	
+1102	0x2caef	
+1103	0x2caf0	
+1104	0x2caf1	
+1105	0x2caf2	
+1106	0x2caf3	
+1107	0x2caf4	
+1108	0x2caf5	
+1109	0x2caf6	
+1110	0x2caf7	
+1111	0x2caf8	77
+1112	0x2cafb	Erweiterung der Interviewmöglichkeiten für Journalisten in der UdSSR
+1113	0x2cb40	99
+1114	0x2cb43	Mao Zedong gestorben
+1115	0x2cb58	109
+1116	0x2cb5c	Hua Guofeng Nachfolger von Mao
+1117	0x2cb7b	211
+1118	0x2cb7f	Jimmy Carter gewinnt Präsidentschaftswahlen in den USA
+1119	0x2cbb6	2212
+1120	0x2cbbb	Ausweisung des Journalisten Lothar Loewe aus der DDR
+1121	0x2cbf0	
+1122	0x2cbf1	
+1123	0x2cbf2	
+1124	0x2cbf3	
+1125	0x2cbf4	
+1126	0x2cbf5	
+1127	0x2cbf6	
+1128	0x2cbf7	
+1129	0x2cbf8	
+1130	0x2cbf9	
+1131	0x2cbfa	
+1132	0x2cbfb	
+1133	0x2cbfc	
+1134	0x2cbfd	
+1135	0x2cbfe	
+1136	0x2cbff	
+1137	0x2cc00	201
+1138	0x2cc04	Amtseinführung Carters
+1139	0x2cc1b	410
+1140	0x2cc1f	Eröffung des KSZE-Folgetreffens in Belgrad
+1141	0x2cc4a	
+1142	0x2cc4b	
+1143	0x2cc4c	
+1144	0x2cc4d	
+1145	0x2cc4e	
+1146	0x2cc4f	
+1147	0x2cc50	
+1148	0x2cc51	
+1149	0x2cc52	
+1150	0x2cc53	
+1151	0x2cc54	
+1152	0x2cc55	
+1153	0x2cc56	
+1154	0x2cc57	
+1155	0x2cc58	
+1156	0x2cc59	
+1157	0x2cc5a	
+1158	0x2cc5b	
+1159	0x2cc5c	
+1160	0x2cc5d	
+1161	0x2cc5e	
+1162	0x2cc5f	
+1163	0x2cc60	101
+1164	0x2cc64	Schließung des Büros des 'Spiegels' in Ost-Berlin durch die DDR
+1165	0x2cca4	25
+1166	0x2cca7	Inkraftreten eines Handelsabkommens zwischen der EG und China
+1167	0x2cce5	
+1168	0x2cce6	
+1169	0x2cce7	
+1170	0x2cce8	
+1171	0x2cce9	
+1172	0x2ccea	
+1173	0x2cceb	
+1174	0x2ccec	
+1175	0x2cced	
+1176	0x2ccee	
+1177	0x2ccef	
+1178	0x2ccf0	
+1179	0x2ccf1	
+1180	0x2ccf2	
+1181	0x2ccf3	
+1182	0x2ccf4	
+1183	0x2ccf5	
+1184	0x2ccf6	
+1185	0x2ccf7	
+1186	0x2ccf8	
+1187	0x2ccf9	
+1188	0x2ccfa	
+1189	0x2ccfb	11
+1190	0x2ccfe	Aufnahme diplomatischer Beziehungen zwischen den USA und China
+1191	0x2cd3d	263
+1192	0x2cd41	Ägyptisch-israelischer Friedensvertrag in Camp David
+1193	0x2cd76	145
+1194	0x2cd7a	Ausweisung des Journalisten Peter van Loyen aus der DDR
+1195	0x2cdb2	186
+1196	0x2cdb6	SALT-II-Abkommen in Wien unterzeichnet
+1197	0x2cddd	39
+1198	0x2cde0	Beginn des sechsten Gipfeltreffen der Blockfreien in Havanna
+1199	0x2ce1d	1212
+1200	0x2ce22	Nachrüstungsbeschluß der NATO
+1201	0x2ce40	2712
+1202	0x2ce45	Einmarsch sowjetischer Truppen in Afghanistan
+1203	0x2ce73	
+1204	0x2ce74	
+1205	0x2ce75	
+1206	0x2ce76	
+1207	0x2ce77	
+1208	0x2ce78	
+1209	0x2ce79	
+1210	0x2ce7a	
+1211	0x2ce7b	
+1212	0x2ce7c	
+1213	0x2ce7d	
+1214	0x2ce7e	
+1215	0x2ce7f	10
+1216	0x2ce82	BARLACH, Ernst, dt. Bildhauer u. Graphiker, Wedel (Holstein)
+1217	0x2cebf	1870-1938 Rostock. Führender expressionist. Plastiker, Schüler
+1218	0x2cefe	der Dresdner Kunstakad., mehrere Aufenthalte in Paris; eine Rei-
+1219	0x2cf3f	se nach Rußland 1906 entscheidet s. künstlerische Richtung; 1910
+1220	0x2cf80	ff. in Güstrow. Bedeutend auch als Lithograph u. Dichter. Das
+1221	0x2cfbe	Werk B.s ist im wesentlichen Ausdruck der Erdgebundenheit des
+1222	0x2cffc	Menschen u. die ekstatische Überwindung derselben. Beisp.: Ek-
+1223	0x2d03b	statiker, Holzplastik 1916. Die gefesselte Hexe, 1926; Die Ver-
+1224	0x2d07b	lassenen; Der Beter. Graph. Zyklen: Die Wandlungen Gottes. Holz-
+1225	0x2d0bc	schnitte: Die Walpurgisnacht.
+1226	0x2d0da	40
+1227	0x2d0dd	DÜRER, Albrecht, dt. Maler, Kupferstecher u. Zeichner für den
+1228	0x2d11b	Holzschnitt, Nürnberg 1471-1528 Nürnberg, Sohn eines aus Ungarn
+1229	0x2d15b	eingewanderten Goldschmids, 1486-90 in der Werkstatt Wolgemuts,
+1230	0x2d19b	1490-94 auf der Wanderschaft, die ihn nach Kolmar und Basel
+1231	0x2d1d7	führte, 1494 1. Reise nach Italien (Venedig). 1495 eigene Werk-
+1232	0x2d217	statt in Nürnberg, Berührung mit dem Nürnberger Humanistenkreis,
+1233	0x2d258	Freundschaft mit Willibald Pirkheimer. 1505-07 2. Italienreise
+1234	0x2d297	mit längerem Aufenthalt in Venedig. Außer einer Reise in die
+1235	0x2d2d4	Niederlande 1520-21 beinahe stets in Nürnberg tätig. D.s Kunst
+1236	0x2d313	bezeichnet den Höhepunkt der Zeit des Übergangs von der Spätgo-
+1237	0x2d353	tik zur Renaissance. Die Auseinandersetzung mit italienischen
+1238	0x2d391	Renaissance, Humanismus u. Reformation führt zu einer Vertie-
+1239	0x2d3cf	fung des dt.-got., des <romant.> Elementes u. als Gegenpol ein
+1240	0x2d40e	Streben nach Klassik. Ausgangspunkt für D.s Kunst ist die
+1241	0x2d448	Nürnberger Spätgotik u. der Einfluß Schongauers u. d. oberreihn.
+1242	0x2d489	Kunst. Frühzeitig Einwirkungen Mantegnas u. der Venezianer, Ein-
+1243	0x2d4ca	flüsse, die in ihrer Wirkung zur Vertiefung des got. Elementes
+1244	0x2d509	führen im Hauptwerk der Frühzeit, d. 'Apokalypse' v. 1498. In d.
+1245	0x2d54a	Folge Auseinandersetzung mit der Theorie der ital. Renaissance-
+1246	0x2d58a	kunst, die ihm durch Jacopo de Barbari vermittelt wurde. Ein
+1247	0x2d5c7	Hauptproblem wird die Darstellung des Nackten, Zeugnis etwa der
+1248	0x2d607	Kupferstich 'Adam und Eva', 1504. Es folgt die Reifezeit, welche
+1249	0x2d648	die Synthese aller Kunstbemühungen D.s zeigt.
+1250	0x2d676	Hauptwerke: Von D. sind ca. 70 Gemälde, 350 Holzschnitte, 100
+1251	0x2d6b4	Kupferstiche, 900 Zeichnungen, ferner Landschaftsaquarelle u. d.
+1252	0x2d6f5	theoret. Werke bekannt. Der erste dt. Künstler, von dem es eine
+1253	0x2d735	ganze Reihe höchst bedeutender Selbstbildnisse gibt, angefangen
+1254	0x2d775	mit dem Jugendbildnis, der 'Silberstiftzeichnung', 1484. Bedeut.
+1255	0x2d7b6	Leistung der Frühzeit: 'Die Apokalypse', 15 Holzschnitte, 1498.
+1256	0x2d7f6	Auch in der mittleren Zeit sind die graph. Werke die bedeutend-
+1257	0x2d836	sten. Holzschnitte: Die große Passion, 1498-1510; Das Marien-
+1258	0x2d874	leben, 1501-11. Kupferstiche: Das große Glück. Adam und Eva,
+1259	0x2d8b1	1504. Gemälde: Paumgärtner-Altar, um 1504; Anbetung der Könige,
+1260	0x2d8f1	1504. Aus der venezian. Zeit: Das Rosenkranzfest. Die Meister-
+1261	0x2d930	stiche der Reifezeit: Ritter, Tod u. Teufel; Melancholia;
+1262	0x2d96a	Hieronymus im Gehäuse, 1513-14. Zeichnungen: Die Randzeichnungen
+1263	0x2d9ab	zum Gebetbuch Kaiser Maximilians, 1515. Die bedeutenden Bild-
+1264	0x2d9e9	nisse der Spätzeit: Hieronymus Holzschuher; Jakob Muffel, 1526;
+1265	0x2da29	Ulrich Varnbühler, 1522 (Holzschnitt); Erasmus von Rotterdam,
+1266	0x2da67	1526 (Kupferstich); Die beiden Aposteltafeln, 1526.
+1267	0x2da9b	19
+1268	0x2da9e	INGRES, Jean-Auguste-Dominque, franz. Maler und Zeichner,
+1269	0x2dad8	Montauban 1780-1867 Paris, Hauptmeister des franz. Klassizismus
+1270	0x2db18	u. einer der größten franz. Meister überhaupt, trat nach Vorstu-
+1271	0x2db59	dien in Toulouse 1796 in das Atelier von David in Paris ein,
+1272	0x2db96	lebte 1806-20 in Rom u. 1820-24 in Florenz, von da an in Paris.
+1273	0x2dbd6	1834-41 nochmals in Rom als Leiter der franz. Akad. I. schuf
+1274	0x2dc13	große hist. u. mythol. Werke, Akte u. hervorragende Porträts; er
+1275	0x2dc54	entwickelte s. Stil der reinen u. bedeutenden Linienführung aus
+1276	0x2dc94	dem Davids, studierte die Antike, Raffael, Holbein, die älteren
+1277	0x2dcd4	Franzosen; er war nicht nur ein hervorragender Zeichner, sondern
+1278	0x2dd15	auch ein großer Kolorist. Den Romantikern stellte er sich entge-
+1279	0x2dd56	gen, befeindete Delacroix, aber blieb das anerkannte Schulhaupt.
+1280	0x2dd97	S. Einfluß erstreckt sich auf die ganze franz. Kunst der Folge-
+1281	0x2ddd7	zeit.
+1282	0x2dddd	Hauptwerke: Mythol. Stoffe: Marter des hl. Symphorian; Oedipus
+1283	0x2de1c	vor der Sphinx, 1808; Stratonike; Thetis u. Jupiter. Akte:
+1284	0x2de57	Odaliske, 1814; Die Badende, 1808; Die Quelle, 1856. Porträts:
+1285	0x2de96	Madame de Senones; Granet, 1807; Mme Devaucay; Mr. Bertin; Mr.
+1286	0x2ded5	Riviere; Mme Riviere, 1804-05; Selbstbildnis.
+1287	0x2df03	15
+1288	0x2df06	KOLLWITZ, Käthe, geb. Schmidt, deutsche Malerin und Graphikerin,
+1289	0x2df47	Königsberg 1867-1945 Moritzburg b. Dresden, eine der bedeutend-
+1290	0x2df87	sten Vertreterinnen moderner Graphik, Schülerin v. Stauffer-Bern
+1291	0x2dfc8	in Berlin u. Herterich in München, seit 1891 verheiratet und in
+1292	0x2e008	Berlin lebend, 1919 zur Professorin ernannt. Sie pflegte beinahe
+1293	0x2e049	ausschließlich Zeichnungen, Radierungen und Lithographien und in
+1294	0x2e08a	der Thematik soziale Motive. Im Stil ging sie von dem der
+1295	0x2e0c4	Klingerschen Radierungen aus, nahm ex- und impressionistische
+1296	0x2e102	Anregungen auf, um ihren ganz persönlichen expressiven Stil zu
+1297	0x2e141	finden.
+1298	0x2e149	Hauptwerke: Radierungen: Weberaufstand (6 Blätter), 1895-98;
+1299	0x2e186	Aufruhr, 1899; Zertretener, 1900; Bauernkrieg (7 Bl.), 1903-08;
+1300	0x2e1c6	Arbeitslosigkeit, 1909. Holzschnitte: Krieg, 1923; Proletariat,
+1301	0x2e206	1925. Lithographien: Hungernde Kinder, 1920; Selbstbildnis,
+1302	0x2e242	1924; Heimarbeit, 1926.
+1303	0x2e25a	16
+1304	0x2e25d	MUNCH, Edvard, norweg. Maler und Graphiker, Loeiten bei Hamar
+1305	0x2e29b	1863-1944 Ekely bei Oslo, der bedeutendste norweg. Maler der
+1306	0x2e2d8	neueren Zeit, Schüler von Krogh, bildete sich selbständig
+1307	0x2e312	weiter, namentlich im Kontakt mit der franz. Kunst. M. war ver-
+1308	0x2e352	schiedentlich in Paris und lernte die Kunst Toulouse-Lautreces,
+1309	0x2e392	van Goghs und Gaugins kennen; er kommt mit s. Schaffen dem der
+1310	0x2e3d1	Fauves nahe; mit einem Teil s. Werkes, s. Linienkunst und den
+1311	0x2e40f	symbolist. Inhalten gehört er dem Jugendstil an. Im ganzen ge-
+1312	0x2e44e	hört er zu den großen Vorläufern des Expressionismus. M. lebte
+1313	0x2e48d	in s. frühen Epoche viel auf Reisen; seit 1909 in Norwegen seß-
+1314	0x2e4cd	haft, zuletzt auf Ekely.
+1315	0x2e4e6	Einige Hauptwerke: Junges Mädchen auf der Brücke, 1889; Krankes
+1316	0x2e526	Mädchen, 1894/95; Am Tag darauf, 1894; Eifersucht, 1895; Mädchen
+1317	0x2e567	auf der Brücke, 1901; Haus im Asgaardstrand, 1905. Bildnisse:
+1318	0x2e5a5	Graf Harry Kessler, 1906; Walter Rathenau, 1907; August
+1319	0x2e5dd	Strindberg.
+1320	0x2e5e9	35
+1321	0x2e5ec	REMBRANDT, eig. R. Harmensz van Rijn, niederl. Maler und
+1322	0x2e625	Graphiker, Leiden 1606-1669 Amsterdam, Hauptmeister der holl.
+1323	0x2e663	Malerei des 17. Jh. und der Weltkunst, Schüler von Swanenburgh
+1324	0x2e6a2	und Pieter Lastmann, tätig zunächst in Leiden, seit 1631 in
+1325	0x2e6de	Amsterdam. Sein Schaffen umfaßt alle Stoffgebiete, vor allem
+1326	0x2e71b	biblische Szenen und Porträts, aber auch Landschaften, ge-
+1327	0x2e756	schichtliche und mythologische Darstellungen und Genreszenen.
+1328	0x2e794	Die Radierung und die Handzeichnung stehen selbstständig neben
+1329	0x2e7d3	der Malerei. Die Frühzeit umfaßt die Leidener Jahre 1626-31:
+1330	0x2e810	haupts. bibl. Bilder kleinen Formates, deren Szenen sich im
+1331	0x2e84c	dämmrigen oder durch Helldunkelgegensätze dramatisierten
+1332	0x2e885	Innenraum abspielen. Im Stil noch Abhängigkeit von Lastmann.
+1333	0x2e8c2	Werke dieser Zeit: Paulus im Gefängnis, 1627; Die hl. Familie,
+1334	0x2e901	1631; Simeon im Tempel, 1631; Selbstbildnis, um 1628; Bildnis
+1335	0x2e93f	seiner Mutter, 1628; Selbstbildnis, 1629; Diane im Bad, um
+1336	0x2e97a	1630.
+1337	0x2e980	Die 2. Schaffensperiode wird etwa durch die Gruppenbildnisse
+1338	0x2e9bd	Anatomie des Dr. Tulp, 1632, Mauritshuis und das Schützenstück:
+1339	0x2e9fd	sog. Nachtwache, 1642, bezeichnet. Die Entwicklung geht vom
+1340	0x2ea39	harten Naturalismus der Frühzeit und dem scharfen Helldunkel
+1341	0x2ea76	zur Milderung der Härten und zunehmender Farbigkeit. Werke
+1342	0x2eab1	dieser Zeit: Gewitterlandschaft, um 1638; Opfer Manohas, 1641;
+1343	0x2eaf0	Verkündigung an die Hirten, 1634; Heimkehr des verlorenen
+1344	0x2eb2a	Sohnes, 1636; Tod Mariä, 1639.
+1345	0x2eb49	Die Spätzeit ist charakerisiert durch ein Nachlassen allzu dra-
+1346	0x2eb89	matischer, barocker Wirkungen und eine zunehmende Verinnerlich-
+1347	0x2ebc9	ung. Einige Hauptwerke dieser Epoche: Christus und die Ehe-
+1348	0x2ec05	brecherin, 1644; Christus und die Jünger in Emmaus, 1648;
+1349	0x2ec3f	Jakobs Segen, 1656; Rückkehr des verlorenen Sohnes, 1668/69.
+1350	0x2ec7c	Bildnisse: Jan Six, 1654; Nicolas Bruyningh, 1652.
+1351	0x2ecaf	Gruppenbildnisse: Die Staalmeesters, 1661/62; Judenbraut, um
+1352	0x2ecec	1668.
+1353	0x2ecf2	Radierungen: Die drei Bäume, 1643; Christus heilt die Kranken,
+1354	0x2ed31	(sog. Hundertguldenblatt) um 1649; Die 3 Kreuze, 1653; Kreuzab-
+1355	0x2ed71	nahme bei Fakelschein, 1654.
+1356	0x2ed8e	21
+1357	0x2ed91	HALS, Frans, niederl. Maler, Mecheln um 1580-1666 Haarlem,
+1358	0x2edcc	Hauptmeister der Haarlemer Malerschule und einer der größten
+1359	0x2ee09	Porträtisten der Weltkunst, Schüler des K. van Mander, entnahm
+1360	0x2ee48	seine Stoffe ausschließlich der bürgerlichen Wirklichkeit s.
+1361	0x2ee85	Zeit: Genrebilder , Bildnisse, Schützenstücke, und befreite die
+1362	0x2eec5	niederl. Malerei dadurch vom Romanismus; Mitbegründer einer von
+1363	0x2ef05	Italien ganz unabhängigen nationalholl. Kunst. Seine Malweise
+1364	0x2ef43	machte eine Entwicklung durch von sorgfältiger Zeichnung und
+1365	0x2ef80	schwerer Farbe zu immer flottererem Strich, helleren und
+1366	0x2efb9	leichten Farben und schließlich zu einem grauen Gesamtton der
+1367	0x2eff7	Gemälde ohne Lokalfarben, worin sich der Einfluß Rembrandts
+1368	0x2f033	bemerkbar macht. Der Vortrag wird immer breiter und skizzen-
+1369	0x2f070	hafter, schließlich mit höchster Sicherheit der Mensch in der
+1370	0x2f0ae	Bewegung des Augenblicks erfaßt; mit Recht konnte der Impres-
+1371	0x2f0ec	sionismus einen Vorläufer in ihm sehen.
+1372	0x2f114	Hauptwerke: Die Georgsschützen, 1616, 2. Bild 1627; Die
+1373	0x2f14c	Cluveniersschützen, 1627; Die Regenten des Elisabethhospital,
+1374	0x2f18a	1641; Die Regenten des Altmännerhauses, 1664; Die Regentinnen
+1375	0x2f1c8	des Altmännerhauses, 1664; Der lustige Zecher; Die musizieren-
+1376	0x2f207	den Knaben; Der junge Mann mit dem Schlapphut, um 1660; <Hille
+1377	0x2f246	Bobbe>; Amme mit Kind; Wilhelm v. Heythuysen.
+1378	0x2f274	40
+1379	0x2f277	RUBENS, Peter Paul, niederl. Maler, Siegen (Westf.) 1577-1640
+1380	0x2f2b5	Antwerpen, Hauptmeister des fläm. Barock, Schüler der Romanisten
+1381	0x2f2f6	A. v. Noort und O. v. Veen, 1600-08 in Italien, seitdem in
+1382	0x2f331	Antwerpen tätig, Hofmaler des Erzherzogs Albrecht, des Statthal-
+1383	0x2f372	ters der span. Niederlande. 1609 mit Isabella Brant vermählt,
+1384	0x2f3b0	nach deren Tod, 1626, mit Helene Fourment (1630). Verschiedene
+1385	0x2f3ef	Reisen in diplomatischen Aufträgen nach Madrid, Paris u. London;
+1386	0x2f430	seit 1635 auf s. Landschlößchen Steen lebend. Die künstlerische
+1387	0x2f470	Entwicklung: In s. frühen Epoche nimmt R. die Elemente der ital.
+1388	0x2f4b1	Renaissance u. des Manierismus auf u. lernt in Italien die
+1389	0x2f4ec	Antike kennen. In den auf die ital. Reise folgenden Jahren,
+1390	0x2f528	1608-15, tritt s. persönlicher Stil hervor u. wird 1615-20 ver-
+1391	0x2f568	stärkt durch den barocken Drang nach leidenschaftlicher Bewe-
+1392	0x2f5a6	gung u. Kraftäußerung. Das Jahrzehnt 1620-30 bringt eine weitere
+1393	0x2f5e7	Vertiefung s. Kunst. In s. Geschichtsbildern bringt er eine Ver-
+1394	0x2f628	schmelzung von Gegenwartsereignissen, Mythologie u. Allegorie.
+1395	0x2f667	Landschaften werden häufiger, die Figuren werden mit dem Raum
+1396	0x2f6a5	verschmolzen. Das letzte Jahrzehnt bringt eine nochmalige Stei-
+1397	0x2f6e5	gerung der Leuchtkraft der Farben u. Verinnerlichung der Kunst.
+1398	0x2f725	R. hat in gleicher Vollendung religiöse, geschichtliche, alle-
+1399	0x2f764	gor. u. mythol. Darstellungen, Bildnisse, Landschaften, Tier-
+1400	0x2f7a2	stücke u.a. geschaffen. Er hatte einen außerordentlich großen
+1401	0x2f7e0	Werstattbetrieb, in dem außer s. Schüler, von denen der bedeu-
+1402	0x2f81f	tenste van Dyck war, auch selbständige Meister beschäftigt
+1403	0x2f85a	wurden, wie Snyders u. de Vos für Tierdarstellungen, van Uden u.
+1404	0x2f89b	Wildens für Landschaften usw. Sein Einfluß auf die Kunst der
+1405	0x2f8d8	Folgezeit war ungeheuer.
+1406	0x2f8f1	Einige Hauptwerke: religiöse: 3teiliges Altargemälde für die
+1407	0x2f92e	Jesuitenkirche in Mantua; Kreuzaufrichtung, 1610-11; Kreuzab-
+1408	0x2f96c	nahme, 1611-14; Das <große> Jüngste Gericht, 1615-16; Das
+1409	0x2f9a6	<kleine> Jüngste Gericht, 1618-20; Himmelfahrt Mariä, 1626;
+1410	0x2f9e2	Altar des hl. Ildofonso, 1630-32; Hl. Cäcilie, 1639-40.
+1411	0x2fa1a	Hist.-mythol.: Folge von 21 Bildern zur Geschichte der Maria von
+1412	0x2fa5b	Medici, 1621-25; Amazonenschlacht, um 1615-20; Raub der Töchter
+1413	0x2fa9b	des Leukippos, um 1615-20. Landschaften: Landschaft mit Philemon
+1414	0x2fadc	und Baucis, um 1620; Landschaft mit Regenbogen, um 1635.
+1415	0x2fb15	Bildnisse: Selbstbildnis mit Isabella Brant, 1609-10; Bildnis
+1416	0x2fb53	der Maria von Medici, um 1625; Bildnis seiner beiden Söhne, um
+1417	0x2fb92	1625; Helene Fourment im Pelzmantel, um 1638; Helene Fourment
+1418	0x2fbd0	mit ihren beiden ältesten Kindern, um 1636.
+1419	0x2fbfc	20
+1420	0x2fbff	DYCK, Anthonius van, fläm. Maler u. Radierer, Antwerpen 1599-
+1421	0x2fc3d	1641 London, gehört zu den größten Meistern der fläm. Kunst, als
+1422	0x2fc7e	Porträtist zu den größten Meistern überhaupt, lernte in der
+1423	0x2fcba	Werkstatt des Romanisten H. van Balen, trat um 1616 in die
+1424	0x2fcf5	Werkstatt von Rubens ein als Schüler u. Mitarbeiter, 1620-21 in
+1425	0x2fd35	London, darauf in Italien als gesuchter Porträtist, 1627 wieder
+1426	0x2fd75	in Antwerpen, 1630 Hofmaler der Erzherzogin Isabella, 1632ff.
+1427	0x2fdb3	Hofmaler in London. In s. Kunst geht er von Rubens aus, bildete
+1428	0x2fdf3	aber den Stil weiter zu feineren Farbnuancen, zu schlanken
+1429	0x2fe2e	Figuren empfindsamer Vornehmheit. Im Bildnis ein scharfer Be-
+1430	0x2fe6c	obachter u. dabei von vornehmster Haltung. D. malt religiöse
+1431	0x2fea9	Werke und von 1635 an fast ausschließlich Bildnisse. Sein
+1432	0x2fee3	Einfluß auf die Bildnismalerei, bes. die englische, war sehr
+1433	0x2ff20	groß.
+1434	0x2ff26	Werke: Kreuztragung, 1617; Ausgießung des hl. Geistes; Der
+1435	0x2ff61	trunkene Silen; Verspottung Christi, um 1620; Gefangennahme
+1436	0x2ff9d	Christi; Martyrium des hl. Sebastian; Madonna del Rosario, um
+1437	0x2ffdb	1630; Beweinung Christi; Hl. Sebastian. Porträts: Selbstbild-
+1438	0x30019	nisse; Kardinal Bentivoglio, 1632-24; Luisa de Tassis; Gruppen-
+1439	0x30059	bildnis d. köngl. Familie, 1632; Reiterporträt Karls I.
+1440	0x30091	20
+1441	0x30094	VERMEER (van der Meer), Jan, gen. V. van Delft, niederl. Maler,
+1442	0x300d4	Delft 1632-1675 Delft, Hauptmeister der holl. Malerei des
+1443	0x3010e	17. Jahrhunderts, schuf haupts. gegenständlich sehr einfache
+1444	0x3014b	Innenraumbilder, die man nicht als Genrebilder bezeichnen kann:
+1445	0x3018b	meist nur eine einzige Figur bei oft ganz belangloser Tätig-
+1446	0x301c8	keit. Die Wirkung der Bilder beruht auf der streng ausge-
+1447	0x30202	glichenen Komposition und den aufs feinste aufeinander abge-
+1448	0x3023f	stimmten Farben, meist Komplementärfarben, besonders ein kühles
+1449	0x3027f	Blau und ein leuchtendes Gelb. Da das Gegeneinandersetzen der
+1450	0x302bd	Farbflächen oft der einzige Stimmungsträger der Bilder V.s ist,
+1451	0x302fd	hat die moderne gegenstandslose <absolute> Malerei gerne V. als
+1452	0x3033d	einen ihrer Vorläufer angesehen. Das Gesamtwerk besteht aus
+1453	0x30379	knapp 40 Bildern.
+1454	0x3038b	Hauptwerke: Bad der Diane, vor 1656 (noch fremde Einwirkungen
+1455	0x303c9	spürbar haupts. Rembrandts und des ital. Barock); Kupplerin,
+1456	0x30406	1656; Briefleserin am Fenster; Spitzenklöpplerin; Dame mit dem
+1457	0x30445	Perlenhalsband; Herr und Dame beim Wein; Dame am Spinett; Das
+1458	0x30483	Milchmädchen; Der Künstler in seinem Atelier; Ansicht van
+1459	0x304bd	Delft; Perlenwägerin; Soldat und lächelndes Mädchen; Mädchen-
+1460	0x304fb	kopf; Der Brief; Frau am Fenster.
+1461	0x3051d	31
+1462	0x30520	DAVID, Jacques-Louis, franz. Maler, Paris 1748 bis 1825 Brüssel,
+1463	0x30561	Begründer und Hauptmeister des franz. Klassizismus, anfangs von
+1464	0x305a1	Boucher beeinflußt, Schüler von Vien, 1775-80 in Rom, dort
+1465	0x305dc	Wandel s. künstlerischen Anschauungen unter dem Einfluß antiker
+1466	0x3061c	Kunstwerke. Sein Name wurde bekannt durch s. 'Andromache, den
+1467	0x3065a	toten Hektor beweinend, 1783, Ecole des beaux-arts, auf Grund
+1468	0x30698	dessen er in die Akad. aufgenommen wurde. Epochemachend s.
+1469	0x306d3	'Schwur der Horatier', 1785, der den Bruch mit dem Rokoko
+1470	0x3070d	bedeutete und den franz. Klassizismus einleitete. In der Revolu-
+1471	0x3074e	tionszeit begeisterter Anhänger Robespierres, später Napoleons
+1472	0x3078d	u. dessen bevorzugter Hofmaler. Nach der Restauration 1816 zur
+1473	0x307cc	Flucht gezwungen, wandte er sich nach Brüssel, wo er den Rest s.
+1474	0x3080d	Lebens verbrachte. Seinen von der Linie her bestimmten Stil hat
+1475	0x3084d	D. am Vorbild antiker Plastik entwickelt; er sah vor allem auf
+1476	0x3088c	Plastizität der Körper, auf strenge Bildordnung, in der Thematik
+1477	0x308cd	auf Verherrlichung der antiken Mythologie u. Geschichte; die
+1478	0x3090a	Farbe ist nut ein sekundäres Element. Lange Zeit hindurch
+1479	0x30944	herrschte er als unbedingtes Haupt der Klassizisten, bis s.
+1480	0x30980	Einfluß allmählich dem der Romantiker weichen mußte. Aus s.
+1481	0x309bc	Atelier gingen u.a. hervor: Gerard, Gros, Isabey, Ingres. D.
+1482	0x309f9	war daneben ein großer Porträtist, dem scharf charakterisierende
+1483	0x30a3a	Bildnisse von vornehmer Haltung gelangen; diese Seite s. Kunst
+1484	0x30a79	wird heute als die lebendigste empfunden.
+1485	0x30aa3	Hauptwerke: Mars u. Minerve, 1771; Schwur der Horatier, 1784;
+1486	0x30ae1	Tod des Sokrates, 1787; Paris u. Helena, 1788; Der tot Marat,
+1487	0x30b1f	1793; Raub der Sabinerinnen, 1799; Napoleon auf dem Gr. St.
+1488	0x30b5b	Bernhard, 1800; Krönung Napoleons, 1806-07; Amor u. Psyche,
+1489	0x30b97	1817; Mars, Venus u. die Grazien, 1823. Bildnisse: Mr. u. Mme
+1490	0x30bd5	Pecoul, 1783; Selbstbildnis, um 1785 u. 1794; Mme Chalgrin,
+1491	0x30c11	1792; Mr. u. Mme Seriziat, 1795; Bonaparte, 1799; Mme Recamier,
+1492	0x30c51	1800; Papst Pius VII, 1805; Bildnis der <Maraichere>, 1795.
+1493	0x30c8d	36
+1494	0x30c90	GOYA, Francisco de, span. Maler, Radierer u. Lithograph,
+1495	0x30cc9	Fuentetodos 1746-1828 Bordeaux, der größte span. Meister s. Zeit
+1496	0x30d0a	u. einer der größten überhaupt, um 1766 Schüler von Bayeu in
+1497	0x30d47	Madrid, war in Italien, 1775 ff. in Madrid, 1776 ff. für die
+1498	0x30d84	Teppichmanufaktur tätig, 1798 ff. Hofmaler, 1824 ff. in Frank-
+1499	0x30dc3	reich. G. war außerordentlich vielseitig u. wandlungsfähig. In
+1500	0x30e02	s. ersten Schaffenszeit, etwa 1771-94, gehörte er dem ausgehen-
+1501	0x30e42	den Rokoko an. Unter dem Einfluß Mengs u. bes. Tiepols u. der
+1502	0x30e80	Venezianer hat er dekorative Szenen in leuchtenden Farben
+1503	0x30eba	geschaffen als Kartons für die Gobelinmanufaktur. Mitte der 90er
+1504	0x30efb	Jahre vertieft sich s. Kunst u. nimmt die Errungenschaften der
+1505	0x30f3a	Romantik u. des Impressionismus vorweg. In duftiger lockerer
+1506	0x30f77	Farbgebung führt er die Malerei des Valazquez weiter, erfährt
+1507	0x30fb5	den Einfluß Rembrandts u. muß alte Niederländer wie Breugel u.
+1508	0x30ff4	Bosch auf sich haben wirken lassen. Er wird ein hervorragender
+1509	0x31033	Porträtist. Großen Einfluß hatte der nationale Befreiungskrieg
+1510	0x31072	gegen die napoleon. Herrschaft auf s. Schaffen. Mit unerbitt-
+1511	0x310b0	licher Wahrheitsliebe schildert er die Schrecken von Krieg u.
+1512	0x310ee	Not; s. Weltanschauung wird pessimistisch. Es entstehen s.
+1513	0x31129	grandiosen graph. Werke: Caprichos, Desastres de la guerra.
+1514	0x31165	Durch Anwendung der Aquatintatechnik erreicht er Helldunkel-
+1515	0x311a2	wirkungen, die das Unheimliche u. Dämonische ausdrücken. Weniger
+1516	0x311e3	bedeutend als Maler relig. Bilder. In allen übrigen Genres ist
+1517	0x31222	G. s. weit vorrausgeeilt u. hatte nachhaltigsten Einfluß auf die
+1518	0x31263	gesamte spätere Kunst.
+1519	0x3127a	Haupterke: Teppichvorlagen: Tanz im Manzanarestal, 1777;
+1520	0x312b3	Spaziergang in Andalusien, 1777; Töpfermarkt, 1778; Zollwächter,
+1521	0x312f4	1779; Der Herbst, 1786; Wasserträgerinnen, 1787. Ölgemälde: Die
+1522	0x31334	nackte Maja, Die bekleidete Maja, 1800-02; Die Erschießung von
+1523	0x31373	Straßenkämpfern durch die Franzosen, 1808. Bildnisse: Der Maler
+1524	0x313b3	Bayeu (s. Schwiegervater), 1796; Karl IV u. s. Familie, 1800;
+1525	0x313f1	Königin Maria Luise. Graph. Werke: Caprichos (80 Aquatintablät-
+1526	0x31431	ter in Federstrichmanier), 1796-98; Desastres de la guerra (82
+1527	0x31470	Radierungen), 1808-15 (vollst. Ausg. 1863); Tauromaquia (33
+1528	0x314ac	Radierungen), 1815. Bilder aus der Spätzeit: Der Scherenschlei-
+1529	0x314ec	fer, um 1826; Die Wasserträgerin, um 1826.
+1530	0x31517	21
+1531	0x3151a	CORNELIUS, Peter v., dt. Maler, Düsseldorf 1783-1867 Berlin,
+1532	0x31557	Schüler der Düsseldorfer Akad, 1811 in Rom, wo er sich den
+1533	0x31592	Nazarenern um Overbeck anschloß, 1819 von Kronprinz Ludwig nach
+1534	0x315d2	München berufen zur Ausschmückung der Glyptothek, 1825 ff.
+1535	0x3160d	Direktor der Akad.; 1814 von Friedrich Wilhelm IV. nach Berlin
+1536	0x3164c	berufen, außer einigen Aufenthalten in Rom dort tätig. Der
+1537	0x31687	klassizist. geschulte erwies sich schon in s. 1. Hauptwerk, den
+1538	0x316c7	Federzeichnungen zu Goethes Faust, 1809-11 (1816 in Kupferstich
+1539	0x31707	erschienen), als Romantiker, etwa im Sinne der franz. Romantik
+1540	0x31746	(Delacroix). In Rom beteiligte er sich an der Ausmalung der Casa
+1541	0x31787	Bartholdy mit 2 Fresken aus der Josephsgeschichte, 1816-17, ohne
+1542	0x317c8	zum eig. Nazarener zu werden. Ihm schwebte eine dt. Monumental-
+1543	0x31808	malerei vor; diese konnte er realisieren, als ihm die Ausmalung
+1544	0x31848	der Gloyptothek in München übertragen wurde: Fresken des Troja-
+1545	0x31888	ner-Saales der Glyptothek, 1820-30.
+1546	0x318ac	Der Stil C.' vereinigt klassizist. u. romant. Strömungen, ist
+1547	0x318ea	stark in der Zeichnung, erfindungsreich. Es mangelt ihm der Sinn
+1548	0x3192b	für die Farbe u., da er sich allen neuen Strömungen verschloß,
+1549	0x3196a	wurde er allmählich akademisch u. vereinsamte bei allen äußeren
+1550	0x319aa	Ruhm. An Hauptwerken sind noch zu nennen: Das jüngste Gericht,
+1551	0x319e9	1836-39, Die apokalyptischen Reiter, 1846.
+1552	0x31a14	13
+1553	0x31a17	CHARDIN, Jean-Baptiste-Simeon, franz. Maler, Paris 1699-1779
+1554	0x31a54	Paris, Hauptmeister des 18. Jh., vertritt mit s. Kunst der
+1555	0x31a8f	Stilleben, der Genremalerei u. schlichter Pastellbildnisse die
+1556	0x31ace	bürgerliche Richtung gegenüber der höfischen eines Boucher.
+1557	0x31b0a	Schüler von Cazes, knüpfte an die Kunst der Niederländer an; in
+1558	0x31b4a	der Feinheit der Lichtabstufungen, der Farbzusammenstellung u.
+1559	0x31b89	im klaren Bildaufbau ist er über die Holländer hinausgegangen.
+1560	0x31bc8	Seine Bilder, Wunderwerke der Farbe, drücken die Poesie der
+1561	0x31c04	einfachen Dinge zauberhaft aus. Bindeglied von der holl. Kunst
+1562	0x31c43	zum malerischen Realismus des 19. Jh.
+1563	0x31c69	Werke: La pourvoyeuse (Die Magd), 1739; Die fleißige Mutter,
+1564	0x31ca6	1740; Das Tischgebet, 1740; Der Knabe mit dem Kreisel; Junger
+1565	0x31ce4	Mann, s. Bleistift spitzend; Die Köchin; Madame Chardin.
+1566	0x31d1d	14
+1567	0x31d20	TISCHBEIN, dt. Malerfamilie, des 18./19. Jh.; Johann Heinrich
+1568	0x31d5e	Wilhelm, dt. Maler, Haina 1751-1829 Eutin, der wegen s. Goethe-
+1569	0x31d9e	bildnisses u. s. Freundschaft mit Goethe bekanntester Maler der
+1570	0x31dde	Familie, Schüler s. Onkels Johann Jakob T. in Hamburg, bereiste
+1571	0x31e1e	Holland, die Schweiz u. Italien, 1787 ff. in Neapel, 1789
+1572	0x31e58	Direktor der Akad. in Neapel, 1800 ff. in Hamburg, ab 1809 in
+1573	0x31e96	Eutin tätig. T. war teils ein von der Antike begeisteter
+1574	0x31ecf	Klassizist, teils ein von den Niederländern beeinflußter Rea-
+1575	0x31f0d	list. Außer Bildnissen schuf er Tier-, Frucht- u. Blumenstücke,
+1576	0x31f4d	Geschichtsbilder. Sein bei weitem bedeutendstes Werk: Goethe in
+1577	0x31f8d	der röm. Campagna, 1787. Ferner die Federzeichnung: Goethe am
+1578	0x31fcb	Fenster. Bildnisse der Herzogin Anna Amalia von Sachsen-Weimar,
+1579	0x3200b	Bildnis der Dichterin Christine Westphalen. Er veröffentlichte:
+1580	0x3204b	Homer, nach Antiken gezeichnet, 1801 u. 1821.
+1581	0x32079	22
+1582	0x3207c	TURNER, William, engl. Maler, London 1775-1851 London (Chelsea),
+1583	0x320bd	Hauptmeister der engl. Landschaftsmalerei, begann mit Architek-
+1584	0x320fd	tur- u. Landschaftszeichnungen, wandte sich um 1800 der Öl-
+1585	0x32139	malerei zu u. begann mit Landschafts- u. Meerbildern, die oft
+1586	0x32177	durch mytholg. oder bibl. Figuren belebt sind; es sind pathe-
+1587	0x321b5	tische Bilder, beeinflußt von Poussin u. Claude Lorrain, den
+1588	0x321f2	Niederländern u. Richard Wilson; er wurde ein Hauptmeister der
+1589	0x32231	engl. Romantik. Es folgten Reisen in die Schweiz, nach
+1590	0x32268	Frankreich, Belgien, Holland u. Deutschland. 1819 kam er zum
+1591	0x322a5	Lagunenstadt Venedig u. die venez. Kunst beeindruckten ihn in
+1592	0x322e3	der Folge am stärksten. Er wurde zum Maler der in der wechseln-
+1593	0x32323	den Wirkung von Licht, Luft u. Weite erscheinenden Welt,
+1594	0x3235c	studierte die Farbwirkungen u. begann Komplementärfarben neben-
+1595	0x3239c	einanderzusetzen u. das Verfahren der Neo-Impressionisten vor-
+1596	0x323db	wegzunehmen. In s. Spätzeit lösten sich die festen Umrisse der
+1597	0x3241a	Gegenstände immer mehr auf. Die Lichtwirkungen werden zu Visio-
+1598	0x3245a	nen gesteigert. Die atmosphärischen Erscheinungen sollten symbo-
+1599	0x3249b	lisch den kosmischen Kampf von Licht und Dunkel spiegeln.
+1600	0x324d5	Einige Hauptwerke: Einschiffung der Königin von Saba; Nelsons
+1601	0x32513	Tod bei Trafalgar, 1808; Odysseus verspottet Polyphem, 1828;
+1602	0x32550	Einholung des Fighting Temeraire, 1839; Rain, Steam and Speed,
+1603	0x3258f	1844.
+1604	0x32595	15
+1605	0x32598	SCHWIND, Moritz v., österr.-dt. Maler u. Zeichner, Wien 1804-
+1606	0x325d6	1871 München, Hauptvertreter der süddt. Romantik, 1821 Schüler
+1607	0x32615	der Wiener Akad., seit 1828 der Münchner Akad. unter Cornelius,
+1608	0x32655	1835 in Rom, 1839-44 in Karlsruhe, 1844-47 in Frankfurt a. M.,
+1609	0x32694	seit 1847 als Akad.-Prof. in München. Nach schwankenden Anfängen
+1610	0x326d5	fand Sch. seine eigentliche Berufung in der Gestaltung der dt.
+1611	0x32714	Märchenwelt. In diesen Darstellungen drückt sich das Wesen der
+1612	0x32753	süddt. Spätromantik wohl am reinsten aus.
+1613	0x3277d	Hauptwerke: Ritter Kurts Brautfahrt, 1835-40; Der Ritt des
+1614	0x327b8	Falkensteiners, 1843-44; Sängerkrieg auf der Wartburg, 1844-46;
+1615	0x327f8	Hochzeitsmorgen, 1845-47; Die 7 Raben, 1857; Die Morgenstunde,
+1616	0x32837	1858; Hochzeitsreise, 1862; Rübezahl. Fresken: Märchenkomposi-
+1617	0x32876	tionen für den Tiecksaal, 1833-34. Als Zeichner: Holzschnitt-
+1618	0x328b4	illustrationen für die 'Fliegenden Blätter' u. 'Münchener Bil-
+1619	0x328f3	derbogen'.
+1620	0x328fe	13
+1621	0x32901	FRIEDRICH, Kaspar David, dt. Maler, Greifswald 1774-1840
+1622	0x3293a	Dresden, Hauptmeister der dt. Romantik, begann 1794 s. Studien
+1623	0x32979	in Kopenhagen u. kam 1795 nach Dresden, 1817 ff. Lehrer an der
+1624	0x329b8	Akad. Dresden. Er war fast ausschließlich Landschafter u. wohl
+1625	0x329f7	der charakteristischste Repräsentant der dt. Romantik. Äußerlich
+1626	0x32a38	übernahm er etwas von den Motiven der holl. Malerei, doch sah er
+1627	0x32a79	die Natur auf völlig neue Art. Er sah die Herbst- u. Winter-
+1628	0x32ab6	stimmungen, Dämmerung, Nebel u. Mondschein als Zustand der
+1629	0x32af1	menschlichen Seele, oft sybolisiert durch eine Rückenfigur,
+1630	0x32b2d	welche in die Weite blickt.
+1631	0x32b49	Werke: Das Kreuz im Gebirge, 1808; 2 Männer in Betrachtung des
+1632	0x32b88	Mondes, 1819; Der Sturzacker, um 1820-30; Sonnenaufgang bei
+1633	0x32bc4	Neubrandenburg, um 1830-35.
+1634	0x32be0	14
+1635	0x32be3	RUNGE, Phillip Otto, dt. Maler, Wolgast (Pommern) 1777-1810
+1636	0x32c1f	Hamburg, Hauptmeister der dt. Romantik, 1799-1801 Schüler der
+1637	0x32c5d	Kopenhagener Akad., 1801-1804 in Dresden, wo er dem Kreis der
+1638	0x32c9b	Romantiker um Tieck nahetrat, seit 1804 meist in Hamburg tätig.
+1639	0x32cdb	R. schuf Bildnisse u. allegor. Zeichnungen u. Malereien. In s.
+1640	0x32d1a	Bildnissen ist er ein hervorragender Biedermeier-Porträtist, in
+1641	0x32d5a	s. Naturallegorien hat er das romant. Naturempfinden als einer
+1642	0x32d99	der ersten zum Ausdruck gebracht. Neben Friedrich der bedeu-
+1643	0x32dd6	tendste Vertreter der dt. Romantik.
+1644	0x32dfa	Sein Hauptwerk ist der Zyklus 'Die Tageszeiten': die Entwürfe
+1645	0x32e38	von 1803, Der Morgen, 1808/09. Bildnisse: Die Kinder Hülsenbeck,
+1646	0x32e79	1805/06; Die Eltern des Malers, 1806; Selbstbildnis mit Frau u.
+1647	0x32eb9	Bruder, 1805; Seine Frau mit Kind; Die Quelle; Ruhe auf der
+1648	0x32ef5	Flucht nach Ägypten, um 1805/06.
+1649	0x32f16	23
+1650	0x32f19	DELACROIX, Eugene, franz. Maler, Lithograph u. Radierer,
+1651	0x32f52	Charenton 1798-1863 Paris, Hauptmeister der franz. Romantik,
+1652	0x32f8f	seit 1815 Schüler Guerins, weitergebildet durch das Studium von
+1653	0x32fcf	Rubens u. Veronese; bestimmenden Einfluß auf ihn gewannen
+1654	0x33009	Gericault u. Constable. Aufsehen erregte er 1822 mit s. ersten
+1655	0x33048	Hauptwerk, der 'Dantebarke'. Damit stellte er sich der Schule
+1656	0x33086	von Ingres entgegen u. scharte die junge Romantikergeneration um
+1657	0x330c7	sich. 1825 Reise nach London, 1832 nach Marokko u. Spanien. In
+1658	0x33106	s. Malstil führt er die Bestrebungen von Gericault fort; s.
+1659	0x33142	Temperament u. der malerischen Kraft nach berührt er sich
+1660	0x3317c	vielfach mit Rubens. D. war sehr vielseitig u. stand mit allen
+1661	0x331bb	künstlerischen u. literarischen Strömungen seiner Zeit in
+1662	0x331f5	Fühlung. Die Vorwürfe für s. Historienbilder entnahm er den
+1663	0x33231	Dichtungen Shakespeares, Dantes, Byrons, W. Scotts. Er schuf
+1664	0x3326e	Monumentalmalereien, relig. Darstellungen, Porträts, war der
+1665	0x332ab	hervoragendste Tiermaler s. Zeit, schuf auch Lithographien zu
+1666	0x332e9	Dichtwerken.
+1667	0x332f6	Hauptwerke: Die Dantebarke: Dante u. Vergil in der Hölle, 1822;
+1668	0x33336	Gemetzel auf Chios, 1824; Freiheit die das Volk auf die
+1669	0x3336e	Barrikaden führt; Frauen von Algier, 1834; Einnahme von Konstan-
+1670	0x333af	tinopel, 1840; Ruhende Odaliske, 1847. Monumentalmalerei: Salon
+1671	0x333ef	du Roi, 1834-38; Mittelfeld der Apollo-Gal., 1851; Seitenkapelle
+1672	0x33430	der Kirche St-Sulpice, 1853-61.
+1673	0x33450	26
+1674	0x33453	MONET, Claude, franz. Maler, Paris 1840-1926 Giverny, Hauptmei-
+1675	0x33493	ster des franz. Impressionismus, lernte in s. Jugend Boudin
+1676	0x334cf	kennen, später Pissarro, trat 1862 in das Atelier von Gleyre
+1677	0x3350c	ein, wo er mit Renoir, Bazille u. Sisley zusammentraf. Nachhal-
+1678	0x3354c	tig war er von Manet beeindruckt worden. Er wandte sich vor
+1679	0x33588	allem der Landschaftsmalerei zu u. kam selbstständig zu immer
+1680	0x335c6	intersiveren Freilichtstudien, indem er ein- u. dasselbe Motiv
+1681	0x33605	immer wieder malte, zu den verschiedensten Tagesstunden, bei
+1682	0x33642	immer wechselnder Beleuchtung. Beispiel solcher Serien: s. Folge
+1683	0x33683	von 12 Darstellungen der Kathedrale von Rouen, 1894 ff. M. war
+1684	0x336c2	in s. Frühzeit auch von Courbet (für Figurenbilder) u. Jongkind
+1685	0x33702	(als Landschafter) beeinflußt worden. 1870 kam er nach London u.
+1686	0x33743	sah dort die engl. Landschafter, vor allem Constable u. Turner,
+1687	0x33783	die ihn nachhaltig beeindruckten. Seine Palette hellte sich auf.
+1688	0x337c4	Sein Bild: 'Impression, Soleil levant', 1872, gab Veranlassung
+1689	0x33803	zur Kennzeichnung der ganzen impressionistischen Bewegung. M.
+1690	0x33841	malte nun Landschaften aus der Normandie u. Pariser Straßenbil-
+1691	0x33881	der. Etwas später zog er von Paris fort nach Argenteuil u. malte
+1692	0x338c2	dort immer wieder die Seine. Zuletzt lebte er in Giverny. M.
+1693	0x338ff	drang in die Wiedergabe der feinsten Farbenspiele immer weiter
+1694	0x3393e	vor unter Vernachlässigung der Form, so daß s. späten Werke wie
+1695	0x3397e	Vorstufen zu den heutigen Abstrakten anmuten, wie z.B. die
+1696	0x339b9	Folgen der Wasserrosen.
+1697	0x339d1	Einige berühmte Werke: Les femmes auxjardin, 1867; Le Dejeuner
+1698	0x33a10	dans un interieur; Le Pont d' Argenteuil, 1874; Das Frühstück im
+1699	0x33a51	Freien, 1875; St-Germain-l' Auxerrois, 1866; Seerosen, 1899.
+1700	0x33a8e	18
+1701	0x33a91	PISSARRO, Camille, franz. Maler u. Graphiker, St-Thomas
+1702	0x33ac9	(Antillen) 1830-1903 Paris,Hauptmeister des franz. Impressionis-
+1703	0x33b0a	mus, kam 1855 nach Paris, wo er sich Corot u. den Meistern von
+1704	0x33b49	Barbizon anschloß. Später lernte er Manet u. Monet kennen u.
+1705	0x33b86	wurde ihr Mitstrebender in den Entdeckungen des Impressionismus;
+1706	0x33bc7	mit Monet u. Sisley gehörte er zu den ersten impressionist.
+1707	0x33c03	Landschaftern. Anfänglich schuf er auch Interieurs u. Stilleben
+1708	0x33c43	aus dem bäuerlichen Leben, später wandte er sich ganz der
+1709	0x33c7d	Landschaft zu. Seine Pallete hellte sich mehr und mehr auf.
+1710	0x33cb9	Wahrscheinlich war die Berührung mit der Kunst von Constable -
+1711	0x33cf8	die er anläßlich einer Englandreise kennen lernte - nicht ohne
+1712	0x33d37	Einfluß auf ihn.In den 80er Jahren geriet er vorübergehend unter
+1713	0x33d78	den Einfluß der pointillistischen Malweise Seurats. Ebenso wie
+1714	0x33db7	Monet ist auch P. nie müde geworden, ein- u. dieselben Natur-
+1715	0x33df5	ausschnitte wieder u. wieder, in den verschiedensten Stimmungen
+1716	0x33e35	u. Beleuchtungen zu malen. Von 1893 an begannen s. Serien von
+1717	0x33e73	Straßenbildern aus Paris, Rouen u.a. Städten. P. schuf hervorra-
+1718	0x33eb4	gende Aquarelle, Radierungen u. Lithographien.
+1719	0x33ee3	20
+1720	0x33ee6	SISLEY, Alfred, franz. Maler, Paris 1839-1899 Moret-sur-Loing,
+1721	0x33f25	Hauptmeister des franz. Impressionismus, engl. Abstammung, trat
+1722	0x33f65	1862 in das Atelier des Klassizisten Gleyre ein, wo er Monet,
+1723	0x33fa3	Renoir u. Bazille kennenlernte, mit denen er sich befreundete.
+1724	0x33fe2	Sie alle malten viel im Wald von Fontainebleau. S., der in s.
+1725	0x34020	Frühzeit noch einige Interieurs u. Stilleben gemalt hatte, ging
+1726	0x34060	bald ganz zur Landschaftsdarstellung über. Er lebte in der
+1727	0x3409b	Umgebung von Paris: in Louveciennes, Bougival, Voisins u. Marly.
+1728	0x340dc	In s. Kunst begann S. mit toniger dunkler Malerei,beeinflußt von
+1729	0x3411d	Corot,den Meistern von Barbizon, Courbet u. Manet. Später lernte
+1730	0x3415e	er von Monet u. Pissarro, seine Palette hellte sich auf, seine
+1731	0x3419d	Frühlingslandschaften aus der Ile de France sind anmutigste
+1732	0x341d9	impressionis. Malerei; er gehörte den Impressionisten im engsten
+1733	0x3421a	Sinne an (mit Monet u. Pissarro), doch gab er die feste Struktur
+1734	0x3425b	der Bilder nie auf. Seine Malerei ist eine Verbindung des
+1735	0x34295	<paysage intime> der Schule von Barbizon mit der Licht- u.
+1736	0x342d0	Luftmalerei Monets.
+1737	0x342e4	Beisp.: Ansteigender Weg, 1870; Straße bei Marly, 1871; Brücke
+1738	0x34323	bei Argenteuil, 1872; Frühschnee in einem franz. Dorf; Über-
+1739	0x34360	schwemmung in Port-Marly, 1876; Seine-Landschaft, 1879.
+1740	0x34398	19
+1741	0x3439b	RENOIR, Auguste, franz. Maler, Graphiker u. Bildhauer, Limoges
+1742	0x343da	1841-1919 Cagnes, Hauptmeister des franz. Impressionismus,
+1743	0x34415	1861/62 Schüler von Gleyre, lernte Monet, Bazille u. Sisley
+1744	0x34451	kennen, mit denen er nach der Natur zu malen begann. Anfangs
+1745	0x3448e	stand s. Kunst noch unter dem Einfluß Courbets, später hellte
+1746	0x344cc	sich seine Palette unter dem Einfluß Montes auf, er ging zu
+1747	0x34508	hellen Rot-,Rosa- u. Blautönen über; doch wurde R. nicht wie die
+1748	0x34549	anderen Impresionisten zum reinen Landschafter; stets bevorzugte
+1749	0x3458a	er das Figurenbild u. das Porträt. Mitte der 80er Jahre setzte
+1750	0x345c9	eine Epoche einer vom Impresionismus wegführenden Formverfesti-
+1751	0x34609	gung mit stärker hervortretender Kontur u.plastischer Modellier-
+1752	0x3464a	ung der Figuren ein. Später kehrte er zu leuchtenden, duftigen
+1753	0x34689	Farbtönen zurück, doch gab er die Errungenschaften s. <klass.>
+1754	0x346c8	Epoche der Formverfestigung nicht mehr auf. R. schuf einige
+1755	0x34704	Lithographien, Radierungen u. Plastiken (aus der Spätzeit, von
+1756	0x34743	Gehilfen ausgeführt).
+1757	0x34759	Einige Hauptwerke: In der Loge, 1874; Moulin de la Galette,1876;
+1758	0x3479a	Am Frühstückstisch, 1879; Das Frühstück der Ruderer, 1881;
+1759	0x347d5	Badende Mädchen; Badende, 1904-06; Badende Frauen, 1916.
+1760	0x3480e	19
+1761	0x34811	MANET, Edouard, franz. Maler u. Graphiker, Paris 1832-1883
+1762	0x3484c	Paris, Hauptmeister des franz. Impressionismus, 1851-56 Schüler
+1763	0x3488c	von Couture, bereiste Deutschland, Holland, Italien u. 1865
+1764	0x348c8	Spanien, tätig in Paris, M. ging in s. Kunst auf die großen
+1765	0x34904	Spanier (Velazquez, Goya) u. Hals zurück, wurde auch von den
+1766	0x34941	Realisten, bes. Courbet beeinflußt. Er arbeitete mit großflächi-
+1767	0x34982	gen Gegensätzen von hellen u. dunklen Partien. Von den 60er Jah-
+1768	0x349c3	ren an hellte sich s. Farbgebung immer mehr auf. 1863 stellte M.
+1769	0x34a04	im <Salon der Zurückgewiesenen> s. Gemälde 'Frühstück im Freien'
+1770	0x34a45	(1861) u. 1865 'Die Olympia' aus; beide erregten Stürme der Ent-
+1771	0x34a86	rüstung u. offenbarten die neue Sehweise M.s. Sein Einfluß auf
+1772	0x34ac5	die Impressionisten war groß, u. später wurde auch er seiner-
+1773	0x34b03	seits von den Impressionisten beeinflußt; Impressionist im enge-
+1774	0x34b44	ren Sinne u. Landschaftsmaler ist M. nie gewesen: er war stets
+1775	0x34b83	Figurenmaler.
+1776	0x34b91	Weitere bekannte Werke: Frühstück im Atelier, 1868; Erschießung
+1777	0x34bd1	Kaiser Maximilians, 1868/69; Der Balkon; Bildnis Zola, 1868;
+1778	0x34c0e	Bildnis Mallarme, 1876; Le bon Bock, 1873; Die Kellnerin, 1878;
+1779	0x34c4e	Bar in den Folies-Bergere, 1881.
+1780	0x34c6f	15
+1781	0x34c72	REDON, Odilon, franz. Maler u. Graphiker, Bordeaux 1840-1916
+1782	0x34caf	Paris, Hauptvertreter des franz. Symbolismus in der Kunst,
+1783	0x34cea	Schüler von Gerome, Bresdin u. Fantin-Latour, schloß sich von
+1784	0x34d28	Anfang an nicht den Impressionisten, seinen Altersgenossen an,
+1785	0x34d67	sondern suchte phantastische Vorstellungen u. Visionen zu ge-
+1786	0x34da5	stalten. Er studierte Delacroix, ging auf Bosch und Breugel zu-
+1787	0x34de5	rück, auch Goya war ihm wichtig u. für s. Motivwelt literarische
+1788	0x34e26	Vorbilder wie E. A. Poe u. Flaubert. Die literarischen Symbol-
+1789	0x34e65	isten um 1881 erkannten die ihnen gleichgerichtete Tendenz bei
+1790	0x34ea4	ihm, später verehrten ihn die <Nabis> u. heute die Surrealisten
+1791	0x34ee4	als Vorläufer. 1883-89 entstanden ausschließlich graph. Blätter;
+1792	0x34f25	in s. letzten Zeit bevorzugte R. das Pastell (Blumenpastelle u.
+1793	0x34f65	-aquarelle). Lithogr. Folgen: Dans le reve, 1878; Apocalypse de
+1794	0x34fa5	Saint-Jean, 1883; Tentation de Saint-Antoine, 1888; Les Fleurs
+1795	0x34fe4	du Mal, 1890.
+1796	0x34ff2	24
+1797	0x34ff5	HODLER, Ferdinand, schweiz. Maler, Bern 1853-1918 Genf, der
+1798	0x35031	- neben Böcklin - bedeutendste Schweizer Maler der Neuzeit,
+1799	0x3506d	Schüler von B. Menn in Genf, wo er - abgesehen von Reisen - bei-
+1800	0x350ae	nahe stets lebte. H. ging in s. Kunst von Menn aus, beeinflußt
+1801	0x350ed	von Corot u. den franz. Meistern des Realismus (Courbet) u. ent-
+1802	0x3512e	wickelte einen eigenen kräftigen realist. Stil bis etwa 1890.
+1803	0x3516c	Mit der 'Nacht' (1890) wendet sich H. vom Naturalismus ab u.
+1804	0x351a9	entwickelt den für s. zweite Phase charakteristischen Stil in
+1805	0x351e7	scharfem Gegensatz zur Kunst des Impressionismus. Er schuf groß-
+1806	0x35228	flächige Kompositionen symbolischen Inhaltes mit der Linie als
+1807	0x35267	Ausdrucksträger. Mit einem großen Teil s. Werkes gehört H. dem
+1808	0x352a6	Symbolismus u. dem Jugendstil an. Die Inhalte s. Kunst sind: die
+1809	0x352e7	monumentale Vergegenwärtigung schweiz. Geschichte; ein neuer,
+1810	0x35325	mit Hilfe des <Parallelismus> u. kräftiger Farbflächen ent-
+1811	0x35361	wickelter Landschaftsstil; ein neuer Porträtstil des starken
+1812	0x3539e	Ausdrucks, mit dem H. Vorläufer des Expressionismus wird.
+1813	0x353d8	Hauptwerke des Realismus: Selbstbildnis ,1872; Der Tischler in
+1814	0x35417	der Werkstatt, 1879; Das moderne Grütli, 1887. Werke des Symbo-
+1815	0x35457	lismus: Die Nacht, 1890; Die Entäuschten, 1892; Der Auserwählte,
+1816	0x35498	1893; Der Tag, 1900; Die heilige Stunde, 1907; Rückzug der
+1817	0x354d3	Schweizer bei Marignano, 1896-1900; Auszug der Jenenser Stu-
+1818	0x35510	denten 1813, 1908; Wilhelm Tell, 1897. Landschaften: Thuner See,
+1819	0x35551	1909; Genfer See, 1908; Die Jungfrau, 1914. Porträts: General
+1820	0x3558f	Wille, 1915; Mathias Morhardt, 1913; Der Holzfäller, 1910.
+1821	0x355ca	21
+1822	0x355cd	BÖCKLIN, Arnold, schweiz. Maler, Basel 1827-1901 San Domenico
+1823	0x3560b	bei Fiesole, Schüler Schirmers in Düsseldorf, weitergebildet in
+1824	0x3564b	Antwerpen, Brüssel, Genf (bei Calame), Paris; war 1850-57 in
+1825	0x35688	Rom, dann wechselnder Wohnsitz, vor allem in Basel, München,
+1826	0x356c5	Zurüch und Florenz tätig. B. begann mit Landschaften in der Art
+1827	0x35705	der Romantiker, nahm in Rom die Tradition der <heroischen> Land-
+1828	0x35746	schaft auf, wobei ihm die Figur nicht nur bloße Staffage,
+1829	0x35780	sondern Stimmungsausdruck war. Nach u. nach entwickelte er s.
+1830	0x357be	eigenen Stil, in steter Auseinandersetzung mit dem von ihm abge-
+1831	0x357ff	lehnten Impressionismus: das ganze Bild auf einen einzigen Stim-
+1832	0x35840	mungsausdruck hin durchkomponiert; Farben von ungebrochener
+1833	0x3587c	Leuchtkraft; die Gestalten, mit Vorliebe die des antiken Mythos,
+1834	0x358bd	als Symbole der in der Natur wirkenden Kräfte. Später erweiterte
+1835	0x358fe	sich der Themenkreis: außer den anspruchsvollen symbolis. Darst.
+1836	0x3593f	auch zarte Landschaftsstudien, Portäts, humorvolle Szenen,
+1837	0x3597a	einige Plastiken. Die Kunst B.s bedeutet eine Erneuerung und
+1838	0x359b7	Weiterführung der romant. u. klass. Kunst.
+1839	0x359e2	Einige Hauptwerke: Pan im Schiff, 1859; Villa am Meer, 1864;
+1840	0x35a1f	Triton und Nereide, 1873; Gefilde der Seligen, 1878; Toteninsel,
+1841	0x35a60	mehrere Fassungen; Ruinen am Meere, mehrere Fassungen; Spiel der
+1842	0x35aa1	Wellen, 1883; Der Krieg, 1896.
+1843	0x35ac0	9
+1844	0x35ac2	ENSOR, James, belg. Maler u. Radierer, Ostende 1860-1949
+1845	0x35afb	Ostende, Hauptmeister der modernen belg. Malerei, begann unter
+1846	0x35b3a	dem Einfluß der Impressionisten, entwickelte s. eigentümlichen
+1847	0x35b79	realist.-symbolist. Stil u. schuf Karnevalsszenen, maskierte
+1848	0x35bb6	Menschen, Gespenster, Monstren usw.. In gewisser Weise setzte er
+1849	0x35bf7	die Tradition der Breugel u. Bosch fort, gefördert wurde er von
+1850	0x35c37	Rops. Sein bekanntestes Werk ist das 2,6 x 4 m große 'L'entree
+1851	0x35c76	du Christ a Bruxelles, 1888. Ferner: Le lampiste, 1880; Viandes,
+1852	0x35cb7	1881; Le bouilleux, 1882.
+1853	0x35cd1	13
+1854	0x35cd4	MOREAU, Gustave, franz. Maler, Paris 1826-1898 Paris, Haupt-
+1855	0x35d11	meister des franz. Symbolismus, Schüler von Picot u. Chasseriau,
+1856	0x35d52	malte Bilder bibl. u. mythol. Inhalts. M. sucht in seiner Kunst
+1857	0x35d92	die unerhörtesten kolorist. Sensationen: raffinierte Wiedergaben
+1858	0x35dd3	der weiblichen Schönheit, das Leuchten von Gold, Edelsteinen,
+1859	0x35e11	Brokatstoffen, exotischen Landschaften, glühende Sonnenuntergän-
+1860	0x35e52	ge usw. Seine Bilder haben einen seltsamen Reiz, doch bleibt das
+1861	0x35e93	symbolische meist im Literarischen stecken. Jedenfalls aber war
+1862	0x35ed3	M. ein starker Anreger u. Lehrer: Rouault, Matisse, Marquet,
+1863	0x35f10	Jean Puy waren s. Schüler. M. gilt als Vorläufer mancher Rich-
+1864	0x35f4f	tungen der modernen Malerei.
+1865	0x35f6c	Hauptwerke: Haupt Johannes d. Täufers erscheint Salome; Jüngling
+1866	0x35fad	mit Tod; Orpheus von den Mänaden gerissen.
+1867	0x35fd8	11
+1868	0x35fdb	HECKEL, Erich, dt. Maler u. Graphiker, Döbeln (Sachsen) 1883-
+1869	0x36019	1970 Radolfzell (Bodensee),Hauptmeister des dt. Expressionismus,
+1870	0x3605a	studierte zuerst Architektur, war im Atelier von Kreis tätig,
+1871	0x36098	bildete sich selbständig als Maler aus, gehörte mit Schmidt-
+1872	0x360d5	Rottluff, Kichner u. Pechstein zu den Gründern der Künstlerge-
+1873	0x36114	nossenschaft <Brücke> in Dresden, 1944 ff. in Hemmenhofen
+1874	0x3614e	(Bodensee) lebend, 1949 ff. Prof. der Kunstschule in Karlsruhe.
+1875	0x3618e	In s. Kunst von van Gogh, Munch u. den Fauves beeinflußt.
+1876	0x361c8	Hauptwerke: Frau am Meer, 1923; Herbst, 1914; Ostender Madonna,
+1877	0x36208	1915; Stufen des Daseins (Fresken), 1922-23; Bildnis James
+1878	0x36243	Ensor, 1930.
+1879	0x36250	16
+1880	0x36253	DERAIN, Andre, franz. Maler, Chatou bei Paris 1880-1954
+1881	0x3628b	Chambourcy; für s. Entwicklung wird wesentlich s. Freundschaft
+1882	0x362ca	mit Vlaminck, mit dem er ein Atelier in Chatou teilte; gemeinsam
+1883	0x3630b	begeistern sie sich für die Malerei van Goghs. Bald darauf lernt
+1884	0x3634c	er Matisse kennen u. malt mit ihm gemeinsam in Collioure; mit
+1885	0x3638a	diesen gehörte er zu den Hauptvertretern der Fauves. Seit 1906
+1886	0x363c9	machte sich der Einfluß Picassos geltend; er studierte Cezanne,
+1887	0x36409	die klassischen älteren Franzosen u. Italiener; er suchte die
+1888	0x36447	Form zu verfestigen, strebte nach formaler und räumlicher Klar-
+1889	0x36487	heit u. wollte mit s. Werk das Weiterleben der großen Tradition
+1890	0x364c7	verkünden; immer wieder durchbrachen kräftige fauvist. Anstürme
+1891	0x36507	die klassizist. Beruhigung. Sein Stoffgebiet war überaus weit:
+1892	0x36546	Figürliches, Akte, Bildnisse, Landschaften, Stilleben, Illustr.
+1893	0x36586	zu Büchern, Dekorationen und Kostüme.
+1894	0x365ac	Hauptwerke: Die Westminsterbrücke, 1906; Das Fenster, 1913;
+1895	0x365e8	Bildnis Matisse, 1905.
+1896	0x365ff	10
+1897	0x36602	MARC, Franz, dt. Maler, München 1880-1916 gefallen vor Verdun,
+1898	0x36641	Hauptvertreter des dt. Expressionismus, Schüler der Münchner
+1899	0x3667e	Akad. unter Hackl u. W. von Diez, kam auf Reisen nach Paris,
+1900	0x366bb	1903 u. 1907, in Berührung mit der Kunst der Impressionisten und
+1901	0x366fc	van Goghs, lernte 1910 Macke kennen, der ihn mit Kandinsky in
+1902	0x3673a	Berührung brachte. 1911 gründete er mit Kandinsky die Gruppe
+1903	0x36777	<Der Blaue Reiter>, meist in Oberbayern tätig. In s. Schaffen
+1904	0x367b5	von Kandinsky u. Delaunay beieinflußt; Gegenstand s. Bilder sind
+1905	0x367f6	vor allem Tiere, die er in den kosmischen Zusammenhang stellte.
+1906	0x36836	Zuletzt ging er zur Abstraktion über.
+1907	0x3685c	16
+1908	0x3685f	MACKE, August, dt. Maler, Meschede 1887-1914 gefallen bei
+1909	0x36899	Phertes in der Champagne, einer der hervoragendsten Maler aus
+1910	0x368d7	dem Kreise um den <Blauen Reiter>, studierte 1904-6 an der Akad.
+1911	0x36918	Düsseldorf, 1907 bei Corinth in Berlin, 1907-08 in Paris, wo er
+1912	0x36958	mit den Impressionisten, mit den Fauves u. den Kubisten in Be-
+1913	0x36997	rührung kam. Von 1909 an in Bonn ansässig, lebte er abwechselnd
+1914	0x369d7	dort u. in München u. Oberbayern. 1910 lernte er Marc kennen,
+1915	0x36a15	der ihn mit Kandinsky u. Jawlensky in Verbindung brachte. 1912
+1916	0x36a54	Reise nach Paris mit Marc, auf der er Delaunay kennen lernte.
+1917	0x36a92	1914 Reise mit Klee u. L. Moilliet nach Kairuan in Tunesien.
+1918	0x36acf	Gleich darauf zog er in den Krieg u. fiel 27jährig. Für die Bil-
+1919	0x36b10	dung s. Stils war der Impressionismus u. die Kunst Cezannes be-
+1920	0x36b50	stimmend. Später hatten Matisse u. vor allem Delaunay Einfluß
+1921	0x36b8e	auf ihn
+1922	0x36b96	Werke: Bildnis Franz Marc, 1910; Spaziergang, 1913; Paar im
+1923	0x36bd2	Walde, 1910; Der Abschied; Mädchen mit Fischglocke; 1914.
+1924	0x36c0c	15
+1925	0x36c0f	KIRCHNER, Ernst Ludwig, dt. Maler u. Graphiker, Aschaffenburg
+1926	0x36c4d	1880-1938 Davos, Hauptmeister des dt. Expressionismus, gründete
+1927	0x36c8d	1903 in Dresden die <Brücke> mit Heckel, Schmidt-Rottloff u.a.,
+1928	0x36ccd	seit 1911 in Berlin, seit 1917 in Frauenkirch bei Davos lebend.
+1929	0x36d0d	K. war sowohl Menschendarsteller wie großer Landschafter, viel-
+1930	0x36d4d	leicht noch bedeutender als Graphiker u. Zeichner; er begann als
+1931	0x36d8e	Neo-Impressionist, wandte sich aber bald, ermutigt durch das
+1932	0x36dcb	Beispiel Munchs, Gaugins u. der Fauves, dem Expressionismus zu.
+1933	0x36e0b	Er suchte größte Vereinfachung der Form u. der Farbe u. starken
+1934	0x36e4b	Ausdruck; besonders lag ihm die Darstellung des Großstadtlebens
+1935	0x36e8b	mit der hektischen Rauschwelt der Nachtlokale u. der Dirnen.
+1936	0x36ec8	Später wandte sich K. der Darstellung der Gebirgswelt, dem Leben
+1937	0x36f09	der Bauern u. den Tieren zu. Das sehr bedeutende graph. Werk K.s
+1938	0x36f4a	ist wohl der stärkste Beitrag des dt. Expressionismus zur Kunst
+1939	0x36f8a	der 1. Jh.-Hälfte.
+1940	0x36f9d	37
+1941	0x36fa0	VAN GOGH, Vincent, holl. Maler, Zeichner u. Lithograph, Groot-
+1942	0x36fdf	Zundert 1853-1890 Auvers-sur-Oise, einer der wichtigsten Wegbe-
+1943	0x3701f	reiter der Kunst des 20. Jh., Kunsthändler, dann Wanderprediger
+1944	0x3705f	in den belg. Kohlengruben, begann um 1880, im wesentlichen auto-
+1945	0x370a0	didaktisch, zu malen. In Zeichnungen u. Aquarellen schildert er
+1946	0x370e0	das Leben der Grubenarbeiter; ein Verwandter, der Maler Mauve,
+1947	0x3711f	berät ihn; er ist von Millet u. ganz besonders von Israels be-
+1948	0x3715e	eindruckt, in dessen Art er realist. Bilder in dunklen braunen
+1949	0x3719d	Tönen malt. Hauptwerk dieser Epoche sind die 'Kartoffelesser',
+1950	0x371dc	1885. 1886 in Paris; lernt dort durch s. Bruder Theo, den Kunst-
+1951	0x3721d	händler, die Impressionisten kennen, wird stark vom japanischen
+1952	0x3725d	Farbholzschnitt beeindruckt, befreundet sich mit Gauguin. Seine
+1953	0x3729d	Palette hellt sich auf, er findet s. eigenen Stil, der in Arles,
+1954	0x372de	wohin er sich 1888 begibt, zur Vollendung gelangt. Er arbeitet
+1955	0x3731d	fieberhaft, doch wird s. Nervensystem erschüttert. Anläßlich
+1956	0x3735a	eines Besuches Gauguins im Dez. 1888 kommt es zum Zusammenbruch,
+1957	0x3739b	van Gogh schneidet sich ein Ohr ab, wird in eine Anstalt nach
+1958	0x373d9	St-Remy überführt, arbeitet aber trotz wiederholter Krisen fie-
+1959	0x37419	berhaft weiter; 1890 siedelt er nach Auvers-sur-Oise über, wo
+1960	0x37457	Dr. Gachet ihn betreut; in einer neuen Krise kurz nach Beendi-
+1961	0x37496	gung s. Bildes 'Kornfeld mit Krähen', 1980, schießt er sich eine
+1962	0x374d7	Kugel in die Brust.
+1963	0x374eb	Der Stil van G.s war s. persönliche Reaktion auf den sich auf-
+1964	0x3752a	lösenden Impressionismus, dem er stark konturierte Flächen, an-
+1965	0x3756a	geregt von der Kunst des japan. Farbenholzschnitts, entgegenset-
+1966	0x375ab	zte. Die Farbe hat er zu stärkster Ausdruckskraft gebracht: sehr
+1967	0x375ec	oft verwendet er die reine Lokalfarbe. Er steigert ihre flächen-
+1968	0x3762d	bildende, auch ihre raumbildende Kraft u. entdeckt oder wieder-
+1969	0x3766d	entdeckt ihre Symbolkraft. Van G.s Kunst wirkte weiter auf die
+1970	0x376ac	Fauves, auf die Expressionisten und auf die gesamte moderne
+1971	0x376e8	Kunst.
+1972	0x376ef	Werke: bekannte Werke s. Reifezeit: Le pere Tanguy, 1887;
+1973	0x37729	Sonnenblumen, 1888; Der Stuhl, 1888; Kornfeld mit Wacholder,
+1974	0x37766	1889; Briefträger Roulin, 1888; Die Zugbrücke, 1888; Kähne im
+1975	0x377a4	Hafen, 1888; Porträt Armand Roulin, 1888; Schlafzimmer, 1888;
+1976	0x377e2	Kähne am Strand, 1888; L' Arlesienne, 1888; Nachtcafe, 1888; La
+1977	0x37822	Mousme, 1888; Cafeterasse bei Nacht, 1888.
+1978	0x3784d	24
+1979	0x37850	GAUGUIN, Paul, franz. Maler, Graphiker u. Bildschnitzer, Paris
+1980	0x3788f	1848-1903 auf Fatu-Iwa (Marquesasinsel), Hauptmeister der franz.
+1981	0x378d0	nachimpressionist. Kunst, begann um 1876 mit Malen neben seinem
+1982	0x37910	Beruf als Bankbeamter, den er 1883 aufgab, um sich ganz der Mal-
+1983	0x37951	erei zu widmen; schloß sich zunächst den Impressionisten an,
+1984	0x3798e	1886 erster Aufenthalt in Pont-Aven, 1887 auf Martinique, der
+1985	0x379cc	für die Ausbildung s. Stils wichtig wurde, 1888 während kurzer
+1986	0x37a0b	Zeit Zusammenarbeit mit van Gogh in Arles, dann wieder in Pont-
+1987	0x37a4b	Aven u. Le Pouldu. 1891-1893 erster Aufenthalt in Tahiti, dann
+1988	0x37a8a	wieder in der Bretagne, 1896 ff. in Tahiti, 1901 ff. auf den
+1989	0x37ac7	Marquesas-Inseln. In s. Stil wollte G. dem formauflösenden
+1990	0x37b02	Pointilismus der Spätimpressionisten eine verfestigte Form ge-
+1991	0x37b41	genüberstellen. Charakteristika s. Stiles: flacher Farbauftrag,
+1992	0x37b81	dunkle ausgeprägte Konturen, Licht ohne Schatten, leuchtende
+1993	0x37bbe	Farben, Freiheit vor der Natur. Der japan. Farbholzschnitt
+1994	0x37bf9	wirkte bestimmend auf ihn ein. G. seinerseits wirkte auf die
+1995	0x37c36	Malergruppe von Pont-Aven, auf die Nabis u. weiterhin auf die
+1996	0x37c74	Entwicklung der modernen Kunst ein. G. veröffentlichte 1900 nach
+1997	0x37cb5	s. Aufenthalt in Tahiti: <Noa-Noa>, 1891-93 geschrieben, <Avant
+1998	0x37cf5	et Apres>, 1903.
+1999	0x37d06	Hauptwerke: Le Christ Jaune, 1889; Frauen am Strand, 1891;
+2000	0x37d41	Vahine mit der Gardenie, 1891; Strandszene von Tahiti, um 1901;
+2001	0x37d81	Der Markt, 1892; Nave Nave Mahana, 1896; Das weiße Pferd, 1898;
+2002	0x37dc1	Mädchen von Tahiti, 1899; La lune et la terre, 1891-93.
+2003	0x37df9	9
+2004	0x37dfb	KANDINSKY (Kandiskij), Wassilij, russ. Maler, Moskau 1866-1944
+2005	0x37e3a	Paris, Hauptvertreter der abstrakten Kunst, kam 1896 nach
+2006	0x37e74	München, Begegnung mit Jawlensky, Marc, Macke u. Klee, Reisen
+2007	0x37eb2	nach Paris, Mitbegründer des <Blauen Reiters>, seit 1914 in Ruß-
+2008	0x37ef3	land, Prof. der Akad. Moskau 1918, seit 1922 Prof. am Bauhaus
+2009	0x37f31	Weimar u. Dessau, ab 1933 in Paris. K. ging von der russ. Volks-
+2010	0x37f72	kunst aus, gehörte dem Münchner Jugendstil an, begann um 1910
+2011	0x37fb0	mit abstrakten Darstellungen, Begründer der <absoluten> Malerei.
+2012	0x37ff1	Sein Einfluß auf die Kunst der Folgezeit war überaus groß.
+2013	0x3802c	19
+2014	0x3802f	PICASSO, Pablo, eig. Ruiz y P., span. Maler, Graphiker u. Bild-
+2015	0x3806f	hauer, Malaga 1881-1973 Mougins, Hauptmeister der 1. Hälfte des
+2016	0x380af	20. Jh., Mitschöpfer des Kubismus, besuchte die Akad. Barcelona
+2017	0x380ef	u. Madrid, 1900 zum 1. Male in Paris, wurde von Toulouse-Lautrec
+2018	0x38130	u. van Gogh beeinflußt u. fand s. eigenen Stil, 1904 Übersied-
+2019	0x3816f	lung nach Paris. Die frühe Epoche war ab 1901 auf blauen Ton ge-
+2020	0x381b0	stimmt, ab ca. 1905 auf rosa Ton. 1906 Bekannschaft mit Braque
+2021	0x381ef	u. Matisse, Einfluß der Kunst der Naturvölker; Ablösung vom Na-
+2022	0x3822f	turvorbild; Beginn des Kubismus. Höhepunkt der 1. Phase des Ku-
+2023	0x3826f	bismus 'Les demoiselles d' Avignon', 1907. Um 1909 2. Phase des
+2024	0x382af	Kubismus: der analytische Kubismus; um 1911 begann eine Phase
+2025	0x382ed	der <papiers colles>. Um 1917 begann P. einen klassizist. Stil
+2026	0x3832c	auszubilden von zarter Linienschönheit.In den 20er Jahren folgen
+2027	0x3836d	surrealist. Einflüsse u. eine gesteigerte Expressivität mit Ver-
+2028	0x383ae	zerrungen u. grellen Farben; den Höhepunkt bezeichnet das Werk
+2029	0x383ed	'Guernica', 1937 (Symbol für die Schrecken des span. Bürgerkrie-
+2030	0x3842e	ges). Diese Phase setzt sich ebenso wie die klassizist. fort,
+2031	0x3846c	oft nebeneinander; dazu kommt ein immer umfangreicheres graph.
+2032	0x384ab	Werk, seit 1945 bes. Lithographien; Plastiken u. Keramiken.
+2033	0x384e7	18
+2034	0x384ea	BRAQUE, Georges, franz. Maler, Argenteuil 1882-1963 Paris,
+2035	0x38525	Hauptmeister des franz. Kubismus, studierte 1910 in Paris an der
+2036	0x38566	Ecole des beaux-arts unter Bonnat, schloß sich zunächst dem
+2037	0x385a2	Fauvismus an, Freundschaft mit O. Friez, kam 1908 dem Werk
+2038	0x385dd	Cezannes nahe u. entwickelte unter diesem Eindruck zusammen mit
+2039	0x3861d	Picasso den neuen, Kubismus genannten, Stil. Diese Bezeichnung
+2040	0x3865c	knüpfte sich an eine Kritik Louis Vauxcelles über ein Bild B.s
+2041	0x3869b	im Jahre 1908. Gemeinsam u. in gegenseitigem Austausch eroberten
+2042	0x386dc	sich B. u. Picasso bis 1914 die neue Sehweise. Aus dem 1. Welt-
+2043	0x3871c	krieg kam B. 1917 verwundet zurück u. verfolgte seitdem s. Weg
+2044	0x3875b	selbständig. Im ganzen gesehen wurde seine Malweise gegenständ-
+2045	0x3879b	licher, s. Motivwelt weiter. Bis etwa 1920 schuf er ausschließ-
+2046	0x387db	lich Stilleben, seitdem trat auch die Landschaft u. der Mensch
+2047	0x3881a	in s. künstlerische Welt. Beeinflußt wurde er von Matisse, dem
+2048	0x38859	späterem Picasso u. der Antike; technisch kam vielerlei hinzu:
+2049	0x38898	schon in der klass. kubist. Epoche vor 1914 hatte B. die Technik
+2050	0x388d9	der <papiers colles> entwickelt, nach 1930 kamen Gipsreliefs,
+2051	0x38917	Keramiken und Bildhauerarbeiten hinzu.
+2052	0x3893e	470
+2053	0x38942	110
+2054	0x38946	505
+2055	0x3894a	153
+2056	0x3894e	557
+2057	0x38952	179
+2058	0x38956	392
+2059	0x3895a	154
+2060	0x3895e	345
+2061	0x38962	151
+2062	0x38966	289
+2063	0x3896a	203
+2064	0x3896e	261
+2065	0x38972	155
+2066	0x38976	234
+2067	0x3897a	134
+2068	0x3897e	213
+2069	0x38982	93
+2070	0x38985	252
+2071	0x38989	90
+2072	0x3898c	342
+2073	0x38990	84
+2074	0x38993	388
+2075	0x38997	90
+2076	0x3899a	211
+2077	0x3899e	126
+2078	0x389a2	578
+2079	0x389a6	228
+2080	0x389aa	583
+2081	0x389ae	92
+2082	0x389b1	9
+2083	0x389b3	0
+2084	0x389b5	0
+2085	0x389b7	1
+2086	0x389b9	0
+2087	0x389bb	4
+2088	0x389bd	1
+2089	0x389bf	1
+2090	0x389c1	14
+2091	0x389c4	2
+2092	0x389c6	0
+2093	0x389c8	3
+2094	0x389ca	0
+2095	0x389cc	1
+2096	0x389ce	27
+2097	0x389d1	11
+2098	0x389d4	3
+2099	0x389d6	0
+2100	0x389d8	0
+2101	0x389da	0
+2102	0x389dc	0
+2103	0x389de	10
+2104	0x389e1	9
+2105	0x389e3	22
+2106	0x389e6	3
+2107	0x389e8	0
+2108	0x389ea	0
+2109	0x389ec	6
+2110	0x389ee	0
+2111	0x389f0	1
+2112	0x389f2	0
+2113	0x389f4	0
+2114	0x389f6	5
+2115	0x389f8	1
+2116	0x389fa	0
+2117	0x389fc	18
+2118	0x389ff	29
+2119	0x38a02	8
+2120	0x38a04	6
+2121	0x38a06	0
+2122	0x38a08	0
+2123	0x38a0a	0
+2124	0x38a0c	0
+2125	0x38a0e	0
+2126	0x38a10	0
+2127	0x38a12	9
+2128	0x38a14	0
+2129	0x38a16	2
+2130	0x38a18	1
+2131	0x38a1a	1
+2132	0x38a1c	10
+2133	0x38a1f	1
+2134	0x38a21	1
+2135	0x38a23	5
+2136	0x38a25	20
+2137	0x38a28	1
+2138	0x38a2a	6
+2139	0x38a2c	1
+2140	0x38a2e	0
+2141	0x38a30	2
+2142	0x38a32	0
+2143	0x38a34	0
+2144	0x38a36	1
+2145	0x38a38	11
+2146	0x38a3b	0
+2147	0x38a3d	0
+2148	0x38a3f	0
+2149	0x38a41	0
+2150	0x38a43	16
+2151	0x38a46	3
+2152	0x38a48	2
+2153	0x38a4a	0
+2154	0x38a4c	37
+2155	0x38a4f	0
+2156	0x38a51	4
+2157	0x38a53	3
+2158	0x38a55	1
+2159	0x38a57	1
+2160	0x38a59	0
+2161	0x38a5b	0
+2162	0x38a5d	7
+2163	0x38a5f	4
+2164	0x38a61	4
+2165	0x38a63	24
+2166	0x38a66	2
+2167	0x38a68	0
+2168	0x38a6a	0
+2169	0x38a6c	0
+2170	0x38a6e	0
+2171	0x38a70	0
+2172	0x38a72	1
+2173	0x38a74	0
+2174	0x38a76	2
+2175	0x38a78	2
+2176	0x38a7a	0
+2177	0x38a7c	1
+2178	0x38a7e	1
+2179	0x38a80	0
+2180	0x38a82	18
+2181	0x38a85	4
+2182	0x38a87	0
+2183	0x38a89	0
+2184	0x38a8b	0
+2185	0x38a8d	0
+2186	0x38a8f	13
+2187	0x38a92	1
+2188	0x38a94	0
+2189	0x38a96	0
+2190	0x38a98	5
+2191	0x38a9a	0
+2192	0x38a9c	1
+2193	0x38a9e	0
+2194	0x38aa0	0
+2195	0x38aa2	6
+2196	0x38aa4	0
+2197	0x38aa6	0
+2198	0x38aa8	2
+2199	0x38aaa	0
+2200	0x38aac	0
+2201	0x38aae	0
+2202	0x38ab0	22
+2203	0x38ab3	0
+2204	0x38ab5	0
+2205	0x38ab7	16
+2206	0x38aba	16
+2207	0x38abd	16
+2208	0x38ac0	60
+2209	0x38ac3	0
+2210	0x38ac5	97
+2211	0x38ac8	0
+2212	0x38aca	88
+2213	0x38acd	60
+2214	0x38ad0	69
+2215	0x38ad3	60
+2216	0x38ad6	0
+2217	0x38ad8	0
+2218	0x38ada	0
+2219	0x38adc	0
+2220	0x38ade	97
+2221	0x38ae1	87
+2222	0x38ae4	42
+2223	0x38ae7	75
+2224	0x38aea	0
+2225	0x38aec	0
+2226	0x38aee	20
+2227	0x38af1	0
+2228	0x38af3	20
+2229	0x38af6	0
+2230	0x38af8	0
+2231	0x38afa	42
+2232	0x38afd	36
+2233	0x38b00	0
+2234	0x38b02	41
+2235	0x38b05	40
+2236	0x38b08	97
+2237	0x38b0b	50
+2238	0x38b0e	0
+2239	0x38b10	0
+2240	0x38b12	0
+2241	0x38b14	0
+2242	0x38b16	0
+2243	0x38b18	0
+2244	0x38b1a	25
+2245	0x38b1d	0
+2246	0x38b1f	10
+2247	0x38b22	43
+2248	0x38b25	45
+2249	0x38b28	38
+2250	0x38b2b	28
+2251	0x38b2e	32
+2252	0x38b31	0
+2253	0x38b33	3
+2254	0x38b35	3
+2255	0x38b37	3
+2256	0x38b39	0
+2257	0x38b3b	0
+2258	0x38b3d	0
+2259	0x38b3f	0
+2260	0x38b41	0
+2261	0x38b43	54
+2262	0x38b46	8
+2263	0x38b48	0
+2264	0x38b4a	0
+2265	0x38b4c	0
+2266	0x38b4e	0
+2267	0x38b50	30
+2268	0x38b53	30
+2269	0x38b56	30
+2270	0x38b59	0
+2271	0x38b5b	20
+2272	0x38b5e	0
+2273	0x38b60	12
+2274	0x38b63	6
+2275	0x38b65	7
+2276	0x38b67	0
+2277	0x38b69	0
+2278	0x38b6b	0
+2279	0x38b6d	20
+2280	0x38b70	95
+2281	0x38b73	97
+2282	0x38b76	84
+2283	0x38b79	78
+2284	0x38b7c	0
+2285	0x38b7e	0
+2286	0x38b80	0
+2287	0x38b82	0
+2288	0x38b84	0
+2289	0x38b86	80
+2290	0x38b89	0
+2291	0x38b8b	85
+2292	0x38b8e	90
+2293	0x38b91	0
+2294	0x38b93	40
+2295	0x38b96	55
+2296	0x38b99	0
+2297	0x38b9b	20
+2298	0x38b9e	70
+2299	0x38ba1	0
+2300	0x38ba3	0
+2301	0x38ba5	0
+2302	0x38ba7	0
+2303	0x38ba9	100
+2304	0x38bad	90
+2305	0x38bb0	0
+2306	0x38bb2	0
+2307	0x38bb4	60
+2308	0x38bb7	0
+2309	0x38bb9	76
+2310	0x38bbc	0
+2311	0x38bbe	0
+2312	0x38bc0	90
+2313	0x38bc3	0
+2314	0x38bc5	0
+2315	0x38bc7	45
+2316	0x38bca	0
+2317	0x38bcc	5
+2318	0x38bce	5
+2319	0x38bd0	0
+2320	0x38bd2	0
+2321	0x38bd4	5
+2322	0x38bd6	29
+2323	0x38bd9	22
+2324	0x38bdc	45
+2325	0x38bdf	0
+2326	0x38be1	2
+2327	0x38be3	18
+2328	0x38be6	12
+2329	0x38be9	32
+2330	0x38bec	37
+2331	0x38bef	0
+2332	0x38bf1	2
+2333	0x38bf3	26
+2334	0x38bf6	7
+2335	0x38bf8	26
+2336	0x38bfb	26
+2337	0x38bfe	0
+2338	0x38c00	0
+2339	0x38c02	18
+2340	0x38c05	9
+2341	0x38c07	35
+2342	0x38c0a	21
+2343	0x38c0d	0
+2344	0x38c0f	4
+2345	0x38c11	28
+2346	0x38c14	11
+2347	0x38c17	7
+2348	0x38c19	7
+2349	0x38c1b	3
+2350	0x38c1d	1
+2351	0x38c1f	11
+2352	0x38c22	0
+2353	0x38c24	1
+2354	0x38c26	2
+2355	0x38c28	1
+2356	0x38c2a	0
+2357	0x38c2c	1
+2358	0x38c2e	8
+2359	0x38c30	7
+2360	0x38c32	7
+2361	0x38c34	0
+2362	0x38c36	1
+2363	0x38c38	6
+2364	0x38c3a	0
+2365	0x38c3c	7
+2366	0x38c3e	7
+2367	0x38c40	0
+2368	0x38c42	0
+2369	0x38c44	6
+2370	0x38c46	25
+2371	0x38c49	27
+2372	0x38c4c	25
+2373	0x38c4f	6
+2374	0x38c51	2
+2375	0x38c53	15
+2376	0x38c56	20
+2377	0x38c59	29
+2378	0x38c5c	25
+2379	0x38c5f	2
+2380	0x38c61	6
+2381	0x38c63	18
+2382	0x38c66	18
+2383	0x38c69	20
+2384	0x38c6c	18
+2385	0x38c6f	2
+2386	0x38c71	4
+2387	0x38c73	22
+2388	0x38c76	12
+2389	0x38c79	15
+2390	0x38c7c	18
+2391	0x38c7f	1
+2392	0x38c81	2
+2393	0x38c83	18
+2394	0x38c86	470
+2395	0x38c8a	110
+2396	0x38c8e	505
+2397	0x38c92	153
+2398	0x38c96	557
+2399	0x38c9a	179
+2400	0x38c9e	392
+2401	0x38ca2	154
+2402	0x38ca6	345
+2403	0x38caa	151
+2404	0x38cae	289
+2405	0x38cb2	203
+2406	0x38cb6	315
+2407	0x38cba	168
+2408	0x38cbe	261
+2409	0x38cc2	155
+2410	0x38cc6	234
+2411	0x38cca	134
+2412	0x38cce	255
+2413	0x38cd2	83
+2414	0x38cd5	205
+2415	0x38cd9	105
+2416	0x38cdd	175
+2417	0x38ce1	120
+2418	0x38ce5	45
+2419	0x38ce8	0
+2420	0x38cea	0
+2421	0x38cec	45
+2422	0x38cef	0
+2423	0x38cf1	45
+2424	0x38cf4	45
+2425	0x38cf7	37
+2426	0x38cfa	45
+2427	0x38cfd	61
+2428	0x38d00	101
+2429	0x38d04	101
+2430	0x38d08	30
+2431	0x38d0b	0
+2432	0x38d0d	37
+2433	0x38d10	0
+2434	0x38d12	30
+2435	0x38d15	101
+2436	0x38d19	53
+2437	0x38d1c	98
+2438	0x38d1f	101
+2439	0x38d23	0
+2440	0x38d25	0
+2441	0x38d27	0
+2442	0x38d29	0
+2443	0x38d2b	0
+2444	0x38d2d	0
+2445	0x38d2f	93
+2446	0x38d32	101
+2447	0x38d36	30
+2448	0x38d39	61
+2449	0x38d3c	45
+2450	0x38d3f	0
+2451	0x38d41	0
+2452	0x38d43	0
+2453	0x38d45	0
+2454	0x38d47	37
+2455	0x38d4a	0
+2456	0x38d4c	37
+2457	0x38d4f	0
+2458	0x38d51	0
+2459	0x38d53	30
+2460	0x38d56	41
+2461	0x38d59	30
+2462	0x38d5c	0
+2463	0x38d5e	101
+2464	0x38d62	61
+2465	0x38d65	0
+2466	0x38d67	63
+2467	0x38d6a	75
+2468	0x38d6d	55
+2469	0x38d70	0
+2470	0x38d72	0
+2471	0x38d74	0
+2472	0x38d76	0
+2473	0x38d78	0
+2474	0x38d7a	0
+2475	0x38d7c	0
+2476	0x38d7e	0
+2477	0x38d80	0
+2478	0x38d82	50
+2479	0x38d85	0
+2480	0x38d87	67
+2481	0x38d8a	30
+2482	0x38d8d	37
+2483	0x38d90	63
+2484	0x38d93	63
+2485	0x38d96	41
+2486	0x38d99	45
+2487	0x38d9c	0
+2488	0x38d9e	0
+2489	0x38da0	63
+2490	0x38da3	63
+2491	0x38da6	63
+2492	0x38da9	71
+2493	0x38dac	20
+2494	0x38daf	0
+2495	0x38db1	41
+2496	0x38db4	0
+2497	0x38db6	0
+2498	0x38db8	0
+2499	0x38dba	0
+2500	0x38dbc	0
+2501	0x38dbe	45
+2502	0x38dc1	63
+2503	0x38dc4	0
+2504	0x38dc6	0
+2505	0x38dc8	0
+2506	0x38dca	0
+2507	0x38dcc	71
+2508	0x38dcf	63
+2509	0x38dd2	70
+2510	0x38dd5	93
+2511	0x38dd8	0
+2512	0x38dda	0
+2513	0x38ddc	0
+2514	0x38dde	70
+2515	0x38de1	0
+2516	0x38de3	0
+2517	0x38de5	55
+2518	0x38de8	40
+2519	0x38deb	30
+2520	0x38dee	0
+2521	0x38df0	0
+2522	0x38df2	0
+2523	0x38df4	67
+2524	0x38df7	75
+2525	0x38dfa	0
+2526	0x38dfc	40
+2527	0x38dff	101
+2528	0x38e03	101
+2529	0x38e07	37
+2530	0x38e0a	0
+2531	0x38e0c	0
+2532	0x38e0e	0
+2533	0x38e10	0
+2534	0x38e12	0
+2535	0x38e14	0
+2536	0x38e16	0
+2537	0x38e18	0
+2538	0x38e1a	40
+2539	0x38e1d	0
+2540	0x38e1f	77
+2541	0x38e22	93
+2542	0x38e25	0
+2543	0x38e27	0
+2544	0x38e29	30
+2545	0x38e2c	73
+2546	0x38e2f	0
+2547	0x38e31	0
+2548	0x38e33	0
+2549	0x38e35	101
+2550	0x38e39	45
+2551	0x38e3c	0
+2552	0x38e3e	0
+2553	0x38e40	0
+2554	0x38e42	0
+2555	0x38e44	65
+2556	0x38e47	0
+2557	0x38e49	53
+2558	0x38e4c	0
+2559	0x38e4e	0
+2560	0x38e50	0
+2561	0x38e52	0
+2562	0x38e54	53
+2563	0x38e57	0
+2564	0x38e59	53
+2565	0x38e5c	0
+2566	0x38e5e	0
+2567	0x38e60	0
+2568	0x38e62	53
+2569	0x38e65	0
+2570	0x38e67	0
+2571	0x38e69	53
+2572	0x38e6c	61
+2573	0x38e6f	0
+2574	0x38e71	Funktionstasten:                      Rechner:
+2575	0x38ea0	F 1.....Funktionstastenbelegung       Der Rechner kann in
+2576	0x38eda	F 2........Freier Speicherplatz       folgenden Rubriken
+2577	0x38f13	F 3....Freier Discspeicherplatz       aktiviert werden:
+2578	0x38f4b	F 4...............Datei löschen       Plantage, Transport,
+2579	0x38f86	F 5............Datei umbenennen       Markt, Bank, Termin-
+2580	0x38fc1	F 6......Bildschirm invertieren       geschäft und Zahlen-
+2581	0x38ffc	F 7..Mauszeiger ein/ausschalten       box. Anwählbar über
+2582	0x39036	F 8....................Hardcopy       Help, oder Mausklick
+2583	0x39071	                                      (rechts oben).
+2584	0x390a6	F 9................Frachtrouten       (Maus links oben)
+2585	0x390de	F10..............Orginal-Bilder       RETURN ODER KLICK
+2586	0x39116	Transport mit dem LKW:
+2587	0x3912d	Von der Plantage zum Lagerhaus.....5 Tage
+2588	0x39157	Vom Lagerhaus zum Hafen............1 Tag
+2589	0x39180	
+2590	0x39181	Transport mit dem Schiff (Lager-Lager):
+2591	0x391a9	0
+2592	0x391ab	0
+2593	0x391ad	0
+2594	0x391af	0
+2595	0x391b1	0
+2596	0x391b3	0
+2597	0x391b5	0
+2598	0x391b7	0
+2599	0x391b9	0
+2600	0x391bb	0
+2601	0x391bd	480
+2602	0x391c1	0
+2603	0x391c3	528
+2604	0x391c7	480
+2605	0x391cb	1032
+2606	0x391d0	1008
+2607	0x391d5	1032
+2608	0x391da	1008
+2609	0x391df	1032
+2610	0x391e4	1008
+2611	0x391e9	1032
+2612	0x391ee	1008
+2613	0x391f3	528
+2614	0x391f7	480
+2615	0x391fb	480
+2616	0x391ff	0
+2617	0x39201	0
+2618	0x39203	0
+2619	0x39205	0
+2620	0x39207	0
+2621	0x39209	0
+2622	0x3920b	0
+2623	0x3920d	2
+2624	0x3920f	0
+2625	0x39211	5
+2626	0x39213	2
+2627	0x39215	10
+2628	0x39218	4
+2629	0x3921a	8148
+2630	0x3921f	8
+2631	0x39221	4200
+2632	0x39226	3984
+2633	0x3922b	32208
+2634	0x39231	544
+2635	0x39235	16440
+2636	0x3923b	16320
+2637	0x39241	16392
+2638	0x39247	16368
+2639	0x3924d	16392
+2640	0x39253	16368
+2641	0x39259	16440
+2642	0x3925f	16320
+2643	0x39265	32208
+2644	0x3926b	544
+2645	0x3926f	4200
+2646	0x39274	3984
+2647	0x39279	8148
+2648	0x3927e	8
+2649	0x39280	10
+2650	0x39283	4
+2651	0x39285	5
+2652	0x39287	2
+2653	0x39289	2
+2654	0x3928b	0
+2655	0x3928d	88
+2656	0x39290	98
+2657	0x39293	122
+2658	0x39297	98
+2659	0x3929a	78
+2660	0x3929d	110
+2661	0x392a1	108
+2662	0x392a5	110
+2663	0x392a9	93
+2664	0x392ac	124
+2665	0x392b0	118
+2666	0x392b4	124
+2667	0x392b8	98
+2668	0x392bb	158
+2669	0x392bf	122
+2670	0x392c3	168
+2671	0x392c7	78
+2672	0x392ca	172
+2673	0x392ce	108
+2674	0x392d2	198
+2675	0x392d6	88
+2676	0x392d9	208
+2677	0x392dd	93
+2678	0x392e0	224
+2679	0x392e4	122
+2680	0x392e8	233
+2681	0x392ec	98
+2682	0x392ef	243
+2683	0x392f3	122
+2684	0x392f7	258
+2685	0x392fb	78
+2686	0x392fe	268
+2687	0x39302	98
+2688	0x39305	288
+2689	0x39309	103
+2690	0x3930d	318
+2691	0x39311	122
+2692	0x39315	328
+2693	0x39319	108
+2694	0x3931d	344
+2695	0x39321	400
+2696	0x39325	448
+2697	0x39329	300
+2698	0x3932d	348
+2699	0x39331	390
+2700	0x39335	438
+2701	0x39339	220
+2702	0x3933d	268
+2703	0x39341	500
+2704	0x39345	548
+2705	0x39349	280
+2706	0x3934d	328
+2707	0x39351	490
+2708	0x39355	538
+2709	0x39359	190
+2710	0x3935d	238
+2711	0x39361	400
+2712	0x39365	432
+2713	0x39369	90
+2714	0x3936c	122
+2715	0x39370	500
+2716	0x39374	532
+2717	0x39378	100
+2718	0x3937c	132
+2719	0x39380	440
+2720	0x39384	470
+2721	0x39388	150
+2722	0x3938c	180
+2723	0x39390	A
+2724	0x39392	B
+2725	0x39394	C
+2726	0x39396	D
+2727	0x39398	E
+2728	0x3939a	F
+2729	0x3939c	G
+2730	0x3939e	H
+2731	0x393a0	I
+2732	0x393a2	J
+2733	0x393a4	K
+2734	0x393a6	L
+2735	0x393a8	M
+2736	0x393aa	N
+2737	0x393ac	O
+2738	0x393ae	P
+2739	0x393b0	Q
+2740	0x393b2	R
+2741	0x393b4	S
+2742	0x393b6	T
+2743	0x393b8	U
+2744	0x393ba	V
+2745	0x393bc	W
+2746	0x393be	X
+2747	0x393c0	Y
+2748	0x393c2	Z
+2749	0x393c4	
