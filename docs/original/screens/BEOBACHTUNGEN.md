@@ -74,3 +74,28 @@ Jede Beobachtung verweist auf einen Screenshot (`[SCR:…]`, Pfad relativ zu die
 - Lager der 6 Geschäftsstädte `[SCR:uebersicht/08_lager_geschaeftsstaedte.png]`.
 - **Ertrags- und Reforminformation** `[SCR:uebersicht/09_ertrags_reforminfo.png]`: Ertragsindex 100 % bei An/Abbaudauer 546 Tage, danach fallend (Kurve, Teilstrich 40 Tage); Brachzeit 181–182 Tage, Ertragsindex steigt linear auf 100 %.
   Die Werte 546 und 182 stehen auch am Anfang des Datensegments `[DATA:10–11]`, gefolgt von 85000 und 250000 (Lagerkapazität Anbau/Abbau). Das sind also die Standardwerte der RSC-Parameter. **Die Anleitung (1 Jahr Anbau, 6 Jahre Brache) beschreibt eine ältere Version.**
+
+### Zeit, Monatsbericht, Meldungen
+- Am Monatsende druckt der Fernschreiber die Aktienkurse mit Veränderung (31. Jan. 1960: Dollar 4,42 +0,22; Hanse 135,80 +11,12; Vermeer 164,56 +10,32; Kaiser 155,66 +9,76; Krone 126,63 +7,44) `[SCR:zeit/05_monatsbericht_aktien.png]`.
+- „+++ Wichtige Meldung +++ Europäische Freihandelszone gegründet“ am 4. Feb. 1960 `[SCR:zeit/06_geschichtsmeldung.png]`. Im Datensegment steht davor der Wert 41 `[DATA:694]`; Datumskodierung `[TODO-RE]`.
+- Wer schon am Zug war und Return drückt, landet auf dem ersten Button (Reisen). Bei Tastaturbedienung leicht versehentlich ausgelöst; im Remake beachten.
+
+### Auktion
+- Ablauf `[SCR:auktion/02_halbkreis_laeuft.png]`: oben Maler und Startpreis, links „Es können bieten“ (nur Spieler in der Stadt), Mitte Höchstbieter, Halbkreis-Countdown (füllt sich in ca. 4 s Echtzeit) und aktuelles Gebot, rechts „Es bietet“ mit Pfeilfeld zur Spielerauswahl.
+- Langmaack eröffnet mit dem Startpreis. Bietet niemand, ersteigert er das Bild `[SCR:auktion/01_langmaack_ersteigert_hals.png]` (Hals, 74.399 DM, 2. Feb. 1960). Das Bild kommt später erneut zur Auktion (Hals, 12. März 1960, Tokio).
+- Gebot: Pfeil ↑ wählt den Spieler, Return bietet. Ein Gebot erhöht um ca. 2,35 % (Moreau: 83.699 → 85.668 DM) und startet den Halbkreis neu `[SCR:auktion/03_gebot_claude.png]`. Langmaack hat nicht nachgeboten `[SCR:auktion/04_claude_ersteigert_moreau.png]`.
+- Startpreise: Hals 74.399, Redon 72.399, Moreau 83.699 DM; im Datenblock steht 80.000 als Wert der ersten Auktionen `[DATA:656]`. Formel `[TODO-RE]`.
+- Mit eingeschaltetem Schnelllauf des Emulators läuft der Countdown zu schnell zum Bieten.
+
+### Galerie und Sammlung mit eigenem Bild
+- Galerie zeigt nur Bilder, die sich in der aktuellen Stadt befinden, als (wiederverwendete) Rasterminiatur `[SCR:galerie/03_galerie_symbolismus_mit_moreau.png]`. Information zeigt den Lexikontext `[SCR:galerie/04_information_moreau.png]`.
+- Transport in der Galerie schickt die Bilder sofort weg, das Bild verschwindet aus Tokio `[SCR:galerie/05_nach_transport.png]`.
+- Sammlung: Zähler je Epoche (Symbolismus: 1), aber „Anzahl der Original-Bilder: 0“; Stadt- und Preisspalte bleiben leer `[SCR:sammlung/02_sammlung_seite3.png]`. Bedeutung offen (Fälschung? Anzeige erst nach Ankunft?) `[TODO-RE]`.
+
+### Bank: Aktien verkaufen
+- Klick auf eine Gesellschaft öffnet den Tresor mit Füllstandsanzeige (×10, 0–60.000) und Menü kaufen/verkaufen/ZURÜCK `[SCR:bank/03_tresor_hanse_menue.png]`, Anzahl über die Zahlenbox mit MAX `[SCR:bank/04_aktien_verkaufen_anzahl.png]`.
+- 624 Hanse zu 135,80 verkauft: Bargeld +84.742,64, also praktisch ohne Gebühr `[SCR:bank/05_nach_verkauf.png]`.
+
+### Spielstand
+- „Tresor abspeichern“ fragt ABSPEICHERN/ENDE, dann eigene Dateiauswahl (`*.TRE`) `[SCR:speichern/02_dateiauswahl.png]`.
+- **Der Spielstand ist eine Textdatei** (GFA `WRITE#`, Werte durch Komma getrennt, 536 Zeilen, 5,3 KB), siehe [`../savegames/SPIEL1_1960-02-09.TRE`](../savegames/SPIEL1_1960-02-09.TRE). Damit lässt sich der komplette Spielzustand lesen und durch Vergleich von Spielständen vor und nach einer Aktion die Regeln ableiten. Das ist der wichtigste Hebel für die Rekonstruktion.
