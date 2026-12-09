@@ -1,0 +1,86 @@
+{
+ "_quelle": {
+  "maler": "[DATA:219–258]",
+  "epochen": "[DATA:641–648]",
+  "start_auktionen": "[DATA:654–669]"
+ },
+ "_hinweis": "Gemälde k = Epoche · 5 + Nr. (0–39). Epoche 0 = Klasse Langmaack. Siehe docs/spec/auktion.md, tresor.md.",
+ "epochen": [
+  "Langmaack",
+  "Barock",
+  "Klassizismus",
+  "Romantik",
+  "Impressionismus",
+  "Symbolismus",
+  "Expressionismus",
+  "Moderne"
+ ],
+ "maler": [
+  "Barlach",
+  "Dürer",
+  "Ingres",
+  "Kollwitz",
+  "Munch",
+  "Rembrandt",
+  "Hals",
+  "Rubens",
+  "van Dyck",
+  "Vermeer",
+  "David",
+  "Goya",
+  "Cornelius",
+  "Chardin",
+  "Tischbein",
+  "Turner",
+  "Schwind",
+  "Friedrich",
+  "Runge",
+  "Delacroix",
+  "Monet",
+  "Pissarro",
+  "Sisley",
+  "Renoir",
+  "Manet",
+  "Redon",
+  "Hodler",
+  "Böcklin",
+  "Ensor",
+  "Moreau",
+  "Heckel",
+  "Derain",
+  "Marc",
+  "Macke",
+  "Kirchner",
+  "Van Gogh",
+  "Gauguin",
+  "Kandinsky",
+  "Picasso",
+  "Braque"
+ ],
+ "start_auktionen": [
+  {
+   "datum": "5. Jan. 1960",
+   "stadt": "New York",
+   "maler": "Vermeer",
+   "preis": 80000
+  },
+  {
+   "datum": "7. Jan. 1960",
+   "stadt": "Tokio",
+   "maler": "Vermeer",
+   "preis": 80000
+  },
+  {
+   "datum": "11. Jan. 1960",
+   "stadt": "Mexiko",
+   "maler": "Vermeer",
+   "preis": 80000
+  },
+  {
+   "datum": "15. Jan. 1960",
+   "stadt": "Sydney",
+   "maler": "Vermeer",
+   "preis": 80000
+  }
+ ]
+}

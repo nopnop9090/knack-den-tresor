@@ -29,9 +29,10 @@ Lager(Plantagenstadt) += Ertrag
 ```
 
 - `k` = Plantagenstadt − 6. `V_7848`/`V_7842` stehen am Ende des Spielstands (Zeilen 485–536, siehe `docs/original/SAVEGAME.md`).
-- **Exportanteil** `V_78ba(k, Ware)` in % ist fest `[DATA:2186–2302]`: 9 Zeilen zu je 13 Waren für die Plantagenstädte 0–8.
-  Danach wird umkopiert: k9 = k10 = k11 = alte k8, k8 = alte k7, k7 = alte k6, k6 = alte k5. Ob das gewollt ist,
-  lässt sich nicht sagen; der Remake übernimmt es (siehe DEV-Eintrag, falls geändert).
+- **Exportanteil** `V_78ba(k, Ware)` in % ist fest `[DATA:2199–2315]`, eingelesen je Ware 9 Werte. Es sind **Länder**:
+  Indien, Sri Lanka, Indonesien, Nigeria, Ghana, Brasilien, Kolumbien, Guatemala, USA. Danach wird auf die 12
+  Plantagenstädte verteilt (k9 = k10 = k11 = alte k8, k8 = alte k7, k7 = alte k6, k6 = alte k5): Rio und Salvador teilen
+  sich Brasilien, Richmond, Atlanta und Houston die USA. Werte als Tabelle in `data/waren.json`.
 - **Lagergrenze:** Felder 1–4 (Anbau) begrenzen das Lager der Ware auf `V_7abc` (Standard 85.000 t `[DATA:14]`,
   10.000–85.000 `[RSC]`), Felder 5–6 (Abbau) auf `V_7ab8` (250.000 t `[DATA:15]`, 50.000–250.000 `[RSC]`).
   Bei Überschreitung wird das Lager auf die Grenze gesetzt, der Exportteil auf `Grenze · Anteil DIV 100`, der Inlandsteil auf den Rest.

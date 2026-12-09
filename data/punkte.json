@@ -1,0 +1,34 @@
+{
+ "_quelle": "[DATA:169–182]",
+ "_hinweis": "Kategorie und „Optimum“ der Statistik. Regeln in docs/spec/punkte.md.",
+ "kategorien": [
+  {
+   "name": "Vollständige Klassen",
+   "optimum": 160
+  },
+  {
+   "name": "Klasse Langmaack vollständig",
+   "optimum": 40
+  },
+  {
+   "name": "Bilder in Ausstellungsstadt",
+   "optimum": 80
+  },
+  {
+   "name": "Sonstige Orginal-Bilder",
+   "optimum": 40
+  },
+  {
+   "name": "Fälschungen",
+   "optimum": 0
+  },
+  {
+   "name": "Aktienbesitz",
+   "optimum": 60
+  },
+  {
+   "name": "Plantagenbesitz",
+   "optimum": 120
+  }
+ ]
+}

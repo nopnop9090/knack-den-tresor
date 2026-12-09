@@ -48,25 +48,25 @@ Die Extraktion ist reproduzierbar: `python3 -I tools/extract/extract_strings.py 
 Computer, sie kann wechseln. Bilder werden in der Ebene GALERIE per „Transport“ dorthin geschickt.
 Gewonnen hat, wer das zuerst schafft, sonst endet das Spiel 1980 und es zählen Punkte.
 
-**Punktewertung** `[DATA:168–181]`: Vollständige Klassen 160, Klasse Langmaack vollständig 40,
+**Punktewertung** `[DATA:169–182]`: Vollständige Klassen 160, Klasse Langmaack vollständig 40,
 Bilder in Ausstellungsstadt 80, Sonstige Original-Bilder 40, Fälschungen 0, Aktienbesitz 60,
 Plantagenbesitz 120. Die UI nennt „Punkte von 460“ und „Optimum“ `[UI]`. Die Gewichte ergeben 500, aber „Bilder in Ausstellungsstadt“ und „Sonstige Original-Bilder“ schließen sich aus, daher 460. Regeln: [`docs/spec/punkte.md`](../spec/punkte.md) `[RE:0x1798a]`.
 
 ## Spielwelt
 
-**Auktions- und Ausstellungsstädte (6):** New York, London, Paris, Mexiko, Sydney, Tokio `[MAN]` `[DATA:258–263]`
+**Auktions- und Ausstellungsstädte (6):** New York, London, Paris, Mexiko, Sydney, Tokio `[MAN]` `[DATA:259–264]`
 
 **Plantagenstädte (12):** Kalkutta, Colombo, Jakarta, Lagos, Akkra, Rio, Salvador, Bogota, Guatemala,
-Richmond, Atlanta, Houston `[DATA:264–275]` `[PIC:UEBERBLI]`. Von Richmond, Atlanta, Houston geht Transport nur nach New York `[MAN]`.
+Richmond, Atlanta, Houston `[DATA:265–276]` `[PIC:UEBERBLI]`. Von Richmond, Atlanta, Houston geht Transport nur nach New York `[MAN]`.
 
 **Waren (13):** Baumwolle, Kaffee, Kakao, Tabak, Tee, Zuckerrohr, Reis, Bananen, Erdnüsse, Kautschuk
-(Felder 1–4, Anbau) sowie Erdöl, Eisenerz, Stahlveredler (Felder 5+6, Abbau) `[DATA:447–459]` `[PIC:PLANTAGE]`.
-Je Stadt gibt es eine Ertragstabelle `[DATA:276–446]` und Preis-/Index-Tabellen `[DATA:460–639]` `[TODO-RE]`.
+(Felder 1–4, Anbau) sowie Erdöl, Eisenerz, Stahlveredler (Felder 5+6, Abbau) `[DATA:448–460]` `[PIC:PLANTAGE]`.
+Fahrzeiten zwischen allen Städten `[DATA:277–447]` (früher hier irrtümlich als Ertragstabelle bezeichnet, siehe `docs/spec/transport.md`) und Preis-/Index-Tabellen `[DATA:461–640]` `[TODO-RE]`.
 Quellen des Autors: Diercke Weltwirtschaftsatlas 1983, Fischer Weltalmanach '85, UN Statistical Yearbook 85/86 `[UI]`.
 
-**Aktien (5):** Dollar, Hanse, Vermeer, Kaiser, Krone `[DATA:213–217]` `[PIC:BANK]`. Max. 600.000 Aktien, max. Kredit 2.000.000 DM `[MAN]`.
+**Aktien (5):** Dollar, Hanse, Vermeer, Kaiser, Krone `[DATA:214–218]` `[PIC:BANK]`. Max. 600.000 Aktien, max. Kredit 2.000.000 DM `[MAN]`.
 
-**Kunst (40 Bilder, 8 Klassen à 5)** `[DATA:218–257]` `[DATA:640–647]`:
+**Kunst (40 Bilder, 8 Klassen à 5)** `[DATA:219–258]` `[DATA:641–648]`:
 
 | Klasse | Maler |
 |---|---|
@@ -109,14 +109,14 @@ Quelle: Lehmann, *Die unruhigen 60er*, Hueber `[UI]`.
 ## Abläufe und Regeln (Stand der Recherche)
 
 - **Start:** Spielerzahl, Namen, zufälliges Startkapital (Bargeld, Aktien, evtl. Bilder, eine Plantage) `[MAN]` `[UI]`. Frage nach Schiffswartung (+10 % Kosten, dafür immer 100 %) `[MAN]`.
-- **Zeit:** Reisen kosten Tage und Geld; Wochentage, Monatslängen `[DATA:182–212]`. „Der letzte Zug des heutigen Tages wartet“ `[UI]`.
+- **Zeit:** Reisen kosten Tage und Geld; Wochentage, Monatslängen `[DATA:183–213]`. „Der letzte Zug des heutigen Tages wartet“ `[UI]`.
 - **Auktionen:** Termine je Stadt, z. B. 5. Jan. 1960 New York, Vermeer, 80.000 `[DATA:653–667]`. Auktionshaus kann Spieler wegen schlechten Rufs ausschließen und Bilder zurückfordern `[UI]`.
 - **Fälschungen:** Original und Fälschung in derselben Stadt nur zusammen verkäuflich; nur Originale werden transportiert `[MAN]`.
 - **Plantagen:** Kaufen, Felder bestellen. In der Regel 1 Jahr Anbau, dann 6 Jahre Brache; Abbau ohne Brache `[MAN]`. Ernte = Inland + Export, nur Export wird verschifft `[MAN]`.
 - **Transport:** LKW Plantage→Lager 5 Tage, Lager→Hafen 1 Tag, Schiff laut Fahrplan; Frachter kommt mit der Plantage, Tanker muss gekauft werden `[MAN]` `[UI]`. Regeln und Preise: [`docs/spec/transport.md`](../spec/transport.md) `[RE:0x97ec]`.
 - **Termingeschäfte:** Telegramme „Es werden dringend … t benötigt“, Anbieten, Gebühr bei Nichtlieferung `[UI]`; Zeitraum 6–11 Monate `[RSC]`.
 - **Bank:** Kurse, Kredit, Überweisung an Mitspieler; Abrechnung am Jahresende `[MAN]`. Börsenmeldungen (Aussetzung von Kauf/Verkauf) `[UI]`.
-- **Ereignisse (17):** Aktien steigen/fallen, Geld entwendet, Bild/Aktien geschenkt, Preise steigen/fallen, Lottogewinn, Bild gestohlen, Reise verzögert, Lagerhausbrand, Naturkatastrophe, Plantagen vernichtet, LKW-Reparatur, Tanker gesunken, Schiffe beschädigt, Ladung verloren `[DATA:151–167]`. Dazu Währungsreform, Bankenzusammenbruch, Jahreslotterie, Monatsbericht mit Inflation `[UI]`.
+- **Ereignisse (17):** Aktien steigen/fallen, Geld entwendet, Bild/Aktien geschenkt, Preise steigen/fallen, Lottogewinn, Bild gestohlen, Reise verzögert, Lagerhausbrand, Naturkatastrophe, Plantagen vernichtet, LKW-Reparatur, Tanker gesunken, Schiffe beschädigt, Ladung verloren `[DATA:152–168]`. Dazu Währungsreform, Bankenzusammenbruch, Jahreslotterie, Monatsbericht mit Inflation `[UI]`.
 - **Rebellion/Sabotage:** Zufällig oder selbst angezettelt (einmal pro Jahr, kostet Ruf). Trifft ein Geschoss ein Erdölfeld, explodiert die Plantage `[MAN]` `[UI]`. Bestätigt und ergänzt (Ausschluss aus Auktionsstädten, Rückforderung von Bildern): [`docs/spec/rebellion.md`](../spec/rebellion.md) `[RE:0x1a392]`.
 - **Ende:** Gewinner, Bestenliste `ALL_STAR.DAT` `[MAN]` `[UI]`.
 

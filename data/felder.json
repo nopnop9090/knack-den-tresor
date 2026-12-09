@@ -1,0 +1,54 @@
+{
+ "_quelle": "[DATA:128–151]",
+ "_hinweis": "Breite/Höhe in 16-px-Kacheln, Fläche = Breite · Höhe ha. Arbeiter 10 je ha (Anbau) bzw. 100 je ha (Abbau).",
+ "felder": [
+  {
+   "breite": 8,
+   "hoehe": 5,
+   "x": 20,
+   "y": 45,
+   "ha": 40,
+   "abbau": false
+  },
+  {
+   "breite": 5,
+   "hoehe": 12,
+   "x": 145,
+   "y": 40,
+   "ha": 60,
+   "abbau": false
+  },
+  {
+   "breite": 5,
+   "hoehe": 10,
+   "x": 30,
+   "y": 205,
+   "ha": 50,
+   "abbau": false
+  },
+  {
+   "breite": 7,
+   "hoehe": 7,
+   "x": 240,
+   "y": 160,
+   "ha": 49,
+   "abbau": false
+  },
+  {
+   "breite": 5,
+   "hoehe": 5,
+   "x": 520,
+   "y": 55,
+   "ha": 25,
+   "abbau": true
+  },
+  {
+   "breite": 6,
+   "hoehe": 5,
+   "x": 510,
+   "y": 185,
+   "ha": 30,
+   "abbau": true
+  }
+ ]
+}

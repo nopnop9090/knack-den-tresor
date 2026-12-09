@@ -12,7 +12,7 @@ Variablen des Originals (a5-Offset), siehe [`docs/original/re/README.md`](../ori
 - Startbelegung aus dem Datenblock `[DATA:653–667]`: 5./7./11./15. Jan. 1960, New York/Tokio/Mexiko/Sydney, jeweils Vermeer, 80.000 DM.
 - **Nach jeder Auktion** rückt die Liste auf und eine neue 4. Auktion entsteht (Prozedur `0xf698`):
   1. **Datum** = Datum der bisher letzten Auktion + `RANDOM(16)+1` Tage (1–16 Tage). Monatswechsel mit
-     Monatslängen `[DATA:189–212]`, Februar in Schaltjahren 1960/64/68/72/76 mit 29 Tagen. `0xf750–0xf8dc`
+     Monatslängen `[DATA:190–213]`, Februar in Schaltjahren 1960/64/68/72/76 mit 29 Tagen. `0xf750–0xf8dc`
   2. **Stadt** = zufällig eine der 6 Auktionsstädte, `RANDOM(6)`. `0xf932`
   3. **Gemälde** = `RANDOM(40)`. Ist es eines der 5 Bilder der Klasse Langmaack (Index < 5), wird mit
      Wahrscheinlichkeit 1/2 neu gezogen (`RANDOM(2)=0`). Befindet sich das Bild bereits bei allen

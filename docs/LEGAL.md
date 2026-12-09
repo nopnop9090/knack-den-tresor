@@ -29,6 +29,7 @@ Fragen, damit eine rechtliche Prüfung vor der Veröffentlichung schnell möglic
 | Malerbiografien (40) | Nach R. Darmstaedter, „Künstler-Lexikon“, Francke 1961 `[UI]` | **Nicht** übernehmen, neu schreiben | F5 |
 | Wirtschaftsdaten | Nach Diercke Weltwirtschaftsatlas 1983, Fischer Weltalmanach '85, UN Statistical Yearbook 85/86 `[UI]` | Zahlen als Spielwerte übernommen | – |
 | Gemäldeabbildungen | Neu, siehe Abschnitt 3 | Austauschbare Bildpakete | F6, F7 |
+| Zahlentabellen `data/*.json` | Per Skript (`tools/extract/make_data_json.py`) aus dem Datensegment des Originals übernommen (Städte, Fahrzeiten, Waren, Preise, Parameter, Malernamen) | Spielwerte des Remakes | F1, F2 |
 | Emulator-Werkzeuge | Hatari (GPL), EmuTOS (GPL) | Nur zur Analyse, nicht Teil des Remakes | – |
 | Disassembly von `TRESOR19.PRG` | Abgeleitet aus dem Original (Rückübersetzung, Programm ohne Quelltext) | Nur zur Analyse. Nicht im Repository (wird per Skript erzeugt); im Repository stehen nur die eigenen Werkzeuge und daraus gewonnene Regelbeschreibungen (`docs/spec/`) | F9 |
 
@@ -96,3 +97,4 @@ anzeigen. Ob das Einbetten fremd gehosteter Bilder zulässig ist, ist Teil von F
 |---|---|
 | 2026-12-09 | Dokument angelegt. Originaldateien aus dem Archiv des Projektinhabers in `original/TRESOR` übernommen (unverändert, privates Repository). |
 | 2026-12-09 | Regeln von Auktion, Börse und Tresor per Disassembly rekonstruiert (`docs/spec/`). Disassembly selbst nicht eingecheckt (F9). |
+| 2026-12-09 | Zahlentabellen per Skript nach `data/*.json` übernommen (Inventar ergänzt). Weitere Regeln (Transport, Bank, Galerie, Rebellion) rekonstruiert und teils im Emulator geprüft. |

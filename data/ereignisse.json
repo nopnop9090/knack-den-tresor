@@ -1,0 +1,23 @@
+{
+ "_quelle": "[DATA:152–168]",
+ "_hinweis": "Namen für die Statistik „Ereignishäufigkeit“. Regeln in docs/spec/ereignisse.md.",
+ "namen": [
+  "Aktien steigen",
+  "Aktien fallen",
+  "Geld entwendet",
+  "Bild geschenkt",
+  "Aktien geschenkt",
+  "Preise steigen",
+  "Preise fallen",
+  "Lottogewinn",
+  "Bild gestohlen",
+  "Reise verzögert",
+  "Lagerhausbrand",
+  "Naturkatastrophe",
+  "Plantagen vernichtet",
+  "LKW Reperatur",
+  "Tanker gesunken",
+  "Schiffe beschädigt",
+  "Ladung verloren"
+ ]
+}

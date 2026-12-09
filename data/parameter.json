@@ -1,0 +1,57 @@
+{
+ "_quelle": "[DATA:11–19] [RE:0x42d2] Standardwerte; Min/Max aus TRESOR.RSC (docs/original/extracted/rsc_tre_params.txt)",
+ "ebenenwechsel_deckblatt": {
+  "standard": 7,
+  "min": 4,
+  "max": 9,
+  "var": "V_7b30"
+ },
+ "anbauzeit_tage": {
+  "standard": 546,
+  "min": 364,
+  "max": 1274,
+  "var": "V_7aa4"
+ },
+ "brachzeit_tage": {
+  "standard": 182,
+  "min": 92,
+  "max": 317,
+  "var": "V_7aa8"
+ },
+ "lager_anbau_t": {
+  "standard": 85000,
+  "min": 10000,
+  "max": 85000,
+  "var": "V_7abc"
+ },
+ "lager_abbau_t": {
+  "standard": 250000,
+  "min": 50000,
+  "max": 250000,
+  "var": "V_7ab8"
+ },
+ "ereignishaeufigkeit": {
+  "standard": 8,
+  "min": 6,
+  "max": 16,
+  "var": "V_7aa0"
+ },
+ "termingeschaefte_monate": {
+  "standard": 11,
+  "min": 6,
+  "max": 11,
+  "var": "V_7a9c"
+ },
+ "sabotage_vor_ausschluss": {
+  "standard": 3,
+  "min": 2,
+  "max": 7,
+  "var": "V_7a98"
+ },
+ "mengenindex": {
+  "standard": 1,
+  "min": 0.8,
+  "max": 1.3,
+  "var": "V_7d24"
+ }
+}
