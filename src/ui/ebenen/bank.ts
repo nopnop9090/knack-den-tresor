@@ -27,7 +27,8 @@ async function handeln(app: App, a: number): Promise<void> {
     const max = Math.max(0, Math.min(MAX_AKTIEN - sp.aktien[a]!, Math.floor(sp.bargeld / kurs)));
     const n = await zahlenbox(`${AKTIEN[a]} kaufen`, { max, einheit: 'Stück', text: `Kurs ${dm(kurs)} DM` });
     if (!n) return;
-    if (n > max) return meldung(sp.aktien[a]! + n > MAX_AKTIEN ? `Höchstens ${zahl(MAX_AKTIEN)} Aktien je Sorte.` : 'Ihr Bargeld reicht nicht.');
+    // Keine Prüfung des Bargelds (boerse.md), nur die Höchstgrenze je Sorte
+    if (sp.aktien[a]! + n > MAX_AKTIEN) return meldung(`Höchstens ${zahl(MAX_AKTIEN)} Aktien je Sorte.`);
     aktienKaufen(sp0, p, a, n);
   } else if (wahl === 'verkauf') {
     const n = await zahlenbox(`${AKTIEN[a]} verkaufen`, { max: sp.aktien[a]!, einheit: 'Stück', text: `Kurs ${dm(kurs)} DM` });
@@ -82,7 +83,7 @@ export function bank(app: App): HTMLElement {
         neu();
       } }, 'Kredit aufnehmen'),
       h('button', { disabled: sp.kredit <= 0, onclick: async () => {
-        const x = await zahlenbox('Kredit tilgen', { max: Math.min(sp.kredit, Math.max(0, Math.floor(sp.bargeld))), geld: true });
+        const x = await zahlenbox('Kredit tilgen', { max: sp.kredit, geld: true });
         if (!x) return;
         if (!kreditTilgen(sp0, p, x)) await meldung('So hoch ist Ihr Kredit nicht.');
         neu();

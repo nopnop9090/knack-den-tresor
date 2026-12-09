@@ -59,8 +59,10 @@ describe('Plantage (plantage.md)', () => {
     expect(anbauen(s, 0, 0, 0)).toBe('ok');
     expect(s.plantagen[10]!.felder[0]).toEqual({ ware: 0, zaehler: 1 });
     expect(anbauen(s, 0, 0, 1)).toBe('reform-noetig');
+    // Zu wenig Bargeld: wie im Original trotzdem möglich, Bargeld wird negativ (plantage.md)
     s.spieler[0]!.bargeld = 0;
-    expect(anbauen(s, 0, 1, 1)).toBe('zu-wenig-geld');
+    expect(anbauen(s, 0, 1, 1)).toBe('ok');
+    expect(s.spieler[0]!.bargeld).toBeLessThan(0);
   });
 
   it('Landreform: Brache anteilig zur Wachstumszeit, danach wieder Anbau', () => {

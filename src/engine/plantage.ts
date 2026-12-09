@@ -143,7 +143,7 @@ export function anbaupreis(spiel: Spiel, feld: number, ware: number): number {
   return FELDER[feld]!.ha * anbaupreisJeHa(spiel, ware);
 }
 
-export type AnbauErgebnis = 'ok' | 'reform-noetig' | 'falsches-feld' | 'zu-wenig-geld';
+export type AnbauErgebnis = 'ok' | 'reform-noetig' | 'falsches-feld';
 
 /** Anbau/Abbau einer Ware auf einem Feld der eigenen Plantage (0x823e–0x8648). */
 export function anbauen(spiel: Spiel, spieler: number, feld: number, ware: number): AnbauErgebnis {
@@ -155,7 +155,8 @@ export function anbauen(spiel: Spiel, spieler: number, feld: number, ware: numbe
   const abbau = ware >= ERSTE_ABBAUWARE;
   if (abbau !== feld >= 4) return 'falsches-feld';
   const preis = anbaupreis(spiel, feld, ware);
-  if (sp.bargeld < preis) return 'zu-wenig-geld';
+  // Kein Abbruch bei zu wenig Bargeld: Das Original warnt nur („Differenzbetrag“, AN/ABBAU / ABBRUCH, 0x8372–0x84f2),
+  // AN/ABBAU bucht trotzdem ab. Die Warnung zeigt die Oberfläche.
   sp.bargeld -= preis;
   f.ware = ware;
   if (f.zaehler < -(spiel.parameter.brachzeit - 1) || f.zaehler === 0) f.zaehler = 1;

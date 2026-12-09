@@ -82,7 +82,8 @@ V_7db4 = f · 1,010203 im ersten Monat, danach 1,010203 bzw. die aufsummierte In
 
 - Geprüft: Atlanta → New York (3 Tage) am 19.1.1960 angezeigt 2,87 DM/t `[SCR:transport/01_transport.png]`;
   Formel 3 · 0,95 · 1,010203 = 2,879, abgeschnitten 2,87 ✓.
-- Reicht das Bargeld nicht: „Ihr Barvermögen reicht für den Transport von *Ware* nicht aus. Differenzbetrag: …“.
+- Reicht das Bargeld nicht: Warnung „Ihr Barvermögen reicht für den Transport von *Ware* nicht aus. Differenzbetrag: …
+  Guthaben: …“ mit TRANSPORT / ABBRUCH. **TRANSPORT führt ihn trotzdem aus**, das Bargeld wird negativ (`0x9c08–0x9c90`).
 - **In einer Hauptstadt** wird die Ware sofort ins Lager der Zielstadt gebucht (kein Schiff nötig).
 - **In der Plantagenstadt** braucht es ein Schiff im Hafen (`0x10a82`):
   - Erdöl nur mit dem Tanker („Sie müssen sich erst einen Tanker kaufen. (Tankerkauf in der Zentrale)“), alles andere mit dem Frachter.

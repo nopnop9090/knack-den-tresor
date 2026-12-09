@@ -41,7 +41,9 @@ reformiert, hat also kaum Brache, wer die volle Anbauzeit erntet, die volle Brac
   Bodenschätze derselbe Preis. Gesamt = ha · Preis je ha.
   Die Informationsseite rechnet ohne das Abschneiden je ha (Baumwolle 40 ha: 18.952 statt 18.920 DM beim Kauf); geprüft:
   Feld 5 Abbau 25 · 85,3768 · 670 = 1.430.056 ✓, Feld 6 1.716.067 ✓.
-- Reicht das Bargeld nicht: „*Name*, Ihr Barvermögen reicht nicht aus. Differenzbetrag: …“. Sonst AN/ABBAU / ABBRUCH.
+- Reicht das Bargeld nicht: Warnung „*Name*, Ihr Barvermögen reicht nicht aus. Differenzbetrag: … Guthaben: …“ mit
+  AN/ABBAU / ABBRUCH. **AN/ABBAU bucht trotzdem ab**, das Bargeld wird negativ (`0x84f2`: Kauf, wenn Bargeld reicht oder
+  Knopf 1 gewählt; im Original gegengespielt vom Projektinhaber, 2026-12-09).
 - Bei AN/ABBAU: Bargeld − Preis, Ware gesetzt. Ist `z ≤ −B` (Brache vorbei) oder `z = 0`, wird `z = 1` (Wachstum beginnt).
   **Eigenheit:** Wird während der Brache gepflanzt (`−B < z < 0`), bleibt der Zähler negativ und ändert sich nie mehr; das Feld
   bringt keinen Ertrag, kostet aber Lohn, bis es reformiert wird. Remake: übernommen, die Oberfläche warnt (DEV-007).

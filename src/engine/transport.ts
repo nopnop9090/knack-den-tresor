@@ -22,7 +22,7 @@ export function imHafen(s: Schiff): boolean {
 
 export type TransportErgebnis =
   | { ok: true; menge: number; kosten: number }
-  | { ok: false; grund: 'kein-tanker' | 'kein-schiff' | 'zu-wenig-geld' | 'menge' | 'nicht-erlaubt'; differenz?: number };
+  | { ok: false; grund: 'kein-tanker' | 'kein-schiff' | 'menge' | 'nicht-erlaubt' };
 
 /**
  * Transport einer Ware aus der aktuellen Stadt in eine Hauptstadt (`0x97ec–0x9f62`, `0x10a82`).
@@ -36,7 +36,7 @@ export function transportieren(spiel: Spiel, spieler: number, ware: number, ziel
   if (sp.inHauptstadt) {
     if (menge > lager[ware]!) return { ok: false, grund: 'menge' };
     const kosten = menge * transportpreisJeT(spiel, sp.stadt, ziel, ware);
-    if (sp.bargeld < kosten) return { ok: false, grund: 'zu-wenig-geld', differenz: kosten - sp.bargeld };
+    // Wie beim Anbau: zu wenig Bargeld ist nur eine Warnung (TRANSPORT / ABBRUCH, 0x9ade–0x9c90)
     sp.bargeld -= kosten;
     lager[ware]! -= menge;
     sp.lager[ziel]![ware]! += menge;
@@ -51,7 +51,6 @@ export function transportieren(spiel: Spiel, spieler: number, ware: number, ziel
   if (!imHafen(s)) return { ok: false, grund: 'kein-schiff' };
   const m = Math.min(menge, s.kapazitaet);
   const kosten = m * transportpreisJeT(spiel, sp.stadt, ziel, ware);
-  if (sp.bargeld < kosten) return { ok: false, grund: 'zu-wenig-geld', differenz: kosten - sp.bargeld };
   sp.bargeld -= kosten;
   lager[ware]! -= m;
   pl.exportTeil[ware]! -= m;

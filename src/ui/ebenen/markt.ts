@@ -1,10 +1,11 @@
 /** Markt und Lager (bildschirme.md, wirtschaft.md, transport.md). */
-import { ANZAHL_HAUPTSTAEDTE, FELDER, STAEDTE, WAREN } from '../../engine/data';
+import { ANZAHL_HAUPTSTAEDTE, ERDOEL, FELDER, STAEDTE, WAREN } from '../../engine/data';
+import { FRACHTER, TANKER } from '../../engine/zustand';
 import { arbeiterJeHa, feldertrag, PLANTAGENSTADT_OFFSET, verkaufen, verkaufspreis } from '../../engine/plantage';
 import { transportieren, transportpreisJeT } from '../../engine/transport';
 import type { App } from '../app';
 import { h } from '../dom';
-import { auswahl, meldung, zahlenbox } from '../dialog';
+import { auswahl, frage, meldung, zahlenbox } from '../dialog';
 import { dm, geld, tonnen, zahl } from '../format';
 import { deckblatt } from './deckblatt';
 
@@ -17,12 +18,20 @@ export async function transportDialog(app: App, ware: number, max: number): Prom
   if (ziel === null) return;
   const m = await zahlenbox('Transportmenge', { max, einheit: 't', text: `${WAREN[ware]} nach ${STAEDTE[ziel]}` });
   if (!m) return;
+  // Wie im Original: zu wenig Bargeld ist nur eine Warnung (TRANSPORT / ABBRUCH, transport.md)
+  const k = sp.stadt - PLANTAGENSTADT_OFFSET;
+  const kap = sp.inHauptstadt ? m : sp0.plantagen[k]!.schiffe[ware === ERDOEL ? TANKER : FRACHTER]!.kapazitaet;
+  const kosten = Math.min(m, kap) * transportpreisJeT(sp0, sp.stadt, ziel, ware);
+  if (kosten > sp.bargeld && (sp.inHauptstadt || kap > 0)) {
+    const ok = await frage(`Ihr Barvermögen reicht für den\nTransport von ${WAREN[ware]} nicht aus.\nDifferenzbetrag: ${geld(kosten - sp.bargeld)}\nGuthaben: ${geld(sp.bargeld)}`,
+      [{ text: 'Transport', wert: true }, { text: 'Abbruch', wert: false, haupt: true, abbruch: true }]);
+    if (!ok) return;
+  }
   const e = transportieren(sp0, sp0.amZug, ware, ziel, m);
   if (e.ok) return meldung(`${tonnen(e.menge)} ${WAREN[ware]} nach ${STAEDTE[ziel]}.\nKosten: ${geld(e.kosten)}`);
   const texte: Record<string, string> = {
     'kein-tanker': 'Sie müssen sich erst einen Tanker kaufen.\n(Tankerkauf in der Zentrale)',
     'kein-schiff': 'Es liegt kein Schiff im Hafen.\nKein Transport möglich',
-    'zu-wenig-geld': `Ihr Barvermögen reicht für den Transport von ${WAREN[ware]} nicht aus.\nDifferenzbetrag: ${geld(e.differenz ?? 0)}`,
     menge: 'So viel ist nicht auf Lager.',
     'nicht-erlaubt': 'Transport nicht möglich.',
   };

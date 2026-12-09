@@ -5,7 +5,7 @@ import { rebellionAusloesen, rebellionMoeglich } from '../../engine/rebellion';
 import { aktienwert } from '../../engine/bank';
 import type { App } from '../app';
 import { h, s } from '../dom';
-import { auswahl, frage, jaNein, meldung } from '../dialog';
+import { auswahl, frage, jaNein } from '../dialog';
 import { geld } from '../format';
 import { deckblatt } from './deckblatt';
 import { rebellionAustragen } from './rebellion';
@@ -73,11 +73,18 @@ async function feldAktion(app: App, k: number, i: number): Promise<void> {
   }
   const waren = WAREN.map((w, j) => ({ w, j })).filter(({ j }) => (j >= ERSTE_ABBAUWARE) === abbau);
   const ware = await auswahl(`Feld ${i + 1}: ${abbau ? 'Abbau' : 'Anbau'} (${FELDER[i]!.ha} ha)`, waren.map(({ w, j }) => ({
-    text: w, wert: j, info: `${geld(anbaupreis(sp0, i, j))}`, deaktiviert: anbaupreis(sp0, i, j) > app.ich.bargeld,
+    text: w, wert: j, info: `${geld(anbaupreis(sp0, i, j))}`,
   })), 'Auswahl für den An- bzw. Abbau:');
   if (ware === null) return;
-  const e = anbauen(sp0, p, i, ware);
-  if (e === 'zu-wenig-geld') await meldung('Ihr Bargeld reicht nicht.');
+  const preis = anbaupreis(sp0, i, ware);
+  const sp = app.ich;
+  if (preis > sp.bargeld) {
+    // Wie im Original nur eine Warnung; AN/ABBAU bucht trotzdem ab (plantage.md)
+    const ok = await frage(`${sp.name}, Ihr Barvermögen reicht nicht aus.\nDifferenzbetrag: ${geld(preis - sp.bargeld)}\nGuthaben: ${geld(sp.bargeld)}`,
+      [{ text: 'An/Abbau', wert: true }, { text: 'Abbruch', wert: false, haupt: true, abbruch: true }]);
+    if (!ok) return;
+  }
+  anbauen(sp0, p, i, ware);
 }
 
 export function plantage(app: App): HTMLElement {
@@ -109,7 +116,7 @@ export function plantage(app: App): HTMLElement {
       h('div', { class: 'leiste', style: { marginTop: '12px' } }, h('button', { class: 'haupt', onclick: async () => {
         const knapp = sp.bargeld < sp0.plantagenpreis;
         // Wie im Original keine Prüfung des Bargelds; die Oberfläche warnt nur (plantage.md)
-        if (!(await jaNein(`Plantage in ${stadt} für ${geld(sp0.plantagenpreis)} kaufen?` + (knapp ? `\n\nAchtung: Ihr Bargeld (${geld(sp.bargeld)}) reicht dafür nicht. Der Kauf wird trotzdem abgebucht, danach fehlt Geld für den Anbau.` : '')))) return;
+        if (!(await jaNein(`Plantage in ${stadt} für ${geld(sp0.plantagenpreis)} kaufen?` + (knapp ? `\n\nAchtung: Ihr Bargeld (${geld(sp.bargeld)}) reicht dafür nicht. Der Kauf wird wie im Original trotzdem abgebucht, Ihr Bargeld wird dann negativ.` : '')))) return;
         const w = await jaNein('Sollen die Schiffe Ihrer Plantage ständig gewartet werden?\n(Kosten werden abgebucht)');
         plantageKaufen(sp0, p, w);
         app.zeichnen();
