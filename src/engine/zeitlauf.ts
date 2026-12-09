@@ -19,14 +19,14 @@ import { besuchAbrechnen, plantagenpreis, PLANTAGENSTADT_OFFSET, type Ernte } fr
 import type { Rng } from './rng';
 import { rufPruefen } from './ruf';
 import { plantagenUndSchiffe } from './schiffe';
-import { terminAbrechnen, terminlisteAufruecken, terminPlatzt } from './termin';
+import { terminAbrechnen, terminEinsortieren, terminlisteAufruecken, terminPlatzt } from './termin';
 import type { Spiel } from './zustand';
 
 const GESCHICHTE = geschichteJson.jahre as Record<string, { schluessel: string; text: string }[]>;
 
 export type Schritt =
   | { typ: 'meldung'; meldung: Meldung }
-  /** Neues Termingeschäft (Index 4) wurde angekündigt; Zusagen mit terminZusagen() */
+  /** Neues Termingeschäft (Index 4) wurde angekündigt; Zusagen mit terminZusagen(), danach wird es einsortiert */
   | { typ: 'terminangebot' }
   | { typ: 'frage'; frage: 'angebot'; spieler: number; bild: number; preis: number; text: string }
   | { typ: 'frage'; frage: 'tresor'; spieler: number; epoche: number; versuche: number; text: string }
@@ -104,6 +104,7 @@ function* einTag(spiel: Spiel, rng: Rng, out: Protokoll): Generator<Schritt> {
     yield* leeren(out);
     terminlisteAufruecken(spiel, rng);
     yield { typ: 'terminangebot' };
+    terminEinsortieren(spiel);
   }
   const t = spiel.termingeschaefte[0]!;
   if (t.datum.tag === d.tag && t.datum.monat === d.monat && t.datum.jahr === d.jahr) {
@@ -111,6 +112,7 @@ function* einTag(spiel: Spiel, rng: Rng, out: Protokoll): Generator<Schritt> {
     yield* leeren(out);
     terminlisteAufruecken(spiel, rng);
     yield { typ: 'terminangebot' };
+    terminEinsortieren(spiel);
   }
   if (ereignisFaellig(spiel, rng)) {
     const folge = zufallsereignis(spiel, rng, out);

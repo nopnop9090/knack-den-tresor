@@ -63,7 +63,17 @@ export function liste(): { slot: string; stand: Spielstand }[] {
 export function pruefen(x: unknown): Spielstand {
   const st = x as Spielstand;
   if (!st || st.format !== FORMAT || !st.spiel || !Array.isArray(st.spiel.spieler)) throw new Error('Kein gültiger Spielstand');
+  termineSortieren(st.spiel);
   return st;
+}
+
+/** Ältere Stände der Vorabversion hatten die Termingeschäfte unsortiert: einmalig nach Datum ordnen (mit Zusagen). */
+function termineSortieren(spiel: Spiel): void {
+  const wert = (k: number) => { const d = spiel.termingeschaefte[k]!.datum; return d.jahr * 400 + d.monat * 32 + d.tag; };
+  const ord = spiel.termingeschaefte.map((_, k) => k).sort((a, b) => wert(a) - wert(b));
+  if (ord.every((k, j) => k === j)) return;
+  spiel.termingeschaefte = ord.map((k) => spiel.termingeschaefte[k]!);
+  for (const sp of spiel.spieler) sp.terminZusage = ord.map((k) => sp.terminZusage[k] ?? 0);
 }
 
 export function exportieren(st: Spielstand): void {

@@ -4,7 +4,7 @@ import { Rng } from '../../src/engine/rng';
 import { neuesSpiel } from '../../src/engine/spielstart';
 import { STAT, plantageZuruecksetzen, zufallsereignis } from '../../src/engine/ereignisse';
 import { LANGMAACK, auktionStarten, bieten, zuschlag } from '../../src/engine/auktion';
-import { terminRestbedarf, terminZusagen } from '../../src/engine/termin';
+import { terminEinsortieren, terminRestbedarf, terminZusagen } from '../../src/engine/termin';
 import { jahresuebersicht } from '../../src/engine/jahreswechsel';
 import { KEIN_ORT, TANKER, FRACHTER } from '../../src/engine/zustand';
 import type { Meldung } from '../../src/engine/meldung';
@@ -158,6 +158,25 @@ describe('Termingeschäfte: Zusagen (termingeschaefte.md)', () => {
     expect(terminZusagen(s, 1, 500)).toEqual({ ok: false, rest: 400 });
     expect(terminZusagen(s, 1, 400)).toEqual({ ok: true, rest: 0 });
     expect(terminRestbedarf(s, i)).toBe(0);
+  });
+});
+
+describe('Termingeschäfte: Einsortieren (0x158c6)', () => {
+  it('neues Geschäft wandert mit seinen Zusagen an die Datumsstelle, Liste bleibt aufsteigend', () => {
+    const s = spiel();
+    const d = (tag: number, monat: number, jahr: number) => ({ tag, monat, jahr });
+    const daten = [d(20, 3, 1960), d(3, 10, 1960), d(27, 10, 1960), d(1, 0, 1961), d(15, 10, 1960)];
+    daten.forEach((x, k) => (s.termingeschaefte[k]!.datum = x));
+    s.spieler[0]!.terminZusage = [0, 0, 0, 0, 777];
+    terminEinsortieren(s);
+    expect(s.termingeschaefte.map((t) => t.datum)).toEqual([daten[0], daten[1], daten[4], daten[2], daten[3]]);
+    expect(s.spieler[0]!.terminZusage).toEqual([0, 0, 777, 0, 0]);
+    s.termingeschaefte[4]!.datum = d(1, 0, 1962);
+    terminEinsortieren(s);
+    expect(s.termingeschaefte[4]!.datum).toEqual(d(1, 0, 1962));
+    s.termingeschaefte[4]!.datum = d(1, 1, 1960);
+    terminEinsortieren(s);
+    expect(s.termingeschaefte[0]!.datum).toEqual(d(1, 1, 1960));
   });
 });
 

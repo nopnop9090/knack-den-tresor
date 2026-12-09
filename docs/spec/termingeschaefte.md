@@ -15,7 +15,14 @@ Für jeden Spieler mit zugesagter Menge `m > 0`:
 - liegt im Lager der Lieferstadt genug von der Ware: **Erlös = m · Preis** aufs Bargeld, Lager − m („Erlös für *Name*: …“);
 - sonst **Gebühr = m · Preis · 0,2** („*Name*, Sie konnten nicht liefern, Gebühr: …“).
 
-Danach rückt die Liste auf und ein neues Geschäft wird erzeugt.
+Danach wird ein neues Geschäft erzeugt (zunächst in Platz 0) und nach dem Angebotsdialog einsortiert.
+
+## Einsortieren (`0x158c6–0x15e62`)
+
+Das neue Geschäft wird vor das erste der übrigen vier geschoben, das in einem späteren Jahr, im selben Jahr in einem
+späteren Monat oder im selben Monat an einem späteren Tag liegt (drei geschachtelte Suchläufe über Jahr, Monat, Tag);
+die Zusagen `V_7860` wandern über `V_7776` mit. Die Liste ist dadurch immer aufsteigend nach Datum sortiert, Platz 0 ist
+stets das nächste Geschäft. Engine: `terminEinsortieren()` in `src/engine/termin.ts`.
 
 ## Neues Geschäft
 

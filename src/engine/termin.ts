@@ -50,6 +50,27 @@ export function terminlisteAufruecken(spiel: Spiel, rng: Rng): Termingeschaeft {
   return neu;
 }
 
+/**
+ * Das zuletzt angehängte Geschäft nach dem Angebotsdialog nach Datum einsortieren (`0x158c6–0x15e62`).
+ * Das Original legt das neue Geschäft zunächst in Platz 0 ab und schiebt es dann vor das erste Geschäft,
+ * das im selben Jahr in einem späteren Monat bzw. im selben Monat an einem späteren Tag liegt oder in
+ * einem späteren Jahr; die Zusagen wandern mit. Die Liste ist dadurch immer aufsteigend sortiert.
+ */
+export function terminEinsortieren(spiel: Spiel): void {
+  const liste = spiel.termingeschaefte;
+  const n = liste.length - 1;
+  const neu = liste[n]!.datum;
+  let p = 0;
+  while (p < n && liste[p]!.datum.jahr <= neu.jahr) p++;
+  let q = 0;
+  while (q < p && !(liste[q]!.datum.jahr === neu.jahr && liste[q]!.datum.monat > neu.monat)) q++;
+  let r = 0;
+  while (r < q && !(liste[r]!.datum.jahr === neu.jahr && liste[r]!.datum.monat === neu.monat && liste[r]!.datum.tag > neu.tag)) r++;
+  if (r === n) return;
+  liste.splice(r, 0, liste.pop()!);
+  for (const sp of spiel.spieler) sp.terminZusage.splice(r, 0, sp.terminZusage.pop()!);
+}
+
 /** Abrechnung des ersten Geschäfts am Liefertag (`0x15e66`). */
 export function terminAbrechnen(spiel: Spiel, out: Protokoll): void {
   const t = spiel.termingeschaefte[0]!;
