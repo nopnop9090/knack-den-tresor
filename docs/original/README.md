@@ -50,7 +50,7 @@ Gewonnen hat, wer das zuerst schafft, sonst endet das Spiel 1980 und es zählen 
 
 **Punktewertung** `[DATA:168–181]`: Vollständige Klassen 160, Klasse Langmaack vollständig 40,
 Bilder in Ausstellungsstadt 80, Sonstige Original-Bilder 40, Fälschungen 0, Aktienbesitz 60,
-Plantagenbesitz 120. Die UI nennt „Punkte von 460“ und „Optimum“ `[UI]`, die Summe der Gewichte ist 500 `[TODO-RE]`.
+Plantagenbesitz 120. Die UI nennt „Punkte von 460“ und „Optimum“ `[UI]`. Die Gewichte ergeben 500, aber „Bilder in Ausstellungsstadt“ und „Sonstige Original-Bilder“ schließen sich aus, daher 460. Regeln: [`docs/spec/punkte.md`](../spec/punkte.md) `[RE:0x1798a]`.
 
 ## Spielwelt
 
