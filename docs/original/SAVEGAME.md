@@ -1,45 +1,70 @@
-# Spielstand-Format (`*.TRE`), erste Zuordnung
+# Spielstand-Format (`*.TRE`)
 
 Der Spielstand ist eine Textdatei, geschrieben mit GFA-BASIC `WRITE#`: Werte durch Komma getrennt,
-Strings in Anführungszeichen, Zeilenende CR LF, Zeichensatz Atari/CP437. Referenzdatei:
-[`savegames/SPIEL1_1960-02-09.TRE`](savegames/SPIEL1_1960-02-09.TRE) (2 Spieler, 9. Feb. 1960, CLAUDE am Zug in Tokio).
+Strings in Anführungszeichen, Wahrheitswerte als −1/0, Zeilenende CR LF, Zeichensatz Atari/CP437.
 
-Status je Zeile: **sicher** (durch Bildschirmwerte bestätigt), **vermutet** (plausibel, `[TODO-RE]`), **offen**.
-Die Zuordnung wird durch Vergleich weiterer Spielstände vor und nach einzelnen Aktionen vervollständigt.
+**Stand 2026-12-09: vollständig zugeordnet.** Das Layout wurde aus dem Schreibcode von `TRESOR19.PRG`
+(`0xca04–0xdcc0`) mit [`tools/re/savegame_layout.py`](../../tools/re/savegame_layout.py) abgeleitet. Für die
+Referenzdatei [`savegames/SPIEL1_1960-02-09.TRE`](savegames/SPIEL1_1960-02-09.TRE) (2 Spieler) ergibt das genau
+536 Zeilen, Zeile für Zeile passend. Vollständige Zeilentabelle: [`savegame_zeilen.md`](savegame_zeilen.md).
 
-## Kopf
+```
+python3 -I tools/re/savegame_layout.py build/t19.ann ca04 dcc0 <Spielerzahl> <datei.TRE> [--md]
+```
 
-| Zeile | Beispiel | Bedeutung | Status |
-|---|---|---|---|
-| 1 | `1` | Index des Spielers am Zug (0 = ANNA, 1 = CLAUDE) | vermutet |
-| 2 | `1,1,1960,1,9,1,50,1,"London"` | u. a. Datum (9. Feb. 1960 → Felder 3–5?), Ausstellungsstadt London | teilweise |
-| 3 | `0,1.010203,0.1785,0.1785,263.15…` | Inflations-/Indexfaktoren; 0,1785 kommt in der Kurs-Tabelle `[DATA:~500]` vor | offen |
+## Aufbau
 
-## Je Spieler (Block ab Zeile 4 für ANNA, ab Zeile 188 für CLAUDE)
+| Zeilen (2 Spieler) | Inhalt |
+|---|---|
+| 1 | Spielerzahl − 1 (`V_7bd4`) |
+| 2 | Spieler am Zug, Monat (0–11), Jahr, ?, Tag, Teuerungsstufe, Reisekosten je Tag, ?, Ausstellungsstadt |
+| 3 | Siegmerker (Transport übernommen), Faktor `V_7db4`, Monatsinflation, **aufsummierte Inflation**, `250/f` |
+| 4–187 | Block Spieler 1 (184 Zeilen, siehe unten) |
+| 188–371 | Block Spieler 2 (je weiterer Spieler +184) |
+| 372 | Aktienkurse (5, volle Genauigkeit) |
+| 373 | Kursveränderung Hanse…Krone gesamt und im Quartal (`V_7a58`, 2 × 4) |
+| 374 | Aussetzungsstatus Aktien 1–4 (0 normal, 1 Verkauf, 2 Ankauf ausgesetzt) |
+| 375–378 | Ereignisstatistik (`V_78cc`, 17 Zähler) |
+| 379–382 | Auktionskalender: Maler, Stadt, Datum (Text), Startpreis |
+| 383–387 | Warentermingeschäfte: Status, Tag, Monat, Jahr, Stadt, Ware |
+| 388–400 | Weltmarktpreise der 13 Waren |
+| 401–484 | 12 × 7 Zeilen je Plantagenstadt (siehe unten) |
+| 485–536 | `V_7848` / `V_7842` (je 13 × 2 Zeilen à 6 Werte), vermutlich Termingeschäfts-/Exportdaten `[TODO-RE]` |
 
-| Zeile (ANNA) | Beispiel | Bedeutung | Status |
-|---|---|---|---|
-| 4 | `"ANNA",-1,0,-1` | Name, Flags (Schiffswartung? Ruf?) | Name sicher |
-| 5 | `0,0,40,10075.39…` | aktuelle Stadt / Zielstadt, Restreisetage (40 = Aufenthalt), Bargeld | Bargeld sicher |
-| 6 | `0,0,0,0,0` | offen (Kredit, Wechsel, Überweisung?) | offen |
-| 7 | `84250,865,188,325,290` | Aktienbestand Dollar, Hanse, Vermeer, Kaiser, Krone | sicher (CLAUDE: Hanse 0 nach Verkauf) |
-| 8–11 | `0,0` / `0` | offen | offen |
-| 12–64 | 12 × (`7 Werte` / `6 Werte` / `Zahl`) | je Plantagenstadt: Lager je Ware?, Felder?, „Tage seit letztem Besuch“ (39 = nie; ANNA Atlanta 21, CLAUDE Colombo 1) | vermutet |
-| 65–184 | 40 × (`"",0` / `75999`) | je Gemälde: Fälschungs-/Besitzinfo und zuletzt gesehener Preis (Moreau = 85.668) | vermutet |
-| 185–187 | | offen | offen |
+### Block je Spieler (184 Zeilen)
 
-## Gemeinsamer Zustand
+| Relativ | Inhalt |
+|---|---|
+| +0 | Name, Merkmal `V_773a` (Inlandspreis ×0,6), Jahresabgabe, zuletzt angebotenes Bild |
+| +1 | aktuelle Stadt, Zielstadt, Restreisetage, **Bargeld** |
+| +2 | `V_7860` (5 Werte, je Aktie) `[TODO-RE]` |
+| +3 | **Aktienbestand** Dollar, Hanse, Vermeer, Kaiser, Krone |
+| +4 | `V_7890` (beim Transport gestohlenes Bild), Merker `V_7734` |
+| +5 … +6 | Daueraufträge an Spieler 1…n (`V_787e`, eine Zeile je Spieler) |
+| +7 … +60 | 18 Städte × (Tage seit letztem Besuch; Lager Waren 0–6; Lager Waren 7–12) |
+| +61 … +180 | 80 Bildplätze: Standort (Stadtname, leer = nicht im Besitz) und Wert; bei Plätzen 0–39 zusätzlich eine Zeile Grundpreis des Bildes (40–79 = Fälschungsplätze) |
+| +181 … +183 | `V_7710`, `V_779a`, `V_770a` (Merker) `[TODO-RE]` |
 
-| Zeile | Beispiel | Bedeutung | Status |
-|---|---|---|---|
-| 329–368 | 40 × `"Stadt",Preis` | Standort und Kaufpreis jedes Gemäldes (Nr. 30 Moreau: `"Tokio",85668`) | sicher |
-| 372 | `4.4238…,135.805…,164.566…,155.667…,126.633…` | Aktienkurse in voller Genauigkeit | sicher |
-| 373 | 8 Werte 0,062…0,089 | Kursschwankungs-Parameter | vermutet |
-| 379–382 | `"Sisley","London","17. Feb. 1960",86199` | Auktionskalender: Maler, Stadt, Datum, Startpreis | sicher |
-| 383–387 | `0,5,2,1960,3,1` | Termingeschäfte: Status, Tag, Monat, Jahr, Stadt-Index, Waren-Index (London=1, Tabak=3) | sicher bis auf Feld 1 |
-| 388–400 | 13 Werte (167,80 … 335,63) | Weltmarktpreise je Ware (Basis `[DATA:460–472]` × Faktor ≈ 1,0094) | vermutet |
-| 401–484 | 12 × 7 Zeilen | je Plantagenstadt: Besitzer (−1 frei, 0 ANNA = Atlanta, 1 CLAUDE = Colombo), Felder, Schiffe (Zustand 100/100, Frachter 5000 t) | teilweise |
-| 485–536 | 52 × 6 Werte | offen (Wochen-/Kursverlauf für Diagramme?) | offen |
+Die Zeilenzahl des Spielerblocks hängt von der Spielerzahl ab (Daueraufträge). Formel: 182 + Spielerzahl.
 
-Indizes: Auktionsstädte 0 New York, 1 London, 2 Paris, 3 Mexiko, 4 Sydney, 5 Tokio (Reihenfolge wie `[DATA:258–263]`);
-Waren 0 Baumwolle … 12 Stahlveredler (wie `[DATA:447–459]`).
+### Block je Plantagenstadt (7 Zeilen)
+
+| Relativ | Inhalt |
+|---|---|
+| +0 | Besitzer (−1 frei, sonst Spielerindex), Wartungsvertrag (Merker) |
+| +1 | Pflanze je Feld 1–6 (−1 leer, sonst Warenindex) |
+| +2 | Wachstums-/Brachzähler je Feld |
+| +3 | Aktienkursverlauf für einen Monat (`V_7902`, die Schleife über 12 Städte schreibt zugleich die 12 Monate) |
+| +4 | Schiffszustand Frachter/Tanker (%), Frachtmengen, Ziele |
+| +5 | weitere Schiffsdaten, u. a. Tanker-Kapazität |
+| +6 | `V_780c` (Tage bis zur nächsten Schiffswartung) |
+
+## Bestätigungen aus der Referenzdatei
+
+- `250/f = 263,157…` → Preisniveau f = 0,95 (siehe `docs/spec/wirtschaft.md`).
+- Aufsummierte Inflation nach Januar 1960 = 0,1785, genau der aus den Kursen errechnete Monatswert (`docs/spec/boerse.md`).
+- Reisekosten je Tag = 50 nach dem ersten Monatsabschluss (vorher 47 = TRUNC(50·0,95); am Monatsende auf 50 + Anteil gesetzt).
+- Kursveränderungen Zeile 373: 0,08925 = 0,1785 · 1,00 / 2 (Hanse), 0,0669375 = 0,1785 · 0,75 / 2 (Vermeer, Kaiser), 0,062475 (Krone).
+
+Indizes: Auktionsstädte 0 New York, 1 London, 2 Paris, 3 Mexiko, 4 Sydney, 5 Tokio (`[DATA:258–263]`), danach die
+12 Plantagenstädte; Waren 0 Baumwolle … 12 Stahlveredler (`[DATA:447–459]`).
