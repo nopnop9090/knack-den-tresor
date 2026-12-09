@@ -52,7 +52,8 @@ Verlust = zerstörte eigene Kanonen   · Preis   („Verlust durch zerstörte Ka
 
 - Der Besitzer bekommt den Gewinn und zahlt Verlust und Reparatur.
 - Hat ein Mitspieler die Rebellion ausgelöst, **bezahlt dieser den Gewinn des Besitzers** (er finanziert die Rebellen).
-- Ab 1960 + 100 Jahren könnte der Kanonenpreis negativ werden; im Spielzeitraum bis 1980 bleibt er ≥ 7.400 DM.
+- Eigenheit: Der Kanonenpreis kann ab 1967 negativ werden (1975 z. B. zwischen −12.400 und +14.000 DM). Dann kehren sich
+  Gewinn und Verlust um. Der Remake übernimmt das (Original-Verhalten).
 
 ## Verlust der Plantage
 
