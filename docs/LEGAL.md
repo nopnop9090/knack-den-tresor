@@ -34,6 +34,7 @@ Fragen, damit eine rechtliche Prüfung vor der Veröffentlichung schnell möglic
 | Weltkarte im Remake | Eigene Darstellung auf Grundlage von Natural Earth `ne_110m_land` (gemeinfrei, naturalearthdata.com), umgerechnet per `tools/map/make_worldmap.py` nach `src/ui/weltkarte_pfad.ts`. Stadtlagen nach geografischen Koordinaten. Die Karten des Originals werden **nicht** verwendet | Kartengrundlage im Spiel | – |
 | Bildpaket `neutral` | Abstrakte Motive je Epoche, vollständig im Code erzeugt (`src/ui/bilder.ts`), kein Bezug auf reale Werke; Fälschungen als Sepia-Variante mit Signatur „A. L.“ | Standard-Bildpaket | – |
 | Plantagen-Lageplan, Tresor- und Rebellionsgrafik | Neu gezeichnet (SVG/Canvas im Code), an die Aufteilung der Originalbilder angelehnt, aber ohne Übernahme von Pixeln | Darstellung | F3 |
+| Badge „Developed by AI, not by humans“ | notbyhumans.fyi; laut Website frei für private und kommerzielle Nutzung, einzige Bedingung: die Aussage muss zutreffen; Verlinkung auf die Website erbeten | In README und Fußzeile des Spiels, verlinkt; das Bild wird von notbyhumans.fyi geladen (Hotlink, `referrerpolicy=no-referrer`), dabei sieht der Server die IP-Adresse der Besucher | F10 |
 | Disassembly von `TRESOR19.PRG` | Abgeleitet aus dem Original (Rückübersetzung, Programm ohne Quelltext) | Nur zur Analyse. Nicht im Repository (wird per Skript erzeugt); im Repository stehen nur die eigenen Werkzeuge und daraus gewonnene Regelbeschreibungen (`docs/spec/`) | F9 |
 
 ## 3. Gemälde: Schutzfristen und Bildpakete
@@ -93,6 +94,8 @@ anzeigen. Ob das Einbetten fremd gehosteter Bilder zulässig ist, ist Teil von F
 - **F9** Ist die Analyse des Programms per Disassembly zur Rekonstruktion der Spielregeln zulässig
   (§ 69d/§ 69e UrhG greifen nur eingeschränkt; der Autor hat das Programm als PD mit Weitergabe freigegeben)?
   Das Remake enthält keinen übersetzten oder kopierten Programmcode, nur neu geschriebene Regeln.
+
+- **F10** Ist das Nachladen des Badges von notbyhumans.fyi (IP-Adresse der Besucher) datenschutzrechtlich ohne Hinweis zulässig, oder soll eine lokale Kopie eingebunden werden (laut Website erlaubt)?
 
 ## 5. Protokoll
 
