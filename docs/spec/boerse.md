@@ -30,7 +30,9 @@ in `TRESOR19.PRG`; Tabellen `[DATA:563–640]`. Geprüft am Monatsbericht vom 31
 8. **Aufsummierte Inflation** `V_7d9c += infl`. Daraus:
    - Teuerungsstufe `V_7bc0`: 1 ab `V_7d9c < 2,5`, 2 ab `> 2,5`, 3 ab `> 3,5`. Sie multipliziert Löhne/Kosten
      (Verwendung bei `0xa6b0`, `0x130e4`, Einzelheiten `[TODO-RE]`).
-   - Kostenfaktor `V_7bd0` = 50 (+ Anteil aus `V_7d9c`, wenn > 1), Verwendung u. a. bei `0x10256` `[TODO-RE]`.
+   - Reisekosten je Tag `V_7bd0` = 50, wenn `V_7d9c > 1` zusätzlich `+ TRUNC(50 · (V_7d9c − 1))` (`0x13e82`).
+   - Transportfaktor `V_7db4` = 1,0102, wenn `V_7d9c > 1` stattdessen `V_7d9c` (`0x13e88`). Spielstand Februar 1960:
+     `V_7bd0 = 50`, `V_7db4 = 1.010203` ✓. Die Startwerte mit Preisniveau f (47 DM, f · 1,0102) gelten also nur im Januar.
    - In der Auktion erhöht `Preis · TRUNC(ABS(V_7d9c))` jedes Gebot eines einzelnen Bieters (`auktion.md`).
 9. Fernschreiber druckt Monatsbericht, Inflation und die 5 Kurse mit Veränderung (`0x1415a`).
 

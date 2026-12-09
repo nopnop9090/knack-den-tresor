@@ -76,9 +76,11 @@ Ziel ist eine der 6 Hauptstädte. Eingabe „Transportmenge“ (höchstens: in d
 ```
 Kosten = Menge · w · V_7db4 · Fahrzeit(aktuelle Stadt, Ziel)
 w      = 0,5 für Erdöl (Ware 10), sonst 1
-V_7db4 = f · 1,0132        (f = Preisniveau, siehe wirtschaft.md)
+V_7db4 = f · 1,0102 im ersten Monat, danach 1,0102 bzw. die aufsummierte Inflation, wenn > 1 (boerse.md)
 ```
 
+- Geprüft: Atlanta → New York (3 Tage) am 19.1.1960 angezeigt 2,87 DM/t `[SCR:transport/01_transport.png]`;
+  Formel 3 · 0,95 · 1,0102 = 2,879, abgeschnitten 2,87 ✓.
 - Reicht das Bargeld nicht: „Ihr Barvermögen reicht für den Transport von *Ware* nicht aus. Differenzbetrag: …“.
 - **In einer Hauptstadt** wird die Ware sofort ins Lager der Zielstadt gebucht (kein Schiff nötig).
 - **In der Plantagenstadt** braucht es ein Schiff im Hafen (`0x10a82`):
@@ -86,6 +88,7 @@ V_7db4 = f · 1,0132        (f = Preisniveau, siehe wirtschaft.md)
   - Ein Schiff ist im Hafen, wenn sein Ziel `V_77b8 = −1` ist, oder wenn es auf der Rückfahrt (Ziel < 12) und die Restzeit 0 ist.
     Sonst: „Es liegt kein Schiff im Hafen. Kein Transport möglich“.
   - Die Menge wird auf die Schiffskapazität `V_77a0` gekürzt. Kosten, Lager und Exportteil richten sich nach der gekürzten Menge.
+  - Geprüft: Schiff Atlanta → New York `(3+2) DIV 3 + 2 = 3` Tage, angezeigt 3 `[SCR:transport/02_fahrzeiten.png]` ✓.
   - Das Schiff erhält: Fahrzeit `V_77b2 = (Fahrzeit + 2) DIV 3 + 2` Tage, Ziel `V_77b8 = Zielstadt + 12`, Ware `V_77a6`, Ladung `V_77ac`.
 
 Je Plantage gibt es 2 Schiffe: Index 0 = Tanker, 1 = Frachter. Zum Spielstart hat die Plantage eines Spielers einen Frachter mit 5.000 t
@@ -122,6 +125,9 @@ Bauausführungen an diesem Schiff möglich.“). `V_7bbc` = Tagessatz (siehe wir
 | Kapazität erhöhen | 1000 t kosten `4 · V_7bbc DIV (s+1)` | Tanker max. 80.000 t, Frachter max. 45.000 t |
 | Kapazität verringern | Erstattung `2 · V_7bbc · Menge DIV (1000 · (s+1))` | Tanker min. 20.000 t, Frachter min. 5.000 t |
 | Tanker kaufen | `80 · V_7bbc` (20.000 t, Zustand 100 %) | nur wenn noch keiner vorhanden |
+
+Geprüft: Tanker 344.000 DM und Frachter-Ausbau 1000 t = 8.600 DM `[SCR:zentrale/03_tanker_kaufen.png]`
+`[SCR:zentrale/04_frachter_kapazitaet.png]` passen beide zu `V_7bbc = 4.300` (80 · 4.300 bzw. 4 · 4.300 DIV 2) ✓.
 
 Ein Frachter kostet also je Einheit halb so viel wie ein Tanker. Ein Rückbau bringt die Hälfte des Ausbaupreises zurück.
 

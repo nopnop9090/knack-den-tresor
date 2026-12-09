@@ -14,8 +14,8 @@ gezogen (`V_7dbc`). Er skaliert das ganze Spiel:
 | Weltmarktpreis je Ware (13) | Basiswert `[DATA:545–557]` · f | Baumwolle 166,25 · 0,95 = 157,94 |
 | Aktienkurse (5) | Basiswert `[DATA:558–562]` (4,42 / 131,24 / 162,36 / 153,58 / 125,46) · f | 4,19 / 124,67 / 154,24 / 145,90 / 119,18 ✓ |
 | Grundpreis jedes Gemäldes | `TRUNC(80000 · f)` | 75.999 ✓ (Fließkomma-Rundung) |
-| Reisekosten je Tag `V_7bd0` | `TRUNC(50 · f)` | 47 DM ✓ |
-| `V_7db4` | `f · 1,0132` | Transportkosten je t und Fahrtag (transport.md) |
+| Reisekosten je Tag `V_7bd0` | `TRUNC(50 · f)`, ab dem ersten Monatsabschluss 50 (siehe boerse.md) | 47 DM ✓, im Februar 50 DM ✓ (Spielstand) |
+| `V_7db4` | `f · 1,0102` | Transportkosten je t und Fahrtag (transport.md); ab dem ersten Monatsabschluss neu gesetzt, siehe boerse.md |
 | `V_7dac` | `250 / f` | Ertragsberechnung |
 
 Die Basis-Weltmarktpreise werden zusätzlich unskaliert aufbewahrt (`V_7a4c`), als Bezug für die Ernte.
