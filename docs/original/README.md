@@ -113,11 +113,11 @@ Quelle: Lehmann, *Die unruhigen 60er*, Hueber `[UI]`.
 - **Auktionen:** Termine je Stadt, z. B. 5. Jan. 1960 New York, Vermeer, 80.000 `[DATA:653–667]`. Auktionshaus kann Spieler wegen schlechten Rufs ausschließen und Bilder zurückfordern `[UI]`.
 - **Fälschungen:** Original und Fälschung in derselben Stadt nur zusammen verkäuflich; nur Originale werden transportiert `[MAN]`.
 - **Plantagen:** Kaufen, Felder bestellen. In der Regel 1 Jahr Anbau, dann 6 Jahre Brache; Abbau ohne Brache `[MAN]`. Ernte = Inland + Export, nur Export wird verschifft `[MAN]`.
-- **Transport:** LKW Plantage→Lager 5 Tage, Lager→Hafen 1 Tag, Schiff laut Fahrplan; Frachter kommt mit der Plantage, Tanker muss gekauft werden `[MAN]` `[UI]`.
+- **Transport:** LKW Plantage→Lager 5 Tage, Lager→Hafen 1 Tag, Schiff laut Fahrplan; Frachter kommt mit der Plantage, Tanker muss gekauft werden `[MAN]` `[UI]`. Regeln und Preise: [`docs/spec/transport.md`](../spec/transport.md) `[RE:0x97ec]`.
 - **Termingeschäfte:** Telegramme „Es werden dringend … t benötigt“, Anbieten, Gebühr bei Nichtlieferung `[UI]`; Zeitraum 6–11 Monate `[RSC]`.
 - **Bank:** Kurse, Kredit, Überweisung an Mitspieler; Abrechnung am Jahresende `[MAN]`. Börsenmeldungen (Aussetzung von Kauf/Verkauf) `[UI]`.
 - **Ereignisse (17):** Aktien steigen/fallen, Geld entwendet, Bild/Aktien geschenkt, Preise steigen/fallen, Lottogewinn, Bild gestohlen, Reise verzögert, Lagerhausbrand, Naturkatastrophe, Plantagen vernichtet, LKW-Reparatur, Tanker gesunken, Schiffe beschädigt, Ladung verloren `[DATA:151–167]`. Dazu Währungsreform, Bankenzusammenbruch, Jahreslotterie, Monatsbericht mit Inflation `[UI]`.
-- **Rebellion/Sabotage:** Zufällig oder selbst angezettelt (einmal pro Jahr, kostet Ruf). Trifft ein Geschoss ein Erdölfeld, explodiert die Plantage `[MAN]` `[UI]`.
+- **Rebellion/Sabotage:** Zufällig oder selbst angezettelt (einmal pro Jahr, kostet Ruf). Trifft ein Geschoss ein Erdölfeld, explodiert die Plantage `[MAN]` `[UI]`. Bestätigt und ergänzt (Ausschluss aus Auktionsstädten, Rückforderung von Bildern): [`docs/spec/rebellion.md`](../spec/rebellion.md) `[RE:0x1a392]`.
 - **Ende:** Gewinner, Bestenliste `ALL_STAR.DAT` `[MAN]` `[UI]`.
 
 ### Einstellbare Parameter `[RSC]`

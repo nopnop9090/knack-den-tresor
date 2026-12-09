@@ -12,6 +12,8 @@ nicht vollständig entschlüsselt (siehe Offene Punkte).
 2. **Durch einen Mitspieler:** Wer eine fremde Plantage besucht, sieht „Diese Plantage ist im Besitz von *Name*. Sie können
    hier nichts ernten, transportieren oder lagern.“ und dann „Wollen Sie eine Rebellion auslösen?“ (JA / NEIN).
    Bei JA läuft die Rebellion gegen den Besitzer, ohne Zufallsprüfung. Unterschied in der Abrechnung siehe unten.
+   Das geht **einmal pro Jahr** (Merker `V_7710(Spieler)`, am Jahresende gelöscht `0x1797e`) und zählt den
+   Sabotagezähler `V_779a(Spieler)` hoch (siehe „Ruf und Ausschluss“).
 
 ## Spielfeld
 
@@ -65,6 +67,22 @@ Die Plantage geht verloren, wenn
   völlig zerstört. …“).
 
 Dann wird die Plantage zurückgesetzt (`0x1a140`) und hat keinen Besitzer mehr (`V_78f6 = −1`), steht also wieder zum Verkauf.
+
+## Ruf und Ausschluss (`0x119b6–0x11c24`)
+
+Geprüft wird bei jeder Abreise für alle Spieler (`0x11622`, aufgerufen bei `0x53da`). Erreicht der Sabotagezähler den
+Spielparameter „Sabotagehäufigkeit vor Ausschluß einer Auktionsstadt“ `V_7a98` (Standard 3 `[DATA:18]`, 2–7 `[RSC]`):
+
+1. Eine Auktionsstadt `c = RANDOM(6)` wird gewürfelt.
+2. Ist der Spieler dort noch nicht ausgeschlossen: Ausschluss (`V_770a(Spieler, c)`), Meldung „Aufgrund Ihres schlechten
+   Rufes entschließt sich das Auktionshaus in *Stadt*, Sie von den noch ausstehenden Auktionen auszuschließen!“
+3. Ist er dort schon ausgeschlossen: Alle seine Bilder, die in dieser Stadt liegen, werden eingezogen (`0xfa82`). War die
+   Epoche vollständig, wird ihre Tresorziffer wieder unbekannt und neu gewürfelt (wie bei `tresor.md`). Meldung „Aufgrund
+   Ihres sehr schlechten Rufes entschließt sich das Auktionshaus in *Stadt*, alle hier ersteigerten Orginal-Bilder
+   zurückzufordern!“
+4. Der Sabotagezähler wird auf 0 gesetzt.
+
+Die Liste der Ausschlüsse zeigt die Übersicht („Ausgeschlossen in:“, `0x20656`).
 
 ## Offene Punkte
 
