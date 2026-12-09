@@ -3,7 +3,7 @@ import { MALER, STAEDTE, WAREN } from '../../engine/data';
 import { formatKurz, formatLang } from '../../engine/kalender';
 import { MONATE, WOCHENTAGE } from '../../engine/data';
 import { wochentag } from '../../engine/kalender';
-import { terminRestbedarf, terminZusagen } from '../../engine/termin';
+import { terminInfoLager, terminInfoSchaetzung, terminReihenfolge, terminRestbedarf, terminZusagen } from '../../engine/termin';
 import { tresorAnzeige } from '../../engine/tresor';
 import { zeitlauf, type Schritt } from '../../engine/zeitlauf';
 import type { App } from '../app';
@@ -94,30 +94,41 @@ async function schrittZeigen(app: App, st: Schritt): Promise<unknown> {
 }
 
 /**
- * Angebot eines neuen Termingeschäfts (termingeschaefte.md „Angebot“). Telegrammgebühren sind noch nicht
- * entschlüsselt (TODO-RE 0x1530e); die Lagerauskunft ist vorerst kostenlos (DEV-008).
+ * Angebot eines neuen Termingeschäfts (termingeschaefte.md „Angebot“, `0x14c30–0x15e66`): Die Spieler werden in
+ * zufälliger Reihenfolge gefragt („…, wieviel können Sie anbieten?“), jeder kann anbieten oder gegen Telegrammgebühr
+ * Auskünfte einholen; sobald der Bedarf gedeckt ist, wird niemand mehr gefragt.
  */
 async function terminAngebot(app: App): Promise<void> {
   const sp0 = app.s;
   const i = sp0.termingeschaefte.length - 1;
   const t = sp0.termingeschaefte[i]!;
-  for (;;) {
-    const rest = terminRestbedarf(sp0, i);
-    const text = `Warentermingeschäft: ${formatKurz(t.datum)}\n${geld(t.preis)} pro t ${WAREN[t.ware]} nach ${STAEDTE[t.stadt]}.\n` +
-      (rest > 0 ? `Es werden noch ${zahl(rest)} t benötigt.` : 'Die gewünschte Menge kann geliefert werden. Danke!');
-    const wahl = await frage<number>(text, [
-      ...sp0.spieler.map((sp, p) => ({ text: `${sp.name} bietet an`, wert: p, deaktiviert: rest <= 0 })),
-      { text: 'Info: Auf Lager', wert: -2 },
-      { text: 'Weiter', wert: -1, haupt: true, abbruch: true },
-    ], 'Termingeschäft');
-    if (wahl === -1) return;
-    if (wahl === -2) {
-      await meldung(sp0.spieler.map((sp) => `${sp.name}: ${tonnen(sp.lager[t.stadt]![t.ware]!)} ${WAREN[t.ware]} in ${STAEDTE[t.stadt]}`).join('\n'), 'Telegramm: Auf Lager');
-      continue;
+  const kopf = `Warentermingeschäft: ${formatKurz(t.datum)}\n${geld(t.preis)} pro t ${WAREN[t.ware]} nach ${STAEDTE[t.stadt]}.\nEs werden dringend ${zahl(t.bedarf)} t benötigt.`;
+  for (const p of terminReihenfolge(sp0, app.rng)) {
+    if (terminRestbedarf(sp0, i) <= 0) break;
+    const sp = sp0.spieler[p]!;
+    for (;;) {
+      const rest = terminRestbedarf(sp0, i);
+      const wahl = await frage<string>(`${kopf}${rest < t.bedarf ? `\nEs werden noch ${zahl(rest)} t benötigt.` : ''}\n\n${sp.name}, wieviel können Sie anbieten?`, [
+        { text: 'Anbieten', wert: 'an', deaktiviert: rest <= 0 },
+        { text: 'Info 1: Auf Lager', wert: 'i1' },
+        { text: 'Info 2: Schätzungen', wert: 'i2' },
+        { text: 'Weiter', wert: 'weiter', haupt: true, abbruch: true },
+      ], 'Termingeschäft');
+      if (wahl === 'weiter') break;
+      if (wahl === 'i1') {
+        const r = terminInfoLager(sp0, p, i, app.rng);
+        await telegramm(`+++ Meldung für ${sp.name} +++\n${STAEDTE[t.stadt]} auf Lager: ${zahl(r.inStadt)}\nGesamtmenge auf Lager: ${zahl(r.gesamt)}\nTelegrammgebühr: ${zahl(r.gebuehr)} DM`, formatLang(sp0.datum), 'hinweis');
+        continue;
+      }
+      if (wahl === 'i2') {
+        const r = terminInfoSchaetzung(sp0, p, i, app.rng);
+        await telegramm(`+++ Meldung für ${sp.name} +++\nDurch An/Abbau mögliche Gesamtmenge: ca. ${zahl(r.menge)}\nTelegrammgebühr: ${zahl(r.gebuehr)} DM`, formatLang(sp0.datum), 'hinweis');
+        continue;
+      }
+      const m = await zahlenbox(`${sp.name}: Menge`, { einheit: 't', text: `${WAREN[t.ware]} nach ${STAEDTE[t.stadt]}, Liefertag ${formatKurz(t.datum)}` });
+      if (m === null || m === 0) continue;
+      const e = terminZusagen(sp0, p, m, i);
+      await meldung(e.ok && e.rest <= 0 ? 'Die gewünschte Menge kann geliefert werden. Danke!' : `Es werden noch ${zahl(e.rest)} t benötigt.`);
     }
-    const m = await zahlenbox(`${sp0.spieler[wahl]!.name}: Liefermenge`, { einheit: 't', max: rest, text: `${WAREN[t.ware]} nach ${STAEDTE[t.stadt]}, Liefertag ${formatKurz(t.datum)}` });
-    if (m === null || m === 0) continue;
-    const e = terminZusagen(sp0, wahl, m, i);
-    if (!e.ok) await meldung(`Es werden noch ${zahl(e.rest)} t benötigt.`);
   }
 }

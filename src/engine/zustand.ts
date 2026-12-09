@@ -118,6 +118,8 @@ export interface Termingeschaeft {
   stadt: number;
   /** Bedarf in t */
   bedarf: number;
+  /** Tage bis zur Lieferung für „Info 2: Schätzungen“ (`V_7e54`, beim Erzeugen berechnet); fehlt bei den Startgeschäften */
+  tage?: number;
 }
 
 export interface Parameter {

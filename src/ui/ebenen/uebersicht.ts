@@ -6,6 +6,8 @@ import type { App } from '../app';
 import { h } from '../dom';
 import { dm, tonnen } from '../format';
 import { deckblatt } from './deckblatt';
+import { hauptstadtTransport } from './hauptstadttransport';
+import { markt } from './markt';
 import { statistik2 } from './statistik2';
 
 export function uebersicht(app: App): HTMLElement {
@@ -36,7 +38,15 @@ export function uebersicht(app: App): HTMLElement {
     h('td', { class: 'z' }, t.preis ? `${dm(t.preis)} DM/t` : ''), h('td', { class: 'z' }, sp.terminZusage[i] ? tonnen(sp.terminZusage[i]!) : '')))));
   const preise = h('table', null, h('tbody', null, WAREN.map((w, i) => h('tr', null, h('td', null, w), h('td', { class: 'z' }, `${dm(sp0.weltpreis[i]!)} DM/t`)))));
   const ausgeschlossen = sp.ausgeschlossen.map((x, c) => (x ? STAEDTE[c] : null)).filter(Boolean);
+  // In Hauptstädten zeigt die Übersicht links unten „Transport / Lager, Markt / AUSGANG“ (`0xbbc2`, V_773a) [SCR:emulator]
+  const hauptstadtBox = sp.inHauptstadt
+    ? h('section', { class: 'papier hauptstadtbox' }, h('h3', null, STAEDTE[sp.stadt]),
+        h('div', { class: 'knoepfe' },
+          h('button', { onclick: () => app.zeige(hauptstadtTransport) }, 'Transport'), ' ',
+          h('button', { onclick: () => app.zeige(markt) }, 'Lager, Markt')))
+    : null;
   return h('main', { class: 'zeitlauf' }, app.kopf('Übersicht', () => app.zeige(deckblatt)),
+    hauptstadtBox,
     h('section', { class: 'papier' }, h('h3', null, 'Plantagen'), plantagen, plantagenKarten, h('p', { class: 'blass' }, `Anbauzeit ${A} Tage, Brachzeit ${sp0.parameter.brachzeit} Tage. Der Balken zeigt den Fortschritt der Anbauzeit.`)),
     h('div', { class: 'spalten' },
       h('section', { class: 'papier' }, h('h3', null, 'Spielstand'), h('div', { class: 'scroll' }, stand)),

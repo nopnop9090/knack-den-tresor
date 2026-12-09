@@ -4,7 +4,7 @@ import { Rng } from '../../src/engine/rng';
 import { neuesSpiel } from '../../src/engine/spielstart';
 import { STAT, plantageZuruecksetzen, zufallsereignis } from '../../src/engine/ereignisse';
 import { LANGMAACK, auktionStarten, bieten, zuschlag } from '../../src/engine/auktion';
-import { terminEinsortieren, terminRestbedarf, terminZusagen } from '../../src/engine/termin';
+import { telegrammgebuehr, terminEinsortieren, terminInfoLager, terminReihenfolge, terminRestbedarf, terminSchaetzung, terminZusagen } from '../../src/engine/termin';
 import { jahresuebersicht } from '../../src/engine/jahreswechsel';
 import { KEIN_ORT, TANKER, FRACHTER } from '../../src/engine/zustand';
 import type { Meldung } from '../../src/engine/meldung';
@@ -158,6 +158,46 @@ describe('Termingeschäfte: Zusagen (termingeschaefte.md)', () => {
     expect(terminZusagen(s, 1, 500)).toEqual({ ok: false, rest: 400 });
     expect(terminZusagen(s, 1, 400)).toEqual({ ok: true, rest: 0 });
     expect(terminRestbedarf(s, i)).toBe(0);
+  });
+});
+
+describe('Termingeschäfte: Auskünfte (0x15228, 0x154b4)', () => {
+  it('Telegrammgebühr 1000 + 1000·(J−1960) + 100·R(10) + 10·R(50)', () => {
+    const s = spiel();
+    s.datum = { ...s.datum, jahr: 1963 };
+    expect(telegrammgebuehr(s, new Skript([7, 23]))).toBe(1000 + 3000 + 700 + 230);
+  });
+  it('Info 1: Lieferstadt, Gesamtmenge mit Exportteil eigener Plantagen, Gebühr vom Bargeld', () => {
+    const s = spiel();
+    const i = 4;
+    const t = s.termingeschaefte[i]!;
+    const sp = s.spieler[0]!;
+    sp.lager.forEach((l) => (l[t.ware] = 0));
+    sp.lager[t.stadt]![t.ware] = 500;
+    sp.lager[(t.stadt + 1) % 6]![t.ware] = 200;
+    const k = s.plantagen.findIndex((pl) => pl.besitzer === 0);
+    s.plantagen[k]!.exportTeil[t.ware] = 300;
+    const vorher = sp.bargeld;
+    const r = terminInfoLager(s, 0, i, new Skript([0, 0]));
+    expect(r).toEqual({ inStadt: 500, gesamt: 1000, gebuehr: 1000 });
+    expect(sp.bargeld).toBe(vorher - 1000);
+  });
+  it('Info 2: Schätzung mit Exportanteil und Tagen bis zur Lieferung', () => {
+    const s = spiel();
+    const t = s.termingeschaefte[4]!;
+    t.ware = 4; t.tage = 100; // Tee
+    const k = 1; // Colombo
+    s.plantagen.forEach((pl) => (pl.besitzer = -1));
+    s.plantagen[k]!.besitzer = 0;
+    s.plantagen[k]!.felder.forEach((f) => (f.ware = -1));
+    s.plantagen[k]!.felder[0]!.ware = 4;
+    s.preisniveau = 1;
+    // 75 · 250 · 97 / (270,09 · 1000) = 6,7339… ; · 0,045 · 40 ha · 100 Tage = 1212,1
+    expect(terminSchaetzung(s, 0, 4)).toBe(Math.trunc(((75 * 250 * 97) / (270.09 * 1000)) * 0.045 * 40 * 100 * s.parameter.mengenindex));
+  });
+  it('Reihenfolge: jede Spielernummer genau einmal', () => {
+    const s = spiel();
+    expect([...terminReihenfolge(s, new Rng(5))].sort()).toEqual(s.spieler.map((_, p) => p));
   });
 });
 

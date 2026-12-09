@@ -146,6 +146,12 @@ Alle Spieler beginnen in London am Freitag, 1. Jan. 1960.
   sonst TRUNC((Wert−1)/4) gekreuzte Kästchen („entspricht 4 Prozent“); 10 Kästchen je Säule, dann 8 Punkte nach rechts.
   Beschriftet werden nur Städte (Hauptstädte bzw. Plantagenstädte). Remake: DEV-014.
 - Lager der 6 Hauptstädte; Ertrags- und Reforminformation (Anbau 546, Brache 182 Tage); „Ausgeschlossen in:“.
+- Nur in Hauptstädten (`0xbbc2`, Schalter gezeichnet wenn V_773a gesetzt): Kasten links unten „Transport / Lager, Markt /
+  AUSGANG“ `[SCR:emulator 2026-12-09]`. „Lager, Markt“ öffnet den Markt (Inlandsverkaufspreise, Ware auswählen / Ware
+  verkaufen, AUSGANG zurück zum Deckblatt). „Transport“ (`0x1bd2c`) zeigt Transportpreis je t von hier in die 6
+  Hauptstädte, „Auf Lager in *Stadt*“, Zustand und Kapazität der Schiffe, Datum, Bargeld, Termingeschäfte mit Lieferung
+  und auf Lager; Schalter Lager der 6 Städte, Transport nach (6 Städte), Fahrzeiten, Frachtrouten, AUSGANG.
+  Remake: `src/ui/ebenen/hauptstadttransport.ts`, DEV-010.
 
 ## Tresor abspeichern (überall)
 

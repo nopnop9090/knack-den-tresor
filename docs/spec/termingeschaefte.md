@@ -49,4 +49,32 @@ Exportindex `V_78d8(Stadt, Ware)` `[DATA:2316–2393]`.
 „Anbieten“, „Info 1: Auf Lager“ (Telegramm mit Lagerbeständen, Telegrammgebühr), „Info 2: Schätzungen“
 („Durch An/Abbau mögliche Gesamtmenge: ca. …“, Telegrammgebühr, nutzt die Ertragsformel aus `wirtschaft.md`).
 Mehrere Spieler können anbieten, bis der Bedarf gedeckt ist („Es werden noch … t benötigt.“ / „Die gewünschte Menge kann
-geliefert werden. Danke!“). Telegrammgebühren und Schätzungsfehler `[TODO-RE: 0x1530e, 0x15748]`.
+geliefert werden. Danke!“).
+
+**Reihenfolge der Spieler** (`0x17c7e`): eine Zufallspermutation, je Platz `REPEAT v = TRUNC(RND·n) UNTIL v noch nicht
+vergeben`. Gefragt wird nur, solange noch Bedarf offen ist.
+
+**Telegrammgebühr** (`0x152ee`, `0x15728`), bei jeder Auskunft neu ausgewürfelt und sofort vom Bargeld abgezogen:
+
+```
+Gebühr = 1000 + 1000·(J−1960) + 100·RANDOM(10) + 10·RANDOM(50)
+```
+
+**Info 1: Auf Lager** (`0x1530e`): Telegramm „+++ Meldung für *Name* +++“ mit dem Lagerbestand der Ware in der Zielstadt
+und der Gesamtmenge (Lager aller 6 Hauptstädte plus Exportteil der eigenen Plantagen), dazu die Gebühr.
+
+**Info 2: Schätzungen** (`0x15748`): „Durch An/Abbau mögliche Gesamtmenge: ca. … t“. Summe über alle eigenen Plantagen *k*
+und Felder mit dieser Ware *g*:
+
+```
+tage = 30·(1+r) + (Tag − heute)        falls der Liefertag im Monat nach heute liegt
+       30·(1+r) + (Tag − heute) − 2    sonst (Eigenheit des Originals, V_7e54)
+satz = Ertragsindex(k,g) · (250/Preisniveau) · Exportanteil(g,k) / (Basisweltpreis(g) · 1000)
+       · 0,8   falls Index > 80 und k < 10
+Anbau:  satz · 0,045 · ha · tage · m
+Abbau:  satz · 0,042 · ha · tage · 8 · m
+```
+
+Je Feld höchstens die Lagergrenze (Anbau bzw. Abbau), Ergebnis abgeschnitten (`TRUNC`). *r* ist der Monatsabstand (RANDOM) aus der
+Erzeugung des Geschäfts, *m* der Mengenindex aus den Spielparametern (`wirtschaft.md`). Remake: `src/engine/termin.ts`
+(`telegrammgebuehr`, `terminInfoLager`, `terminSchaetzung`, `terminReihenfolge`).

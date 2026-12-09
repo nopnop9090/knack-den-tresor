@@ -60,7 +60,7 @@ export function markt(app: App): HTMLElement {
         await meldung(`Erlös: ${geld(erl)}`);
         app.zeichnen();
       } }, 'Verkaufen'), ' ',
-      sp.inHauptstadt ? h('button', { class: 'klein', disabled: lager[i]! <= 0, onclick: async () => { await transportDialog(app, i, lager[i]!); app.zeichnen(); } }, 'Transport') : null)));
+      sp.inHauptstadt && sp0.enhanced !== false ? h('button', { class: 'klein', disabled: lager[i]! <= 0, onclick: async () => { await transportDialog(app, i, lager[i]!); app.zeichnen(); } }, 'Transport') : null)));
   const felder = pl && eigene
     ? h('section', { class: 'papier' }, h('h3', null, 'Felder'), h('table', null,
         h('thead', null, h('tr', null, h('th', null, 'Feld'), h('th', null, 'An/Abbau'), h('th', { class: 'z' }, 'Ertrag je Tag'), h('th', { class: 'z' }, 'Arbeiter'), h('th', { class: 'z' }, 'Lohn je Tag'))),
@@ -72,7 +72,7 @@ export function markt(app: App): HTMLElement {
     : null;
   return h('main', { class: 'zeitlauf' }, app.kopf(`Markt und Lager: ${STAEDTE[sp.stadt]}`, () => app.zeige(deckblatt)),
     h('section', { class: 'papier' },
-      h('p', { class: 'blass' }, sp.inHauptstadt ? 'Verkaufspreis in der Hauptstadt: Weltmarktpreis · 0,6. Transport in eine andere Hauptstadt sofort ins dortige Lager.' : 'Inlandsverkauf: Weltmarktpreis · 0,3. Verschiffen nur aus dem Exportteil (Transport).'),
+      h('p', { class: 'blass' }, sp.inHauptstadt ? `Verkaufspreis in der Hauptstadt: Weltmarktpreis · 0,6.${sp0.enhanced !== false ? ' Transport in eine andere Hauptstadt sofort ins dortige Lager.' : ''}` : 'Inlandsverkauf: Weltmarktpreis · 0,3. Verschiffen nur aus dem Exportteil (Transport).'),
       h('table', null, h('thead', null, h('tr', null, h('th', null, 'Ware'), h('th', { class: 'z' }, 'DM je t'), h('th', { class: 'z' }, 'Lager (t)'),
         pl ? h('th', { class: 'z' }, 'Inlandsteil') : null, pl ? h('th', { class: 'z' }, 'Exportteil') : null, h('th', null, ''))), h('tbody', null, zeilen))),
     felder);

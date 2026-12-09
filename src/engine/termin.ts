@@ -1,7 +1,7 @@
 /**
  * Warentermingeschäfte. Spec: docs/spec/termingeschaefte.md, Platzen: docs/spec/zeitlauf.md.
  */
-import { ANZAHL_HAUPTSTAEDTE, ANZAHL_WAREN, ERSTE_ABBAUWARE, EXPORTINDEX, STAEDTE, WAREN } from './data';
+import { ANZAHL_HAUPTSTAEDTE, ANZAHL_WAREN, BASIS_WELTPREIS, ERSTE_ABBAUWARE, ERTRAGSINDEX, EXPORTANTEIL, EXPORTINDEX, FELDER, STAEDTE, WAREN } from './data';
 import { trunc } from './gfa';
 import { dm, fernschreiber, type Protokoll } from './meldung';
 import type { Rng } from './rng';
@@ -34,7 +34,10 @@ export function neuesTermingeschaeft(spiel: Spiel, rng: Rng): Termingeschaeft {
     let bedarf =
       30000 + 8000 * (J - 1960) + 1000 * rng.random(5) + 100 * rng.random(10) + 10 * rng.random(50) - 100 * rng.random(10) - 10 * rng.random(50);
     if (ware >= ERSTE_ABBAUWARE) bedarf *= 4;
-    return { preis, datum, ware, stadt, bedarf };
+    // Tage bis zur Lieferung (0x14ace–0x14b10); im zweiten Zweig zieht das Original 2 Tage zu viel ab
+    const heute = spiel.datum.tag;
+    const tage = 30 * (1 + r) + (tag > heute ? tag - heute : tag - heute - 2);
+    return { preis, datum, ware, stadt, bedarf, tage };
   }
 }
 
@@ -119,4 +122,73 @@ export function terminZusagen(spiel: Spiel, p: number, menge: number, i = spiel.
   if (!Number.isInteger(menge) || menge <= 0 || menge > rest) return { ok: false, rest };
   spiel.spieler[p]!.terminZusage[i]! += menge;
   return { ok: true, rest: rest - menge };
+}
+
+/** Zufällige Reihenfolge der Spieler im Angebotsdialog (`0x17c7e`): TRUNC(RND·n), bis die Zahl neu ist. */
+export function terminReihenfolge(spiel: Spiel, rng: Rng): number[] {
+  const n = spiel.spieler.length;
+  const r: number[] = [];
+  for (let i = 0; i < n; i++) {
+    let v: number;
+    do v = Math.trunc(rng.rnd() * n); while (r.includes(v));
+    r.push(v);
+  }
+  return r;
+}
+
+/** Telegrammgebühr der beiden Auskünfte (`0x152ee`, `0x15728`): 1000 + 1000·(J−1960) + 100·RANDOM(10) + 10·RANDOM(50). */
+export function telegrammgebuehr(spiel: Spiel, rng: Rng): number {
+  const g = 1000 + 1000 * (spiel.datum.jahr - 1960);
+  return g + 100 * rng.random(10) + 10 * rng.random(50);
+}
+
+/**
+ * „Info 1: Auf Lager“ (`0x15228–0x1542c`): Bestand der Ware in der Lieferstadt und Gesamtmenge (alle Hauptstadtlager
+ * plus Exportteil der eigenen Plantagen). Die Gebühr wird vom Bargeld abgezogen, auch ins Minus.
+ */
+export function terminInfoLager(spiel: Spiel, p: number, i: number, rng: Rng): { inStadt: number; gesamt: number; gebuehr: number } {
+  const t = spiel.termingeschaefte[i]!;
+  const sp = spiel.spieler[p]!;
+  const inStadt = sp.lager[t.stadt]![t.ware]!;
+  let gesamt = 0;
+  for (let c = 0; c < ANZAHL_HAUPTSTAEDTE; c++) gesamt += sp.lager[c]![t.ware]!;
+  spiel.plantagen.forEach((pl) => { if (pl.besitzer === p) gesamt += pl.exportTeil[t.ware]!; });
+  const gebuehr = telegrammgebuehr(spiel, rng);
+  sp.bargeld -= gebuehr;
+  return { inStadt, gesamt, gebuehr };
+}
+
+/**
+ * „Info 2: Schätzungen“ (`0x154b4–0x15814`): durch An/Abbau bis zum Liefertag mögliche Exportmenge der eigenen Felder
+ * mit dieser Ware. Je Feld wie der Ertrag (wirtschaft.md), aber mit Exportanteil, ohne Brache- und Anbauzeitprüfung,
+ * mit den Tagen bis zur Lieferung und je Feld auf die Lagergrenze gekappt. Angezeigt wird der ganzzahlige Teil.
+ */
+export function terminSchaetzung(spiel: Spiel, p: number, i: number): number {
+  const t = spiel.termingeschaefte[i]!;
+  const g = t.ware;
+  const tage = t.tage ?? 0;
+  const m = spiel.parameter.mengenindex;
+  let summe = 0;
+  spiel.plantagen.forEach((pl, k) => {
+    if (pl.besitzer !== p) return;
+    pl.felder.forEach((f, feld) => {
+      if (f.ware !== g) return;
+      const index = ERTRAGSINDEX[g]![k]!;
+      let satz = (index * (250 / spiel.preisniveau) * EXPORTANTEIL[g]![k]!) / (BASIS_WELTPREIS[g]! * 1000);
+      if (index > 80 && k < 10) satz *= 0.8;
+      const ha = FELDER[feld]!.ha;
+      let menge = g < ERSTE_ABBAUWARE ? satz * 0.045 * (ha * tage) * m : satz * 0.042 * (ha * tage * 8) * m;
+      const grenze = g < ERSTE_ABBAUWARE ? spiel.parameter.lagerAnbau : spiel.parameter.lagerAbbau;
+      if (menge > grenze) menge = grenze;
+      summe += menge;
+    });
+  });
+  return Math.trunc(summe);
+}
+
+export function terminInfoSchaetzung(spiel: Spiel, p: number, i: number, rng: Rng): { menge: number; gebuehr: number } {
+  const menge = terminSchaetzung(spiel, p, i);
+  const gebuehr = telegrammgebuehr(spiel, rng);
+  spiel.spieler[p]!.bargeld -= gebuehr;
+  return { menge, gebuehr };
 }

@@ -63,7 +63,8 @@ export function deckblatt(app: App): HTMLElement {
           }, 'auktion'),
           kachel('Galerie', 'Bilder in dieser Stadt verkaufen und transportieren', bildIcon(10), () => wechsel(app, galerie), 'galerie'),
           kachel('Sammlung', 'Ist der Langmaack überhaupt echt?', bildIcon(30), () => wechsel(app, sammlung), 'sammlung'),
-          kachel('Markt und Lager', 'Lagerbestand dieser Stadt verkaufen oder weiterleiten', '⚖', () => wechsel(app, markt), 'markt'),
+          // Original: Hauptstadt-Markt nur über die Übersicht; Kachel nur im Enhanced Mode (DEV-010)
+          sp0.enhanced !== false ? kachel('Markt und Lager', 'Lagerbestand dieser Stadt verkaufen oder weiterleiten', '⚖', () => wechsel(app, markt), 'markt') : null,
         ]
       : [
           kachel('Plantage', 'Felder bestellen, Landreform, Information', '🌱', () => wechsel(app, plantage), 'plantage'),
