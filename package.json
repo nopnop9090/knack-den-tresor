@@ -1,0 +1,19 @@
+{
+  "name": "knack-den-tresor",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Browser-Remake von Knack den Tresor (Atari ST, A. Langmaack)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "data": "python3 -I tools/extract/make_data_json.py ."
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}
