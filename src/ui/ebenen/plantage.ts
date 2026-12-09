@@ -20,7 +20,9 @@ export function feldzustand(app: App, k: number, i: number): { art: Feldzustand;
   const sp0 = app.s;
   const f = sp0.plantagen[k]!.felder[i]!;
   const A = sp0.parameter.anbauzeit;
-  if (f.ware === -1) return f.zaehler < 0 ? { art: 'brache', text: `Brache, noch ${-f.zaehler} Tage`, anteil: 0 } : { art: 'leer', text: 'frei', anteil: 0 };
+  // Brachezähler läuft von −x bis −B herunter (plantage.md): Rest = B + z
+  const B = sp0.parameter.brachzeit;
+  if (f.ware === -1) return bracheLaeuft(sp0, k, i) ? { art: 'brache', text: `Brache, noch ${B + f.zaehler} Tage`, anteil: 0 } : { art: 'leer', text: 'frei', anteil: 0 };
   if (f.ware >= ERSTE_ABBAUWARE) return { art: 'abbau', text: `${WAREN[f.ware]}, Abbau läuft`, anteil: 1 };
   if (f.zaehler <= 0) return { art: 'brache', text: `${WAREN[f.ware]}, während der Brache bestellt: wächst nicht`, anteil: 0 };
   if (f.zaehler >= A) return { art: 'reif', text: `${WAREN[f.ware]}, Anbauzeit abgelaufen (kein Ertrag mehr)`, anteil: 1 };
@@ -69,7 +71,7 @@ async function feldAktion(app: App, k: number, i: number): Promise<void> {
   }
   if (bracheLaeuft(sp0, k, i)) {
     // DEV-007: Regel wie im Original (Anbau möglich, Feld wächst dann nicht), aber mit Warnung
-    if (!(await jaNein(`Feld ${i + 1} liegt noch ${-f.zaehler} Tage brach.\nEin Anbau jetzt wächst nicht (wie im Original). Trotzdem anbauen?`, 'Achtung'))) return;
+    if (!(await jaNein(`Feld ${i + 1} liegt noch ${sp0.parameter.brachzeit + f.zaehler} Tage brach.\nEin Anbau jetzt wächst nicht (wie im Original). Trotzdem anbauen?`, 'Achtung'))) return;
   }
   const waren = WAREN.map((w, j) => ({ w, j })).filter(({ j }) => (j >= ERSTE_ABBAUWARE) === abbau);
   const ware = await auswahl(`Feld ${i + 1}: ${abbau ? 'Abbau' : 'Anbau'} (${FELDER[i]!.ha} ha)`, waren.map(({ w, j }) => ({
