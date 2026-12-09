@@ -116,12 +116,13 @@ function spielEinrichten(app: App): HTMLElement {
     });
     return h('tr', null, h('td', null, text), h('td', null, inp), h('td', { class: 'blass' }, `${zahl(info.min)} bis ${zahl(info.max)}`));
   })));
+  const enhancedFeld = h('input', { type: 'checkbox', checked: true });
   const los = async () => {
     const liste = [...namen.querySelectorAll('input')].map((i) => i.value.trim());
     if (liste.some((n) => !n)) return meldung('Bitte für jeden Spieler einen Namen eingeben.');
     if (new Set(liste.map((n) => n.toUpperCase())).size !== liste.length) return meldung('Jeder Name darf nur einmal vorkommen.');
     app.rng = new Rng((Math.random() * 2 ** 32) >>> 0);
-    app.spiel = neuesSpiel({ namen: liste, parameter: par }, app.rng);
+    app.spiel = neuesSpiel({ namen: liste, parameter: par, enhanced: enhancedFeld.checked }, app.rng);
     app.standName = liste.join(', ');
     await startkapital(app);
     app.zeige(deckblatt);
@@ -131,6 +132,8 @@ function spielEinrichten(app: App): HTMLElement {
     h('h1', null, 'Neues Spiel'),
     h('section', null, h('h3', null, 'Wieviele Spieler?'), anzahlWahl),
     h('section', { style: { marginTop: '16px' } }, h('h3', null, 'Namen'), namen),
+    h('section', { style: { marginTop: '16px' } }, h('label', { class: 'zeile' }, enhancedFeld, h('b', null, 'Enhanced Mode')),
+      h('div', { class: 'blass', style: { marginLeft: '26px' } }, 'Komfort, der vom Original abweicht: eigene Plantagen auf der Weltkarte markiert, Aufenthalt auch bis zu einem Zieldatum wählbar. Ausschalten für das reine Original.')),
     h('details', { style: { marginTop: '16px' } }, h('summary', null, 'Spielparameter (wie im Original einstellbar)'), paramTabelle),
     h('div', { class: 'knoepfe zeile', style: { marginTop: '20px', justifyContent: 'flex-end' } },
       h('button', { onclick: () => app.zeige(titel) }, 'Zurück'), h('button', { class: 'haupt', onclick: los }, 'Spiel beginnen')));

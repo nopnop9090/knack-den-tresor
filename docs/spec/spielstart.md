@@ -32,3 +32,9 @@ liegen im Bereich der Formel; Dollar 84.250 und 17.300 passen zu `Stück · 10 �
 
 Je Spieler die Frage nach dem Wartungsvertrag (`V_7716`, `transport.md`), dann Geschichtsmeldungen und Uhrzeit
 (`bildschirme.md`).
+
+## Remake: Enhanced Mode
+
+Zusätzliche Option beim Spielstart (nicht im Original): „Enhanced Mode“, Standard an. Schaltet Komfortfunktionen der
+Oberfläche ein, die vom Original abweichen (DEV-012, DEV-013). Die Spielregeln bleiben unverändert. Gespeichert im
+Spielstand als `enhanced`; ältere Stände und importierte `*.TRE`-Stände gelten als „an“.

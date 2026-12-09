@@ -34,6 +34,8 @@ export interface SpielOptionen {
   parameter?: Partial<Parameter>;
   /** Schiffe ständig warten, je Spieler (Frage beim Start, transport.md). Standard nein. */
   wartungsvertrag?: boolean[];
+  /** Enhanced Mode (Standard an), siehe DEV-012/DEV-013 */
+  enhanced?: boolean;
 }
 
 export function standardParameter(): Parameter {
@@ -165,6 +167,7 @@ export function neuesSpiel(opt: SpielOptionen, rng: Rng): Spiel {
     plantagenpreis: 0,
     transportUebernommen: false,
     beendet: false,
+    enhanced: opt.enhanced ?? true,
   };
 
   spiel.kursverlauf[0] = spiel.kurse.slice(1).map((k) => trunc(k)); // Spielstand: Zeile „124,154,145,119“

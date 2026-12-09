@@ -181,4 +181,6 @@ export interface Spiel {
   sieger?: number;
   /** Spiel beendet */
   beendet: boolean;
+  /** Enhanced Mode: Komfortfunktionen der Oberfläche (DEV-012, DEV-013). Fehlt der Wert (ältere Stände), gilt an. */
+  enhanced?: boolean;
 }

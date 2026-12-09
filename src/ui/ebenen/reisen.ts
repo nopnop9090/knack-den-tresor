@@ -4,7 +4,8 @@ import type { Meldung } from '../../engine/meldung';
 import { abreisen, bleiben, fahrzeit } from '../../engine/reisen';
 import type { App } from '../app';
 import { h, s } from '../dom';
-import { jaNein, zahlenbox } from '../dialog';
+import { frage, jaNein, zahlenbox } from '../dialog';
+import { formatLang, plusTage, tagesnummer, type Datum } from '../../engine/kalender';
 import { geld } from '../format';
 import { KARTE_B, KARTE_H, KARTE_N, KARTE_S, LAND_PFAD } from '../weltkarte_pfad';
 import { deckblatt } from './deckblatt';
@@ -27,7 +28,7 @@ export function punkt(stadt: number): [number, number] {
   return [((lon + 180) / 360) * KARTE_B, ((KARTE_N - lat) / (KARTE_N - KARTE_S)) * KARTE_H];
 }
 
-export function weltkarte(opt: { hier?: number; klick?: (c: number) => void; hover?: (c: number | null) => void; erlaubt?: (c: number) => boolean; extra?: SVGElement[] }): SVGElement {
+export function weltkarte(opt: { hier?: number; klick?: (c: number) => void; hover?: (c: number | null) => void; erlaubt?: (c: number) => boolean; extra?: SVGElement[]; eigene?: Set<number> }): SVGElement {
   const svg = s('svg', { class: 'karte', viewBox: `0 0 ${KARTE_B} ${KARTE_H}`, role: 'img', 'aria-label': 'Weltkarte' },
     s('path', { class: 'land', d: LAND_PFAD }));
   const route = s('path', { class: 'route', d: '' });
@@ -37,7 +38,10 @@ export function weltkarte(opt: { hier?: number; klick?: (c: number) => void; hov
     const erlaubt = opt.erlaubt ? opt.erlaubt(c) : true;
     const [dx, dy, anker] = BESCHRIFTUNG[c] ?? [8, 4, 'start'];
     const g = s('g', { class: `stadt ${c < ANZAHL_HAUPTSTAEDTE ? 'haupt' : 'plantage'} ${erlaubt ? '' : 'gesperrt'} ${c === opt.hier ? 'hier' : ''}`, tabindex: erlaubt && opt.klick ? 0 : undefined, role: opt.klick ? 'button' : undefined, 'aria-label': name },
+      // Enhanced Mode (DEV-012): eigene Plantagen mit Ring und Haus-Symbol
+      opt.eigene?.has(c) ? s('circle', { class: 'eigen', cx: x, cy: y, r: 12 }) : null,
       s('circle', { cx: x, cy: y, r: c < ANZAHL_HAUPTSTAEDTE ? 7 : 6 }),
+      opt.eigene?.has(c) ? s('path', { class: 'haus', d: `M${x - 25},${y + 1} l5,-5 l5,5 v6 h-10 z` }) : null,
       s('text', { x: x + dx, y: y + dy, 'text-anchor': anker }, name));
     if (erlaubt && opt.klick) {
       g.addEventListener('click', () => opt.klick!(c));
@@ -52,6 +56,7 @@ export function weltkarte(opt: { hier?: number; klick?: (c: number) => void; hov
         route.setAttribute('d', `M${x0},${y0} Q${(x0 + x) / 2},${Math.min(y0, y) - 40} ${x},${y}`);
       } else route.setAttribute('d', '');
     };
+    if (opt.eigene?.has(c)) g.setAttribute('aria-label', `${name} (eigene Plantage)`);
     g.addEventListener('mouseenter', () => zeig(true));
     g.addEventListener('focus', () => zeig(true));
     g.addEventListener('mouseleave', () => zeig(false));
@@ -61,8 +66,42 @@ export function weltkarte(opt: { hier?: number; klick?: (c: number) => void; hov
   return svg;
 }
 
+/**
+ * Enhanced Mode (DEV-013): Aufenthaltsdauer in Tagen oder als Zieldatum, beide Felder gekoppelt.
+ * Original: nur Zahlenbox „Dauer des Aufenthaltes“ (höchstens 365 Tage).
+ */
+function aufenthaltDialog(app: App): Promise<number | null> {
+  const heute = app.s.datum;
+  const iso = (d: Datum) => `${d.jahr}-${String(d.monat + 1).padStart(2, '0')}-${String(d.tag).padStart(2, '0')}`;
+  const tageFeld = h('input', { type: 'number', min: 0, max: 365, value: 0, style: { width: '110px', fontSize: '1.2rem' }, 'aria-label': 'Tage' });
+  const datumFeld = h('input', { type: 'date', min: iso(heute), max: iso(plusTage(heute, 365)), value: iso(heute), style: { fontSize: '1.2rem' }, 'aria-label': 'Zieldatum' });
+  const anzeige = h('div', { class: 'blass', style: { marginTop: '8px' } });
+  const zeigen = (n: number) => { anzeige.textContent = `Weiter am ${formatLang(plusTage(heute, n))}`; };
+  tageFeld.addEventListener('input', () => {
+    const n = Math.max(0, Math.min(365, Math.trunc(Number(tageFeld.value) || 0)));
+    datumFeld.value = iso(plusTage(heute, n));
+    zeigen(n);
+  });
+  datumFeld.addEventListener('input', () => {
+    const [j, m, t] = datumFeld.value.split('-').map(Number);
+    if (!j || !m || !t) return;
+    const n = Math.max(0, Math.min(365, tagesnummer({ tag: t, monat: m - 1, jahr: j }) - tagesnummer(heute)));
+    tageFeld.value = String(n);
+    zeigen(n);
+  });
+  zeigen(0);
+  const inhalt = h('div', null,
+    h('div', { class: 'zeile', style: { marginTop: '10px' } }, h('label', { class: 'zeile' }, 'Tage ', tageFeld), h('span', { class: 'blass' }, 'oder bis'), h('label', { class: 'zeile' }, datumFeld)),
+    anzeige);
+  setTimeout(() => { tageFeld.focus(); tageFeld.select(); }, 0);
+  return frage<boolean>(`Heute ist ${formatLang(heute)}. Höchstens 365 Tage.`, [{ text: 'Abbruch', wert: false, abbruch: true }, { text: 'Bleiben', wert: true, haupt: true }], 'Dauer des Aufenthaltes', inhalt)
+    .then((ok) => (ok ? Math.max(0, Math.min(365, Math.trunc(Number(tageFeld.value) || 0))) : null));
+}
+
 export function reisen(app: App): HTMLElement {
   const sp = app.ich;
+  const enhanced = app.s.enhanced !== false;
+  const eigene = enhanced ? new Set(app.s.plantagen.flatMap((pl, k) => (pl.besitzer === app.s.amZug ? [k + 6] : []))) : undefined;
   const info = h('div', { class: 'papier', style: { minHeight: '64px' } }, h('span', { class: 'blass' }, 'Ziel wählen: Fahrzeit und Reisekosten erscheinen hier. Ein Klick auf die eigene Stadt bestimmt die Dauer des Aufenthaltes.'));
   const anzeigen = (c: number | null) => {
     if (c === null) return;
@@ -76,7 +115,7 @@ export function reisen(app: App): HTMLElement {
   const klick = async (c: number) => {
     const out: Meldung[] = [];
     if (c === sp.stadt) {
-      const tage = await zahlenbox('Dauer des Aufenthaltes', { einheit: 'Tage', max: 365 });
+      const tage = enhanced ? await aufenthaltDialog(app) : await zahlenbox('Dauer des Aufenthaltes', { einheit: 'Tage', max: 365 });
       if (tage === null) return;
       if (tage > 365) return; // Zahlenbox des Originals: höchstens 365 Tage (0x50a6)
       bleiben(app.s, tage, app.rng, out);
@@ -89,6 +128,7 @@ export function reisen(app: App): HTMLElement {
     await zeitlaufStarten(app);
   };
   return h('main', { class: 'zeitlauf' }, app.kopf('Reisen', () => app.zeige(deckblatt)),
-    h('div', { class: 'papier', style: { padding: '10px' } }, weltkarte({ hier: sp.stadt, klick, hover: anzeigen, erlaubt: (c) => c === sp.stadt || fahrzeit(sp.stadt, c) !== null })),
+    h('div', { class: 'papier', style: { padding: '10px' } }, weltkarte({ hier: sp.stadt, klick, hover: anzeigen, eigene, erlaubt: (c) => c === sp.stadt || fahrzeit(sp.stadt, c) !== null }),
+      eigene && eigene.size ? h('div', { class: 'blass', style: { padding: '6px 4px 0' } }, 'Grüner Ring mit Haus: eigene Plantage') : null),
     info);
 }

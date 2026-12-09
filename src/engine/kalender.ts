@@ -38,6 +38,13 @@ export function naechsterTag(d: Datum): Datum {
 }
 
 /** Laufende Tagesnummer, 0 = 1. Jan. 1960. */
+/** Datum nach n Tagen (n ≥ 0). */
+export function plusTage(d: Datum, n: number): Datum {
+  let x = { ...d };
+  for (let i = 0; i < n; i++) x = naechsterTag(x);
+  return x;
+}
+
 export function tagesnummer(d: Datum): number {
   let n = 0;
   for (let j = 1960; j < d.jahr; j++) n += istSchaltjahr(j) ? 366 : 365;
