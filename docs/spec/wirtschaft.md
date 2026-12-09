@@ -1,7 +1,7 @@
 # Spezifikation: Preisniveau, Startwerte, Markt, Ernte (Teil 1)
 
 Stand: 2026-12-09. Quelle: `TRESOR19.PRG` Spielstart `0x0b9a–0x0dea`, Markt `0xa158–0xa2b4` und `0xaa80–0xab16`,
-Ertragsberechnung `0x13144`, Zeitlauf `0x11c44–0x11d12`, Plantagen/Schiffe je Tag `0x128a6`.
+Ertragsberechnung `0x13144`, Feldtabelle `0xfeb0`, Zeitlauf `0x11c44–0x11d12`, Plantagen/Schiffe je Tag `0x128a6`.
 Verifiziert mit Referenzspiel 1 (Startkurse, Reisekosten, Grundpreis der Bilder, Marktpreise Atlanta).
 
 ## Preisniveau `f` (Startfaktor)
@@ -16,7 +16,7 @@ gezogen (`V_7dbc`). Er skaliert das ganze Spiel:
 | Grundpreis jedes Gemäldes | `TRUNC(80000 · f)` | 75.999 ✓ (Fließkomma-Rundung) |
 | Reisekosten je Tag `V_7bd0` | `TRUNC(50 · f)` | 47 DM ✓ |
 | `V_7db4` | `f · 1,0132` | Verwendung `[TODO-RE]` |
-| `V_7dac` | aus `f` und 250 | geht in die Ertragsberechnung ein `[TODO-RE: f/250 oder 250/f]` |
+| `V_7dac` | `250 / f` | Ertragsberechnung |
 
 Die Basis-Weltmarktpreise werden zusätzlich unskaliert aufbewahrt (`V_7a4c`), als Bezug für die Ernte.
 
@@ -39,20 +39,26 @@ Hinweis Anzeige: Das Original schneidet bei der DM-Anzeige ab, statt zu runden (
 - Schiffe verlieren alle 21 Tage `3 + RANDOM(2) − RANDOM(2)` % Zustand; mit Wartungsvertrag (`V_7716`) werden sie auf 100 %
   gesetzt gegen `(100 − Zustand) · (Feld-Anteil) · V_7bbc · 1,1` DM `[TODO-RE: genaue Faktoren 0x12a40]`.
 
-## Ertrag beim Besuch einer Plantage (vorläufig)
+## Ertrag beim Besuch einer Plantage
 
 Besucht ein Spieler seine Plantage nach mehr als 4 Tagen, wird je Feld der Ertrag seit dem letzten Besuch berechnet (`0x13144`):
 
 ```
-satz   = Ertragsindex(Ware, Stadt) · V_7dac / (Basis-Weltpreis(Ware) · 10)      [V_78de, V_7a4c]
-satz   = 0, wenn das Feld brach liegt
-satz  *= 0,4, wenn Ertragsindex > 80 und Stadt-Nr. < 10                          [TODO-RE]
-Ertrag = TRUNC(Tage · k · satz · Größe · Arbeiter · Mengenindex)                 [V_7b80 · V_7b84 = Größe·Arbeiter?]
-k      = 0,045 für Pflanzen (Ware 0–9), 0,042 · 8 für Bodenschätze (Ware 10–12)
+satz   = Ertragsindex(Ware, Stadt) · (250 / f) / (Basis-Weltpreis(Ware) · 10)
+satz   = 0, wenn das Feld brach liegt (Zähler < 0)
+satz  *= (Anbauzeit DIV Zähler)², wenn der Zähler die Anbauzeit überschreitet (ganzzahlig, also 0: überreife Ernte verdirbt) [prüfen]
+satz  *= 0,4, wenn Ertragsindex > 80 und Plantagenstadt-Nr. < 10
+Pflanzen (Ware 0–9):      Ertrag = TRUNC(Tage · 0,045 · satz · ha     · Mengenindex)
+Bodenschätze (Ware 10–12): Ertrag = TRUNC(Tage · 0,042 · satz · ha · 8 · Mengenindex)
 ```
 
-Die Bedeutung von `V_7b80`/`V_7b84`, die Überschreitung der Anbauzeit und die Lagergrenze müssen noch bestätigt werden;
-Plan: im Emulator eine Plantage nach bekannter Tageszahl besuchen und den Spielstand vorher/nachher vergleichen.
+- `Tage` = „Letzter Besuch vor … Tagen“ (`V_784e`), `f` = Preisniveau, Mengenindex = Spielparameter (Standard 1 `[DATA:19]`, 0,8–1,3 `[RSC]`).
+- **Felder** `[DATA:128–151]`: je Feld Breite × Höhe in 16-px-Kacheln und Bildschirmposition. Fläche = Breite · Höhe:
+  Feld 1 8×5 = 40 ha, Feld 2 5×12 = 60 ha, Feld 3 5×10 = 50 ha, Feld 4 7×7 = 49 ha, Feld 5 5×5 = 25, Feld 6 6×5 = 30
+  (passt zur Plantagen-Information „Größe 40 ha 60 ha 50 ha 49 ha“, Arbeiter = 10 je ha bzw. 100 je Einheit bei Feld 5/6).
+- **Ertragsindex** `V_78de(Ware, Plantagenstadt)` `[DATA:2418–2573]`, Werte 0–101 (0 = Ware dort nicht anbaubar).
+- **Exportindex** `V_78d8(Ware, Auktionsstadt)` `[DATA:2316–2393]`, Verwendung (Exportpreise/Nachfrage) `[TODO-RE]`.
+- Noch offen: Lagergrenze (Parameter Lagerkapazität), Lohnabzug, genaue Brach-/Anbauzähler. Plan: Messung im Emulator.
 
 ## Für das Remake
 
