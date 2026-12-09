@@ -31,6 +31,9 @@ Fragen, damit eine rechtliche Prüfung vor der Veröffentlichung schnell möglic
 | Gemäldeabbildungen | Neu, siehe Abschnitt 3 | Austauschbare Bildpakete | F6, F7 |
 | Zahlentabellen `data/*.json` | Per Skript (`tools/extract/make_data_json.py`) aus dem Datensegment des Originals übernommen (Städte, Fahrzeiten, Waren, Preise, Parameter, Malernamen) | Spielwerte des Remakes | F1, F2 |
 | Emulator-Werkzeuge | Hatari (GPL), EmuTOS (GPL) | Nur zur Analyse, nicht Teil des Remakes | – |
+| Weltkarte im Remake | Eigene Darstellung auf Grundlage von Natural Earth `ne_110m_land` (gemeinfrei, naturalearthdata.com), umgerechnet per `tools/map/make_worldmap.py` nach `src/ui/weltkarte_pfad.ts`. Stadtlagen nach geografischen Koordinaten. Die Karten des Originals werden **nicht** verwendet | Kartengrundlage im Spiel | – |
+| Bildpaket `neutral` | Abstrakte Motive je Epoche, vollständig im Code erzeugt (`src/ui/bilder.ts`), kein Bezug auf reale Werke; Fälschungen als Sepia-Variante mit Signatur „A. L.“ | Standard-Bildpaket | – |
+| Plantagen-Lageplan, Tresor- und Rebellionsgrafik | Neu gezeichnet (SVG/Canvas im Code), an die Aufteilung der Originalbilder angelehnt, aber ohne Übernahme von Pixeln | Darstellung | F3 |
 | Disassembly von `TRESOR19.PRG` | Abgeleitet aus dem Original (Rückübersetzung, Programm ohne Quelltext) | Nur zur Analyse. Nicht im Repository (wird per Skript erzeugt); im Repository stehen nur die eigenen Werkzeuge und daraus gewonnene Regelbeschreibungen (`docs/spec/`) | F9 |
 
 ## 3. Gemälde: Schutzfristen und Bildpakete
@@ -57,7 +60,7 @@ das Zitatrecht (§ 51 UrhG) ist eng begrenzt.
 Die Todesjahre sind noch einmal gegen eine Primärquelle zu prüfen (Aufgabe in Phase 3).
 
 **Technische Vorsorge (austauschbare Bildpakete):** Jedes Bild im Spiel ist ein „Slot“ mit fester ID
-(z. B. `art.vermeer`). Ein Bildpaket ist ein Ordner `assets/packs/<name>/` mit `manifest.json`, das je
+(z. B. `art.vermeer`). Ein Bildpaket ist ein Ordner `public/packs/<name>/` (umgesetzt in Phase 3) mit `manifest.json`, das je
 Slot Datei, Werk, Maler, Quelle (URL), Lizenz und Rechtsgrundlage nennt. Geplante Pakete:
 
 - `neutral`: eigene Illustrationen oder typografische Karten, vollständig selbst erstellt. Immer
@@ -99,3 +102,4 @@ anzeigen. Ob das Einbetten fremd gehosteter Bilder zulässig ist, ist Teil von F
 | 2026-12-09 | Regeln von Auktion, Börse und Tresor per Disassembly rekonstruiert (`docs/spec/`). Disassembly selbst nicht eingecheckt (F9). |
 | 2026-12-09 | Zahlentabellen per Skript nach `data/*.json` übernommen (Inventar ergänzt). Weitere Regeln (Transport, Bank, Galerie, Rebellion) rekonstruiert und teils im Emulator geprüft. |
 | 2026-12-09 | Phase 2 begonnen: eigene Engine in TypeScript (`src/engine/`), neu geschrieben nach den Spezifikationen, kein Code des Originals übernommen. Zahlentabellen kommen aus `data/*.json`. Der Zufallsgenerator mulberry32 ist gemeinfrei (DEV-005). |
+| 2026-12-09 | Phase 3 begonnen: neue Oberfläche (`src/ui/`), ohne Framework, ohne Grafiken des Originals. Weltkarte aus Natural Earth (gemeinfrei), Bildpaket `neutral` im Code erzeugt. Texte der Dialoge aus dem Original übernommen (F1). |

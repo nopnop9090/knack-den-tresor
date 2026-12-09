@@ -7,3 +7,24 @@ für den Browser.
 - [Was über das Original bekannt ist](docs/original/README.md)
 - [Abweichungen vom Original](docs/DEVIATIONS.md)
 - Archivversion: [`original/TRESOR`](original/TRESOR)
+- [Rechtliche Bestandsaufnahme](docs/LEGAL.md)
+
+## Starten
+
+```
+npm install
+npm run dev      # Entwicklungsserver, http://localhost:5173
+npm test         # Regeltests der Engine (Vitest)
+npm run build    # statische Seite in dist/
+```
+
+## Aufbau
+
+- `src/engine/`: Spielregeln ohne Oberfläche (TypeScript), je Regel ein Verweis auf `docs/spec/`.
+- `src/ui/`: Oberfläche ohne Framework. `ebenen/` enthält je Bildschirm des Originals eine Datei
+  (Deckblatt, Reisen, Auktion, Galerie, Sammlung, Bank, Markt und Lager, Plantage, Transport/Zentrale,
+  Übersicht, Tresor abspeichern, Rebellion, Spielende).
+- `public/packs/<name>/manifest.json`: austauschbare Bildpakete (siehe `docs/LEGAL.md`). Das Paket `neutral`
+  wird im Code erzeugt (`src/ui/bilder.ts`).
+- Spielstände liegen im Browser (localStorage) und lassen sich als Datei exportieren. Original-Spielstände
+  (`*.TRE`) können geladen werden.

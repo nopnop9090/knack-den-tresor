@@ -113,3 +113,18 @@ export function rebellionAbrechnen(spiel: Spiel, stand: Rebellionsstand, rng: Rn
   }
   return { reparatur, gewinn, verlust, plantageVerloren: verloren };
 }
+
+/** Darf der Spieler am Zug hier eine Rebellion auslösen? Fremde Plantage, einmal im Jahr (`V_7710`). */
+export function rebellionMoeglich(spiel: Spiel, spieler: number, k: number): boolean {
+  const pl = spiel.plantagen[k]!;
+  return pl.besitzer >= 0 && pl.besitzer !== spieler && !spiel.spieler[spieler]!.rebellionAusgeloest;
+}
+
+/** Rebellion gegen den Besitzer auslösen (0x8960): Merker setzen, Sabotagezähler + 1. */
+export function rebellionAusloesen(spiel: Spiel, spieler: number, k: number): Rebellionsstand {
+  if (!rebellionMoeglich(spiel, spieler, k)) throw new Error('Rebellion nicht möglich');
+  const sp = spiel.spieler[spieler]!;
+  sp.rebellionAusgeloest = true;
+  sp.sabotage++;
+  return rebellionStarten(spiel, k, spieler);
+}

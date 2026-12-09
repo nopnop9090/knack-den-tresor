@@ -1,0 +1,6 @@
+{
+  "name": "neutral",
+  "beschreibung": "Abstrakte Motive je Epoche, vollständig im Code erzeugt (src/ui/bilder.ts). Keine Vorlage, keine Abbildung eines realen Werkes.",
+  "rechtsgrundlage": "Eigene Arbeit im Rahmen des Remakes, als gemeinfrei veröffentlicht (siehe docs/LEGAL.md).",
+  "slots": {}
+}
