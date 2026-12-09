@@ -38,7 +38,7 @@ Gemeinsamer Ablauf (`0x16286`):
 2. Kurse der Aktien 1–4 (Hanse, Vermeer, Kaiser, Krone) und ihre Kursverläufe (`V_7a58`) · F.
 3. Weltmarktpreise `[DATA:545–557]` und Dollarkurs `[DATA:558]` werden auf die Basiswerte zurückgesetzt, ein neues Preisniveau
    f = T[RANDOM(18)] wird gewürfelt (wie beim Spielstart, `wirtschaft.md`) und auf alle Aktien und Weltpreise angewandt.
-4. `V_7dac = 250 / f`, `V_7db4 = f · 1,0102`, Reisekosten je Tag `V_7bd0 = TRUNC(50 · f)`.
+4. `V_7dac = 250 / f`, `V_7db4 = f · 1,010203`, Reisekosten je Tag `V_7bd0 = TRUNC(50 · f)`.
 
 Nur bei der Währungsreform zusätzlich: Jedes positive Bargeld wird durch 4 geteilt (`0x161c8`). Schulden und Forderungen
 bleiben unverändert. In beiden Fällen wird die aufsummierte Inflation `V_7d9c` auf 0 gesetzt (`clrw V_7d96` bei `0x1629a`,

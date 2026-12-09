@@ -17,5 +17,7 @@ die Tabelle einliest. Bedeutung und Verwendung stehen in `docs/spec/`.
 | `kunst.json` | 8 Epochen, 40 Maler, Startauktionen |
 | `punkte.json` | Kategorien der Punktewertung mit Optimum |
 | `ereignisse.json` | Namen der Zufallsereignisse für die Statistik |
+| `kalender.json` | Wochentage, Monatsnamen und -längen |
+| `termingeschaefte.json` | Startliste der Warentermingeschäfte |
 
 Rechtliche Einordnung: `docs/LEGAL.md` (Inventar, Fragen F1/F2).

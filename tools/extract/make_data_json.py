@@ -149,4 +149,19 @@ dump('ereignisse.json', {
     '_hinweis': 'Namen für die Statistik „Ereignishäufigkeit“. Regeln in docs/spec/ereignisse.md.',
     'namen': rng(152, 168, lambda i: D[i]),
 })
+# Start-Termingeschäfte
+dump('termingeschaefte.json', {
+    '_quelle': src(670, 694, re='0x0b9a'),
+    '_hinweis': 'Startliste der 5 Warentermingeschäfte (Monat 0–11, Preis 0). Reihenfolge Tag, Monat, Jahr, Stadt, Ware geprüft gegen SPIEL1_1960-02-09.TRE Zeilen 383–387. Regeln in docs/spec/termingeschaefte.md.',
+    'start': [{'tag': num(670 + 5 * i), 'monat': num(671 + 5 * i), 'jahr': num(672 + 5 * i), 'stadt': num(673 + 5 * i),
+               'ware': num(674 + 5 * i)} for i in range(5)],
+})
+
+# Kalender
+dump('kalender.json', {
+    '_quelle': {'wochentage': src(183, 189), 'monate': src(190, 213, re='0xf750')},
+    '_hinweis': 'Februar hat in Schaltjahren (1960, 1964, … 1976) 29 Tage (docs/spec/auktion.md). Spielstart Freitag, 1. Jan. 1960.',
+    'wochentage': rng(183, 189, lambda i: D[i]),
+    'monate': [{'tage': num(190 + 2 * i), 'name': D[191 + 2 * i]} for i in range(12)],
+})
 print('geschrieben:', sorted(os.listdir(out)))

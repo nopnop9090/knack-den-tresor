@@ -11,11 +11,11 @@ gezogen (`V_7dbc`). Er skaliert das ganze Spiel:
 
 | Größe | Formel | Referenzspiel 1 (f = 0,95) |
 |---|---|---|
-| Weltmarktpreis je Ware (13) | Basiswert `[DATA:545–557]` · f | Baumwolle 166,25 · 0,95 = 157,94 |
+| Weltmarktpreis je Ware (13) | Basiswert `[DATA:545–557]` · f | Baumwolle 166,25 · 0,95 = 157,9375 (Anzeige abgeschnitten 157,93) |
 | Aktienkurse (5) | Basiswert `[DATA:558–562]` (4,42 / 131,24 / 162,36 / 153,58 / 125,46) · f | 4,19 / 124,67 / 154,24 / 145,90 / 119,18 ✓ |
 | Grundpreis jedes Gemäldes | `TRUNC(80000 · f)` | 75.999 ✓ (Fließkomma-Rundung) |
 | Reisekosten je Tag `V_7bd0` | `TRUNC(50 · f)`, ab dem ersten Monatsabschluss 50 (siehe boerse.md) | 47 DM ✓, im Februar 50 DM ✓ (Spielstand) |
-| `V_7db4` | `f · 1,0102` | Transportkosten je t und Fahrtag (transport.md); ab dem ersten Monatsabschluss neu gesetzt, siehe boerse.md |
+| `V_7db4` | `f · 1,010203` | Transportkosten je t und Fahrtag (transport.md); ab dem ersten Monatsabschluss neu gesetzt, siehe boerse.md |
 | `V_7dac` | `250 / f` | Ertragsberechnung |
 
 Die Basis-Weltmarktpreise werden zusätzlich unskaliert aufbewahrt (`V_7a4c`), als Bezug für die Ernte.
@@ -24,7 +24,7 @@ Hinweis Anzeige: Das Original schneidet bei der DM-Anzeige ab, statt zu runden (
 
 ## Markt (Verkauf im Inland)
 
-- **Inlandspreis je t = Weltmarktpreis · 0,3** (Atlanta 19.1.1960: Baumwolle 157,94 · 0,3 = 47,38 ✓, Kaffee 76,08 ✓, Reis 24,37 ✓).
+- **Inlandspreis je t = Weltmarktpreis · 0,3** (Atlanta 19.1.1960: Baumwolle 157,9375 · 0,3 = 47,38 ✓, Kaffee 76,08 ✓, Reis 24,37 ✓).
 - In einer Hauptstadt (Merkmal `V_773a`, Städte 0–5) gilt **· 0,6**; dorthin kommt Ware nur per Transport (siehe transport.md).
 - Erlös beim Verkauf: `Menge · Weltmarktpreis · 0,3` (bzw. 0,6) aufs Bargeld.
 - An-/Abbaupreis je ha = 10 · Inlandspreis = 3 · Weltmarktpreis (beobachtet, Formel im Code noch zu bestätigen).

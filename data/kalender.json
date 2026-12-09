@@ -1,0 +1,66 @@
+{
+ "_quelle": {
+  "wochentage": "[DATA:183–189]",
+  "monate": "[DATA:190–213] [RE:0xf750]"
+ },
+ "_hinweis": "Februar hat in Schaltjahren (1960, 1964, … 1976) 29 Tage (docs/spec/auktion.md). Spielstart Freitag, 1. Jan. 1960.",
+ "wochentage": [
+  "Montag",
+  "Dienstag",
+  "Mittwoch",
+  "Donnerstag",
+  "Freitag",
+  "Sonnabend",
+  "Sonntag"
+ ],
+ "monate": [
+  {
+   "tage": 31,
+   "name": "Jan"
+  },
+  {
+   "tage": 28,
+   "name": "Feb"
+  },
+  {
+   "tage": 31,
+   "name": "Mär"
+  },
+  {
+   "tage": 30,
+   "name": "Apr"
+  },
+  {
+   "tage": 31,
+   "name": "Mai"
+  },
+  {
+   "tage": 30,
+   "name": "Jun"
+  },
+  {
+   "tage": 31,
+   "name": "Jul"
+  },
+  {
+   "tage": 31,
+   "name": "Aug"
+  },
+  {
+   "tage": 30,
+   "name": "Sep"
+  },
+  {
+   "tage": 31,
+   "name": "Okt"
+  },
+  {
+   "tage": 30,
+   "name": "Nov"
+  },
+  {
+   "tage": 31,
+   "name": "Dez"
+  }
+ ]
+}

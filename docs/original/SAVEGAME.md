@@ -17,7 +17,7 @@ python3 -I tools/re/savegame_layout.py build/t19.ann ca04 dcc0 <Spielerzahl> <da
 | Zeilen (2 Spieler) | Inhalt |
 |---|---|
 | 1 | Spielerzahl − 1 (`V_7bd4`) |
-| 2 | Spieler am Zug, Monat (0–11), Jahr, ?, Tag, Teuerungsstufe, Reisekosten je Tag, ?, Ausstellungsstadt |
+| 2 | Spieler am Zug, Monat (0–11), Jahr, Wochentag (0 = Montag, `V_7bc8`), Tag, Teuerungsstufe, Reisekosten je Tag, ? (`V_7ba8`), Ausstellungsstadt |
 | 3 | Siegmerker (Transport übernommen), Faktor `V_7db4`, Monatsinflation, **aufsummierte Inflation**, `250/f` |
 | 4–187 | Block Spieler 1 (184 Zeilen, siehe unten) |
 | 188–371 | Block Spieler 2 (je weiterer Spieler +184) |
@@ -55,9 +55,9 @@ Die Zeilenzahl des Spielerblocks hängt von der Spielerzahl ab (Daueraufträge).
 | +1 | Pflanze je Feld 1–6 (−1 leer, sonst Warenindex) |
 | +2 | Wachstums-/Brachzähler je Feld |
 | +3 | Aktienkursverlauf für einen Monat (`V_7902`, die Schleife über 12 Städte schreibt zugleich die 12 Monate) |
-| +4 | Schiffszustand Frachter/Tanker (%), Frachtmengen, Ziele |
-| +5 | weitere Schiffsdaten, u. a. Tanker-Kapazität |
-| +6 | `V_780c` (Tage bis zur nächsten Schiffswartung) |
+| +4 | Schiffszustand (%), Restfahrtage, Ziele, je Tanker und Frachter |
+| +5 | Ware, Ladung, Kapazität, je Tanker und Frachter |
+| +6 | `V_780c` je Schiff: Fahrtage seit der letzten Zustandsminderung (transport.md) |
 
 ## Bestätigungen aus der Referenzdatei
 
@@ -68,3 +68,9 @@ Die Zeilenzahl des Spielerblocks hängt von der Spielerzahl ab (Daueraufträge).
 
 Indizes: Auktionsstädte 0 New York, 1 London, 2 Paris, 3 Mexiko, 4 Sydney, 5 Tokio (`[DATA:258–263]`), danach die
 12 Plantagenstädte; Waren 0 Baumwolle … 12 Stahlveredler (`[DATA:447–459]`).
+
+## Einlesen im Remake
+
+`src/engine/tre.ts` liest einen Spielstand in den Spielzustand der Engine (Tests in `tests/engine/tre.test.ts`).
+Nicht im Spielstand stehen die Tresorziffern, der Tagessatz `V_7bbc` und der Bedarf der Termingeschäfte. Der Test
+„Währungsreform“ lädt `EXP_REFORM_VORHER.TRE`, rechnet den Monatsabschluss und vergleicht mit `EXP_REFORM_NACHHER.TRE`.

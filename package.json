@@ -12,6 +12,7 @@
     "data": "python3 -I tools/extract/make_data_json.py ."
   },
   "devDependencies": {
+    "@types/node": "^22.20.7",
     "typescript": "^7.0.2",
     "vite": "^8.4.2",
     "vitest": "^5.1.2"

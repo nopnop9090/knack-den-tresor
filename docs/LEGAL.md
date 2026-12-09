@@ -98,3 +98,4 @@ anzeigen. Ob das Einbetten fremd gehosteter Bilder zulässig ist, ist Teil von F
 | 2026-12-09 | Dokument angelegt. Originaldateien aus dem Archiv des Projektinhabers in `original/TRESOR` übernommen (unverändert, privates Repository). |
 | 2026-12-09 | Regeln von Auktion, Börse und Tresor per Disassembly rekonstruiert (`docs/spec/`). Disassembly selbst nicht eingecheckt (F9). |
 | 2026-12-09 | Zahlentabellen per Skript nach `data/*.json` übernommen (Inventar ergänzt). Weitere Regeln (Transport, Bank, Galerie, Rebellion) rekonstruiert und teils im Emulator geprüft. |
+| 2026-12-09 | Phase 2 begonnen: eigene Engine in TypeScript (`src/engine/`), neu geschrieben nach den Spezifikationen, kein Code des Originals übernommen. Zahlentabellen kommen aus `data/*.json`. Der Zufallsgenerator mulberry32 ist gemeinfrei (DEV-005). |

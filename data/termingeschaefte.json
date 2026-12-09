@@ -1,0 +1,41 @@
+{
+ "_quelle": "[DATA:670–694] [RE:0x0b9a]",
+ "_hinweis": "Startliste der 5 Warentermingeschäfte (Monat 0–11, Preis 0). Reihenfolge Tag, Monat, Jahr, Stadt, Ware geprüft gegen SPIEL1_1960-02-09.TRE Zeilen 383–387. Regeln in docs/spec/termingeschaefte.md.",
+ "start": [
+  {
+   "tag": 5,
+   "monat": 2,
+   "jahr": 1960,
+   "stadt": 1,
+   "ware": 3
+  },
+  {
+   "tag": 10,
+   "monat": 2,
+   "jahr": 1960,
+   "stadt": 2,
+   "ware": 4
+  },
+  {
+   "tag": 15,
+   "monat": 2,
+   "jahr": 1960,
+   "stadt": 4,
+   "ware": 1
+  },
+  {
+   "tag": 20,
+   "monat": 2,
+   "jahr": 1960,
+   "stadt": 0,
+   "ware": 12
+  },
+  {
+   "tag": 25,
+   "monat": 2,
+   "jahr": 1960,
+   "stadt": 3,
+   "ware": 5
+  }
+ ]
+}

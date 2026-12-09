@@ -7,7 +7,7 @@ Abrechnung `0x15e66`. Auslöser im Tagesablauf `0x12310–0x12370`.
 
 Es gibt immer 5 angekündigte Geschäfte (Deckblatt „Termingeschäfte“). Je Eintrag: Preis je t (`V_78e4`), Tag, Monat, Jahr
 (`V_78b4`), Ware (`V_78c0`), Auktionsstadt (`V_78c6`); je Spieler die zugesagte Menge (`V_7860(spieler, 0..4)`).
-Startliste `[DATA]`: 5./10./15./20./25. März 1960.
+Startliste `[DATA:670–694]` (`data/termingeschaefte.json`): 5./10./15./20./25. März 1960, Preis 0.
 
 ## Abrechnung am Liefertag (erster Eintrag)
 

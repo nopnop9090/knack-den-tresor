@@ -9,7 +9,7 @@ Variablen des Originals (a5-Offset), siehe [`docs/original/re/README.md`](../ori
 - Es gibt immer 4 angekündigte Auktionen (Maler, Stadt, Datum, Startpreis), angezeigt auf dem Deckblatt
   und im Spielstand gespeichert (`SAVEGAME.md`, Zeilen 379–382). Variablen: Maler `V_7986(0..3)`,
   Stadt `V_798c(0..3)`, Datum `V_7992(0..3)`, Startpreis `V_7914(0..3)`.
-- Startbelegung aus dem Datenblock `[DATA:653–667]`: 5./7./11./15. Jan. 1960, New York/Tokio/Mexiko/Sydney, jeweils Vermeer, 80.000 DM.
+- Startbelegung aus dem Datenblock `[DATA:654–669]`: 5./7./11./15. Jan. 1960, New York/Tokio/Mexiko/Sydney, jeweils Vermeer, 80.000 DM.
 - **Nach jeder Auktion** rückt die Liste auf und eine neue 4. Auktion entsteht (Prozedur `0xf698`):
   1. **Datum** = Datum der bisher letzten Auktion + `RANDOM(16)+1` Tage (1–16 Tage). Monatswechsel mit
      Monatslängen `[DATA:190–213]`, Februar in Schaltjahren 1960/64/68/72/76 mit 29 Tagen. `0xf750–0xf8dc`

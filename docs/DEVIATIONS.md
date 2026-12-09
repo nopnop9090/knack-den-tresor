@@ -8,3 +8,4 @@ Jede bewusste Abweichung des Remakes vom Original wird hier festgehalten.
 | DEV-002 | System | Diskettenwechsel, Laufwerksart, F3–F5 Dateiverwaltung `[UI]` `[MAN]` | Entfällt, Speichern im Browser | Keine Disketten im Browser | geplant |
 | DEV-003 | Darstellung | Monochrome 640×400-Rasterbilder `[PIC:*]` | Neue Oberfläche, Gemälde als echte Abbildungen | Wunsch nach zeitgemäßer Darstellung | geplant |
 | DEV-004 | Texte | Malerbiografien aus Darmstaedter, Künstler-Lexikon 1961 `[UI]` | Neu geschriebene Porträts | Urheberrecht | Entscheidung offen |
+| DEV-005 | Zufall | GFA-BASIC `RND`/`RANDOM(n)`, Generator des Interpreters | Eigener Generator mit Startwert (mulberry32, `src/engine/rng.ts`), gleiche Verteilungen | Algorithmus des GFA-Generators unbekannt und unerheblich; Startwert macht Spiele und Tests reproduzierbar | umgesetzt |
