@@ -118,3 +118,67 @@ export function verkaufen(spiel: Spiel, spieler: number, ware: number, menge: nu
   sp.bargeld += erloes;
   return erloes;
 }
+
+/** Kauf der freien Plantage in der aktuellen Stadt zum bei der Ankunft gewürfelten Preis (plantage.md). */
+export function plantageKaufen(spiel: Spiel, spieler: number, wartungsvertrag = false): void {
+  const sp = spiel.spieler[spieler]!;
+  const k = sp.stadt - PLANTAGENSTADT_OFFSET;
+  const pl = spiel.plantagen[k];
+  if (!pl || pl.besitzer !== -1) throw new Error('Keine freie Plantage hier');
+  pl.besitzer = spieler;
+  pl.wartungsvertrag = wartungsvertrag;
+  pl.schiffe[0]!.kapazitaet = 0;
+  Object.assign(pl.schiffe[1]!, { kapazitaet: 5000, ziel: -1, restTage: 0, ladung: 0 });
+  pl.schiffe[0]!.zustand = 100;
+  pl.schiffe[1]!.zustand = 100;
+  sp.bargeld -= spiel.plantagenpreis;
+}
+
+/** Preis je ha für An-/Abbau (plantage.md, 0x82cc–0x833a). */
+export function anbaupreisJeHa(spiel: Spiel, ware: number): number {
+  return ware >= ERSTE_ABBAUWARE ? trunc(spiel.weltpreis[11]! * 670) : trunc(spiel.weltpreis[ware]! * 3);
+}
+
+export function anbaupreis(spiel: Spiel, feld: number, ware: number): number {
+  return FELDER[feld]!.ha * anbaupreisJeHa(spiel, ware);
+}
+
+export type AnbauErgebnis = 'ok' | 'reform-noetig' | 'falsches-feld' | 'zu-wenig-geld';
+
+/** Anbau/Abbau einer Ware auf einem Feld der eigenen Plantage (0x823e–0x8648). */
+export function anbauen(spiel: Spiel, spieler: number, feld: number, ware: number): AnbauErgebnis {
+  const sp = spiel.spieler[spieler]!;
+  const pl = spiel.plantagen[sp.stadt - PLANTAGENSTADT_OFFSET];
+  if (!pl || pl.besitzer !== spieler) throw new Error('Nicht die eigene Plantage');
+  const f = pl.felder[feld]!;
+  if (f.ware !== -1) return 'reform-noetig';
+  const abbau = ware >= ERSTE_ABBAUWARE;
+  if (abbau !== feld >= 4) return 'falsches-feld';
+  const preis = anbaupreis(spiel, feld, ware);
+  if (sp.bargeld < preis) return 'zu-wenig-geld';
+  sp.bargeld -= preis;
+  f.ware = ware;
+  if (f.zaehler < -(spiel.parameter.brachzeit - 1) || f.zaehler === 0) f.zaehler = 1;
+  return 'ok';
+}
+
+/** Brache läuft noch (Anbau wäre wirkungslos, DEV-007). */
+export function bracheLaeuft(spiel: Spiel, k: number, feld: number): boolean {
+  const z = spiel.plantagen[k]!.felder[feld]!.zaehler;
+  return z < 0 && z > -spiel.parameter.brachzeit;
+}
+
+/** Landreform (0x80c6–0x823e), kostenlos. */
+export function landreform(spiel: Spiel, spieler: number, feld: number): boolean {
+  const sp = spiel.spieler[spieler]!;
+  const pl = spiel.plantagen[sp.stadt - PLANTAGENSTADT_OFFSET];
+  if (!pl || pl.besitzer !== spieler) throw new Error('Nicht die eigene Plantage');
+  const f = pl.felder[feld]!;
+  if (f.ware === -1) return false;
+  f.ware = -1;
+  const A = spiel.parameter.anbauzeit;
+  const B = spiel.parameter.brachzeit;
+  if (feld >= 4) f.zaehler = 0;
+  else if (f.zaehler > 0) f.zaehler = f.zaehler < A ? -div((A - f.zaehler) * B, A) : -1;
+  return true;
+}

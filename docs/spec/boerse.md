@@ -54,3 +54,12 @@ Faktor aus der Tabelle (Suche per Skript). Die Startkurse haben vermutlich mehr 
 
 - Formeln 1:1. Zufallsgenerator mit Startwert (Phase 2), damit Monatsabschlüsse reproduzierbar testbar sind.
 - Fernschreiber-Optik als „Ticker“ neu gestaltet (DEV-003), Texte unverändert.
+
+## Aktienhandel in der Bank (`0xb236–0xb3a8`)
+
+- **Kaufen** (n Stück): nur wenn Status ≠ 1 und Bestand + n ≤ 600.000. Bestand + n, Bargeld − n · Kurs. Keine Gebühr, keine
+  Prüfung des Bargelds im Code (die Zahlenbox begrenzt die Eingabe, `[TODO-RE: MAX der Zahlenbox]`).
+- **Verkaufen**: nur wenn Status ≠ 2 und n ≤ Bestand. Bestand − n, Bargeld + n · Kurs.
+- Die Meldungen sind aus Sicht der Bank formuliert: „Der **Verkauf** der Aktie … wird ausgesetzt“ (Status 1, Kurs zu niedrig)
+  heißt, die Bank verkauft nicht mehr, der Spieler kann also **nicht kaufen**. „Der **Ankauf** … wird ausgesetzt“ (Status 2,
+  Kurs zu hoch): Der Spieler kann **nicht verkaufen**. Der Dollar (Aktie 0) wird nie ausgesetzt.
