@@ -2,7 +2,7 @@
 
 Stand: 2026-12-09. Quelle: `TRESOR19.PRG` Spielstart `0x0b9a–0x0dea`, Markt `0xa158–0xa2b4` und `0xaa80–0xab16`,
 Ertragsberechnung `0x13144`, Feldtabelle `0xfeb0`, Zeitlauf `0x11c44–0x11d12`, Plantagen/Schiffe je Tag `0x128a6`.
-Verifiziert mit Referenzspiel 1 (Startkurse, Reisekosten, Grundpreis der Bilder, Marktpreise Atlanta).
+Verifiziert mit Referenzspiel 1 (Startkurse, Reisekosten, Grundpreis der Bilder, Marktpreise Atlanta) und einem Ernte-Experiment.
 
 ## Preisniveau `f` (Startfaktor)
 
@@ -31,34 +31,47 @@ Hinweis Anzeige: Das Original schneidet bei der DM-Anzeige ab, statt zu runden (
 
 ## Zeitlauf beim Reisen
 
-- Eine Reise dauert so viele Tage, wie der Spieler mit der längsten Restfahrzeit braucht; der Tagesablauf läuft Tag für Tag
-  (Auktionen, Monatsende, Jahresende, Ereignisse).
+- **Zugreihenfolge:** Am Zug ist immer der Spieler mit der kürzesten Restreisezeit; die Zeit läuft um genau diese Tage weiter,
+  Tag für Tag (Auktionen, Monatsende, Jahresende, Ereignisse). Beispiel: CLAUDE reist 12 Tage, ANNA hat noch 40 → nach 12 Tagen ist wieder CLAUDE dran.
 - Vorher wird der Tagessatz für Lohn/Wartung neu gewürfelt:
   `V_7bbc = 5000 + 5000·(J−1960) + 1000·RANDOM(3) + 100·RANDOM(5) − 100·RANDOM(10)`.
 - Alle Plantagen zählen „Letzter Besuch vor … Tagen“ hoch (`V_784e(spieler, stadt)`).
 - Schiffe verlieren alle 21 Tage `3 + RANDOM(2) − RANDOM(2)` % Zustand; mit Wartungsvertrag (`V_7716`) werden sie auf 100 %
   gesetzt gegen `(100 − Zustand) · (Feld-Anteil) · V_7bbc · 1,1` DM `[TODO-RE: genaue Faktoren 0x12a40]`.
 
-## Ertrag beim Besuch einer Plantage
+## Ertrag und Lohn beim Besuch einer Plantage (im Emulator verifiziert)
 
-Besucht ein Spieler seine Plantage nach mehr als 4 Tagen, wird je Feld der Ertrag seit dem letzten Besuch berechnet (`0x13144`):
+Kommt ein Spieler in seiner Plantagenstadt an, werden Lohn (`0x12fd8`) und Ertrag (`0x13144`) für die Tage seit dem
+letzten Besuch abgerechnet (Ertrag nur, wenn mehr als 4 Tage vergangen sind):
 
 ```
 satz   = Ertragsindex(Ware, Stadt) · (250 / f) / (Basis-Weltpreis(Ware) · 10)
 satz   = 0, wenn das Feld brach liegt (Zähler < 0)
-satz  *= (Anbauzeit DIV Zähler)², wenn der Zähler die Anbauzeit überschreitet (ganzzahlig, also 0: überreife Ernte verdirbt) [prüfen]
-satz  *= 0,4, wenn Ertragsindex > 80 und Plantagenstadt-Nr. < 10
-Pflanzen (Ware 0–9):      Ertrag = TRUNC(Tage · 0,045 · satz · ha     · Mengenindex)
+satz  *= (Anbauzeit DIV Zähler)², wenn der Zähler die Anbauzeit überschreitet (ganzzahlig, also 0) [noch zu prüfen]
+satz  *= 0,8, wenn Ertragsindex > 80 und Plantagenstadt-Nr. < 10
+Pflanzen (Ware 0–9):       Ertrag = TRUNC(Tage · 0,045 · satz · ha     · Mengenindex)
 Bodenschätze (Ware 10–12): Ertrag = TRUNC(Tage · 0,042 · satz · ha · 8 · Mengenindex)
+Lohn je Feld = Arbeiter · Tage · Teuerungsstufe      (Arbeiter = 10 je ha bei Pflanzen, 100 je ha bei Bodenschätzen)
 ```
 
 - `Tage` = „Letzter Besuch vor … Tagen“ (`V_784e`), `f` = Preisniveau, Mengenindex = Spielparameter (Standard 1 `[DATA:19]`, 0,8–1,3 `[RSC]`).
 - **Felder** `[DATA:128–151]`: je Feld Breite × Höhe in 16-px-Kacheln und Bildschirmposition. Fläche = Breite · Höhe:
-  Feld 1 8×5 = 40 ha, Feld 2 5×12 = 60 ha, Feld 3 5×10 = 50 ha, Feld 4 7×7 = 49 ha, Feld 5 5×5 = 25, Feld 6 6×5 = 30
-  (passt zur Plantagen-Information „Größe 40 ha 60 ha 50 ha 49 ha“, Arbeiter = 10 je ha bzw. 100 je Einheit bei Feld 5/6).
+  Feld 1 8×5 = 40 ha, Feld 2 5×12 = 60 ha, Feld 3 5×10 = 50 ha, Feld 4 7×7 = 49 ha, Feld 5 5×5 = 25, Feld 6 6×5 = 30.
 - **Ertragsindex** `V_78de(Ware, Plantagenstadt)` `[DATA:2418–2573]`, Werte 0–101 (0 = Ware dort nicht anbaubar).
 - **Exportindex** `V_78d8(Ware, Auktionsstadt)` `[DATA:2316–2393]`, Verwendung (Exportpreise/Nachfrage) `[TODO-RE]`.
-- Noch offen: Lagergrenze (Parameter Lagerkapazität), Lohnabzug, genaue Brach-/Anbauzähler. Plan: Messung im Emulator.
+
+**Messung** (präparierter Spielstand [`EXP_ERNTE_COLOMBO.TRE`](../original/savegames/EXP_ERNTE_COLOMBO.TRE): CLAUDE besitzt Colombo,
+Felder 1–3 mit Tee, Reis, Kautschuk, Zähler 100, letzter Besuch vor 100 Tagen; Reise Tokio → Colombo 12 Tage; f = 0,95):
+
+| Feld | Ware | Index | Formel | Original |
+|---|---|---|---|---|
+| 1 (40 ha) | Tee | 75 | 112 · 0,045 · 7,3076 · 40 = 1473,2 | 1473 t ✓ |
+| 2 (60 ha) | Reis | 63 | 112 · 0,045 · 19,386 · 60 = 5862,3 | 5862 t ✓ |
+| 3 (50 ha) | Kautschuk | 101 (> 80 → · 0,8) | 112 · 0,045 · 21,291 · 50 = 5365,4 | 5365 t ✓ |
+| Lohn | | | 400 · 112, 600 · 112, 500 · 112 | 44.800 / 67.200 / 56.000 DM ✓ |
+
+Bildschirm: [`experimente/ernte_colombo_112tage.png`](../original/screens/experimente/ernte_colombo_112tage.png).
+Noch offen: Überschreiten der Anbauzeit, Lagergrenze (Parameter Lagerkapazität), wohin der Ertrag gebucht wird.
 
 ## Für das Remake
 
