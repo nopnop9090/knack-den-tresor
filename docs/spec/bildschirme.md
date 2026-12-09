@@ -80,7 +80,7 @@ Alle Spieler beginnen in London am Freitag, 1. Jan. 1960.
 
 - Je Epoche 5 Maler mit Rahmen 1–5; zeigt nur Bilder, die in dieser Stadt liegen.
 - Aktionen: verkaufen, Transport (zur Ausstellungsstadt), Information (Lexikontext, Nummer eingeben), Epoche ↑↓, AUSGANG.
-- Diebstahl beim Transport mit Detektivkosten („Sherlock“/„Watson“, `0x11622`) `[TODO-RE: Spezifikation Gemäldetransport]`.
+- Verkauf (90 % des Werts), Transport, Diebstahl und Detektiv: `galerie.md`.
 
 ## Sammlung (Hauptstadt)
 
@@ -160,5 +160,5 @@ Actionspiel, siehe `rebellion.md`.
 ## Offene Punkte
 
 
-- Gemäldetransport mit Diebstahl und Detektiv.
+
 - Jahresübersicht und Spielende (Bestenliste `ALL_STAR.DAT`) als eigene Bildschirmbeschreibung.
