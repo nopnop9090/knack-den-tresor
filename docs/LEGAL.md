@@ -30,6 +30,7 @@ Fragen, damit eine rechtliche Prüfung vor der Veröffentlichung schnell möglic
 | Wirtschaftsdaten | Nach Diercke Weltwirtschaftsatlas 1983, Fischer Weltalmanach '85, UN Statistical Yearbook 85/86 `[UI]` | Zahlen als Spielwerte übernommen | – |
 | Gemäldeabbildungen | Neu, siehe Abschnitt 3 | Austauschbare Bildpakete | F6, F7 |
 | Emulator-Werkzeuge | Hatari (GPL), EmuTOS (GPL) | Nur zur Analyse, nicht Teil des Remakes | – |
+| Disassembly von `TRESOR19.PRG` | Abgeleitet aus dem Original (Rückübersetzung, Programm ohne Quelltext) | Nur zur Analyse. Nicht im Repository (wird per Skript erzeugt); im Repository stehen nur die eigenen Werkzeuge und daraus gewonnene Regelbeschreibungen (`docs/spec/`) | F9 |
 
 ## 3. Gemälde: Schutzfristen und Bildpakete
 
@@ -85,8 +86,13 @@ anzeigen. Ob das Einbetten fremd gehosteter Bilder zulässig ist, ist Teil von F
 - **F8** Umgang mit der Namensprüfung im Original (siehe DEV-001) und den Namen realer Personen in
   Geschichtsmeldungen (unproblematisch als historische Fakten?).
 
+- **F9** Ist die Analyse des Programms per Disassembly zur Rekonstruktion der Spielregeln zulässig
+  (§ 69d/§ 69e UrhG greifen nur eingeschränkt; der Autor hat das Programm als PD mit Weitergabe freigegeben)?
+  Das Remake enthält keinen übersetzten oder kopierten Programmcode, nur neu geschriebene Regeln.
+
 ## 5. Protokoll
 
 | Datum | Eintrag |
 |---|---|
 | 2026-12-09 | Dokument angelegt. Originaldateien aus dem Archiv des Projektinhabers in `original/TRESOR` übernommen (unverändert, privates Repository). |
+| 2026-12-09 | Regeln von Auktion, Börse und Tresor per Disassembly rekonstruiert (`docs/spec/`). Disassembly selbst nicht eingecheckt (F9). |

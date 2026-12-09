@@ -12,6 +12,7 @@ Quellenmarke, damit spätere Schritte und Abweichungen nachvollziehbar bleiben.
 | `[DATA:n]` | Eintrag `n` im Datensegment von `TRESOR19.PRG`, siehe [`extracted/tresor19_data.tsv`](extracted/tresor19_data.tsv) |
 | `[UI]` | String-Pool (Dialog- und Meldungstexte) von `TRESOR19.PRG`, siehe [`extracted/tresor19_ui.txt`](extracted/tresor19_ui.txt) |
 | `[PIC:NAME]` | Bildschirmvorlage `original/TRESOR/BILDER/NAME.PIC` (640×400 monochrom, roh, 32000 Byte; PNG daneben) |
+| `[RE:adr]` | Aus der Disassembly von `TRESOR19.PRG` rekonstruiert, Adresse im Textsegment, siehe [`re/README.md`](re/README.md) und `docs/spec/` |
 | `[WEB:x]` | Webquelle, siehe Abschnitt „Webquellen“ |
 | `[TODO-RE]` | Noch nicht verifiziert, muss per Emulator/Disassembly bestätigt werden |
 
@@ -101,7 +102,7 @@ Quelle: Lehmann, *Die unruhigen 60er*, Hueber `[UI]`.
 | Markt | `[PIC:MARKT]` | Inlandspreise der 13 Waren, Ware auswählen/verkaufen, Feldübersicht |
 | Bank | `[PIC:BANK]` | 5 Tresore = Aktien, Kurse, Kredit aufnehmen/tilgen, Überweisung, Wechsel |
 | Übersicht | `[PIC:UEBERBLI]` | Plantagen aller Städte, Ertrags-/Reformzeit, Lager, Statistiken 1+2 |
-| Tresor | `[PIC:STRING1]` | Namensgeber: Zahlenschloss mit 9 Ziffern (3×3 Drehknöpfe, Titelbild). Man erspielt sich Versuche bzw. Ziffern („Ihre bekannten Zahlen des Tresors lauten: … Möglichkeiten eine weitere Nummer zu ermitteln“). Bei richtiger Nummer: „DIE NUMMER STIMMT, Sie sind der Beste … Ich schenke Ihnen ein Bild von …“ bzw. „Ich übernehme den Transport Ihrer Bilder nach …“ `[UI]`. Erinnerung des Projektinhabers bestätigt das grob. Wie man Versuche erhält: `[TODO-RE]` |
+| Tresor | `[PIC:STRING1]` | Namensgeber. Jeder Spieler hat 8 Ziffern, eine je Epoche; bekannt, solange die Epoche vollständig ist. Am Jahresende (Anzahl vollständiger Epochen + 1) Versuche, die nächste Ziffer zu raten; richtig geraten schenkt die fehlenden Bilder der Epoche. Details: [`docs/spec/tresor.md`](../spec/tresor.md) `[RE:0x16fe8]` |
 | Rechner/Zahlenbox | `[PIC:STRING1]` | Taschenrechner (Help-Taste) und Zifferneingabe mit K, Cl, MAX |
 | Drucker | `[PIC:STRING2]` | „Mega-Print 24 Faden“ Hardcopy-Animation |
 
