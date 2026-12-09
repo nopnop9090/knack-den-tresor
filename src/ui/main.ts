@@ -5,6 +5,7 @@ import { titel } from './ebenen/start';
 import { einstellung } from './speicher';
 
 const app = new App(document.getElementById('app')!);
+if (import.meta.env.DEV) (window as unknown as { __app: App }).__app = app; // nur für Browsertests
 void bildpaketLaden(einstellung('bildpaket', 'neutral')).then(() => app.zeige(titel));
 (window as unknown as { tresorApp: App }).tresorApp = app;
 

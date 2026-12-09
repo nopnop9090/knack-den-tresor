@@ -188,3 +188,14 @@ dump('kalender.json', {
     'monate': [{'tage': num(190 + 2 * i), 'name': D[191 + 2 * i]} for i in range(12)],
 })
 print('geschrieben:', sorted(os.listdir(out)))
+
+# Rebellion: Stellungen der 20 Rebellenkanonen und Trefferflächen der Plantage
+reb = rng(2655, 2694)
+ziele = rng(2695, 2722)
+dump('rebellion.json', {
+    '_quelle': {'rebellen': src(2655, 2694, '0xb40'), 'ziele': src(2695, 2722, '0x1a62a, 0x1b4f6')},
+    '_hinweis': 'Bildschirmpunkte (640×400). rebellen: Mittelpunkt x, y je Kanone. ziele: x1, x2, y1, y2 je Feld 1–6, '
+                'zuletzt die Gebäude. Siehe docs/spec/rebellion.md.',
+    'rebellen': [[reb[2 * i], reb[2 * i + 1]] for i in range(20)],
+    'ziele': [ziele[4 * i:4 * i + 4] for i in range(7)],
+})

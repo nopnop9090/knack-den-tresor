@@ -20,5 +20,6 @@ die Tabelle einliest. Bedeutung und Verwendung stehen in `docs/spec/`.
 | `kalender.json` | Wochentage, Monatsnamen und -längen |
 | `termingeschaefte.json` | Startliste der Warentermingeschäfte |
 | `geschichte.json` | Geschichtsmeldungen 1960–1979 |
+| `rebellion.json` | Stellungen der Rebellenkanonen, Trefferflächen von Feldern und Gebäuden |
 
 Rechtliche Einordnung: `docs/LEGAL.md` (Inventar, Fragen F1/F2).

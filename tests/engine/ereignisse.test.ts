@@ -239,7 +239,7 @@ describe('Jahreswechsel (tresor.md)', () => {
   });
 });
 
-import { rebellionStarten, zielTreffer, kanoneTreffer, rebellionAbrechnen, REBELLEN, VERTEIDIGER, GEBAEUDE } from '../../src/engine/rebellion';
+import { rebellionStarten, zielTreffer, kanoneTreffer, rebellionAbrechnen, REBELLEN, VERTEIDIGER, GEBAEUDE, kanoneAufstellen, kanonePlatzFrei, zugAusfuehren, gefechtLaeuft, kanonenAutomatisch } from '../../src/engine/rebellion';
 import { spielergebnis } from '../../src/engine/spielende';
 
 describe('Rebellion: Treffer und Abrechnung (rebellion.md)', () => {
@@ -284,6 +284,88 @@ describe('Rebellion: Treffer und Abrechnung (rebellion.md)', () => {
     const st = rebellionStarten(s, 2, -1);
     zielTreffer(s, st, GEBAEUDE);
     expect(rebellionAbrechnen(s, st, new Rng(1), []).plantageVerloren).toBe(true);
+  });
+});
+
+describe('Rebellion: Aufstellung und Schüsse wie im Original (0x1a806–0x1b834)', () => {
+  const nullen = (n: number) => new Array<number>(n).fill(0);
+
+  it('Aufstellung nur im Streifen und ohne Überlappung', () => {
+    const s = spiel(1);
+    s.plantagen[0]!.besitzer = 0;
+    const st = rebellionStarten(s, 0, -1);
+    expect(kanonePlatzFrei(st, 255, 100)).toBe(false);
+    expect(kanoneAufstellen(st, 290, 100)).toBe(true);
+    expect(st.eigene[0]).toEqual([298, 107]);
+    expect(kanonePlatzFrei(st, 295, 105)).toBe(false);
+    expect(kanonePlatzFrei(st, 290, 114)).toBe(true);
+    kanonenAutomatisch(st, new Rng(3));
+    expect(st.eigene).toHaveLength(20);
+  });
+
+  it('Rebellenkugel fliegt waagrecht: erst Feld 1, dann eigene Kanone in derselben Höhe', () => {
+    const s = spiel(1);
+    const pl = s.plantagen[0]!;
+    pl.besitzer = 0;
+    pl.felder[0]!.ware = 2;
+    pl.felder[0]!.zaehler = 100;
+    const st = rebellionStarten(s, 0, -1);
+    kanoneAufstellen(st, 288, 311); // Mittelpunkt (296, 318)
+    // Rebellenkanone 17 steht bei (103, 318). Schuss 1: RANDOM(17) = 7 → Ende 400, +8 = 408 liegt in Feld 1 (400–448)
+    const r = new Skript([17, 7, ...nullen(104), ...nullen(104), 0, ...nullen(104)]);
+    const zug = zugAusfuehren(s, st, r);
+    expect(zug.seite).toBe(REBELLEN);
+    expect(zug.schuesse.map((x) => [x.vonX, x.nachX, x.y, x.ziel])).toEqual([[111, 400, 318, 0], [111, 288, 318, -1]]);
+    expect(pl.felder[0]!.ware).toBe(-1);
+    expect(st.beschaedigt).toBe(1);
+    expect(zug.schuesse[1]!.kanonen).toEqual([0]);
+    expect(st.zerstoert[VERTEIDIGER]![0]).toBe(true);
+    // Zug 1: eigene Kanone 0 ist zerstört und setzt aus
+    const z2 = zugAusfuehren(s, st, r);
+    expect(z2).toMatchObject({ seite: VERTEIDIGER, kanone: 0, schuesse: [] });
+    expect(st.naechsteEigene).toBe(1);
+  });
+
+  it('Eigene Kugel fliegt nach links und trifft die Rebellenkanone in derselben Zeile', () => {
+    const s = spiel(1);
+    s.plantagen[0]!.besitzer = 0;
+    const st = rebellionStarten(s, 0, -1);
+    kanoneAufstellen(st, 300, 91); // Mittelpunkt (308, 98), Rebellen 0 und 1 stehen bei y = 98
+    st.zug = 1;
+    // RANDOM(6) = 4 → Ende 81, +8 = 89 trifft Rebellenkanone 0 bei x = 88
+    const zug = zugAusfuehren(s, st, new Skript([4, ...nullen(104), 0, ...nullen(104)]));
+    expect(zug.schuesse[0]).toMatchObject({ vonX: 284, nachX: 81, y: 98, kanonen: [0] });
+    expect(zug.schuesse[1]!.kanonen).toEqual([]);
+    expect(st.zerstoert[REBELLEN]!.filter(Boolean)).toHaveLength(1);
+  });
+
+  it('Erdöltreffer: zweiter Schuss entfällt, danach folgt nur noch Zug 39', () => {
+    const s = spiel(1);
+    const pl = s.plantagen[0]!;
+    pl.besitzer = 0;
+    pl.felder[0]!.ware = 10;
+    const st = rebellionStarten(s, 0, -1);
+    kanonenAutomatisch(st, new Rng(5));
+    const zug = zugAusfuehren(s, st, new Skript([17, 7, ...nullen(104), ...nullen(104)]));
+    expect(zug.schuesse).toHaveLength(1);
+    expect(st.explodiert).toBe(true);
+    expect(st.zug).toBe(39);
+    expect(gefechtLaeuft(st)).toBe(true);
+    zugAusfuehren(s, st, new Rng(1));
+    expect(gefechtLaeuft(st)).toBe(false);
+  });
+
+  it('Ein ganzes Gefecht läuft 40 Züge, jede Rebellenkanone schießt einmal', () => {
+    const s = spiel(1);
+    s.plantagen[0]!.besitzer = 0;
+    const st = rebellionStarten(s, 0, -1);
+    const rng = new Rng(11);
+    kanonenAutomatisch(st, rng);
+    let n = 0;
+    while (gefechtLaeuft(st)) { zugAusfuehren(s, st, rng); n++; }
+    expect(n).toBe(40);
+    expect(st.benutzt.every(Boolean)).toBe(true);
+    expect(st.naechsteEigene).toBe(20);
   });
 });
 

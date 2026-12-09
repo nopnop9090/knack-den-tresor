@@ -1,8 +1,7 @@
 # Spezifikation: Rebellion (Actionspiel)
 
 Stand: 2026-12-09. Quelle: `TRESOR19.PRG` `0x1a392–0x1bd2c`, Aufrufe `0x8960` (ausgelöst durch einen Spieler) und
-`0x189fc` (Zufallsereignis). Alle Angaben `[RE:adr]`. Die Flugbahn der Kugeln und die Zielwahl der Rebellen sind noch
-nicht vollständig entschlüsselt (siehe Offene Punkte).
+`0x189fc` (Zufallsereignis). Alle Angaben `[RE:adr]`, Ablauf im Emulator bestätigt `[SCR:rebellion/01–07]`.
 
 ## Auslösung
 
@@ -15,31 +14,63 @@ nicht vollständig entschlüsselt (siehe Offene Punkte).
    Das geht **einmal pro Jahr** (Merker `V_7710(Spieler)`, am Jahresende gelöscht `0x1797e`) und zählt den
    Sabotagezähler `V_779a(Spieler)` hoch (siehe „Ruf und Ausschluss“).
 
-## Spielfeld
+## Spielfeld `[SCR:rebellion/02_aufstellung.png]`
 
-- Die Plantagenansicht mit ihren 6 Feldern und den Gebäuden. Je Seite 20 Kanonen mit festen Positionen (`V_7800(i, 0..3)`,
-  zwei Koordinatenpaare je Kanonenpaar).
+Bildschirmpunkte 640×400. Links das Ufer der Rebellen, dann ein Fluss, in der Mitte ein gestrichelter Kasten für die
+eigenen Kanonen, rechts die Plantage mit 6 Feldern und den Gebäuden.
+
+- **Rebellenkanonen:** 20 feste Stellungen (Mittelpunkt) `[DATA:2655–2694]`, beim Programmstart in `V_7800(i, 0..1)`
+  gelesen (`0xb40`): x zwischen 78 und 122, y zwischen 98 und 344. Daten: `data/rebellion.json`.
+- **Trefferflächen** x1, x2, y1, y2 `[DATA:2695–2722]` (`0x1a62a`, `0x1b4f6`): Feld 1 (400, 448, 300, 348), Feld 2
+  (390, 438, 220, 268), Feld 3 (500, 548, 280, 328), Feld 4 (490, 538, 190, 238), Feld 5 (400, 432, 90, 122), Feld 6
+  (500, 532, 100, 132), Gebäude (440, 470, 150, 180). Bebaute Felder werden mit 16-Punkt-Kacheln der Ware gefüllt
+  (3×3 bei Feld 1–4, 2×2 bei Feld 5–6).
 - Text vorab: „*Name*, die Rebellen greifen an. Sie haben 20 Kanonen zur Verteidigung. (Maus in die Mitte, Positionieren und
   Mausklick, oder Taste, Pfeiltasten und Return)“.
-- Wahl der Geschwindigkeit der fliegenden Kugeln: NORMAL oder ZEITLUPE (nur Darstellung).
 
-## Ablauf
+## Aufstellung der eigenen Kanonen (`0x1a806–0x1af5c`)
 
-40 Züge, abwechselnd (Zug 0, 2, 4 … Rebellen; 1, 3, 5 … Spieler):
+Der Spieler stellt seine 20 Kanonen selbst auf, eine nach der anderen:
 
-- **Rebellen:** eine zufällige, in dieser Runde noch nicht benutzte Rebellenkanone `RANDOM(20)`.
-- **Spieler:** seine Kanonen der Reihe nach 0, 1, 2 … 19.
+- Mit der Maus: Klick, wenn 255 < x < 324 und 80 < y < 340. Mit der Tastatur: Pfeiltasten verschieben einen Zeiger um
+  4 Punkte, Return setzt (Bereich 254 < x < 324, 60 < y < 350).
+- Gespeichert wird der Mittelpunkt (x + 8, y + 7) in `V_7800(i, 2..3)`.
+- Überlappung ist verboten: gesperrt, wenn für eine stehende Kanone (kx, ky) gilt kx − 15 < x + 8 < kx + 7 und
+  ky − 13 < y + 7 < ky + 6.
+
+Danach Wahl der Geschwindigkeit der fliegenden Kugeln: NORMAL oder ZEITLUPE (nur die Pause je Bildpunkt,
+`V_77be`). Ab hier läuft das Gefecht **ohne Eingriff** ab.
+
+## Ablauf (`0x1aff8–0x1b834`)
+
+40 Züge (`V_7f98` = 0 … 39), abwechselnd:
+
+- **Gerade Züge, Rebellen:** `REPEAT e = RANDOM(20) UNTIL e noch nicht benutzt` (`V_7728`), danach als benutzt markiert.
+  Jede Rebellenkanone kommt also genau einmal dran.
+- **Ungerade Züge, Verteidiger:** die eigenen Kanonen der Reihe nach 0 … 19.
 - Eine zerstörte Kanone (`V_7722(Seite, i)`) setzt ihren Zug aus.
-- Der Spieler zielt mit Maus oder Pfeiltasten und schießt. Die Rebellen zielen mit Zufallsstreuung (`RANDOM(4)+RANDOM(4)`,
-  `RANDOM(20)−RANDOM(20)` u. a.) auf ein Ziel.
-- **Treffer auf ein Feld** (0–5), auf dem etwas wächst (`V_7896 ≠ −1`):
+- Sonst feuert die Kanone **zwei Kugeln** (`FOR V_7f90 = 0 TO 1`). Jede fliegt **waagrecht** in der Höhe y der Kanone:
+  - Rebellen: Ziel X = 287 + 16·RANDOM(17), Flug von x + 8 nach rechts; nach der Schleife steht die Kugel bei X + 1.
+  - Verteidiger: Ziel X = 146 − 16·RANDOM(6), Flug von x − 24 nach links; Ende bei X − 1.
+  - Der Spieler zielt nicht. Seine einzige Entscheidung ist die Aufstellung (Höhe und Spalte der Kanonen).
+- Einschlag am Ende E: Krater, 26 zufällige Explosionslinien (je 4 × RANDOM(4), nur Grafik, verbraucht aber Zufallszahlen).
+- **Treffer auf Kanonen:** jede Kanone (kx, ky) der Gegenseite mit kx − 8 < E + 8 < kx + 8 und ky − 8 < y < ky + 8 ist
+  zerstört (Grafik `V_7bfa`).
+- **Treffer auf die Plantage** (nur Rebellenkugeln): Fläche mit x1 < E + 8 < x2 und y1 < y < y2, dazu 26 Trümmerlinien
+  (je 4 × RANDOM(20)). Bei einem Feld 0–5, auf dem etwas wächst (`V_7896 ≠ −1`):
   - Zähler beschädigter Felder + 1.
-  - Wachstumszähler: hatte das Feld die Anbauzeit schon erreicht → −1 (brach); sonst ein negativer Wert, der von
-    `Brachzeit · (Anbauzeit − Zähler) DIV Anbauzeit` abhängt `[TODO-RE: zwei Laufzeitaufrufe 0x1b6f4/0x1b6f8]`.
+  - Wachstumszähler: hatte das Feld die Anbauzeit schon erreicht (Zähler > Anbauzeit − 1) → −1; sonst
+    −((Anbauzeit − Zähler)·Brachzeit DIV Anbauzeit). Gleiche Befehlsfolge wie bei der Landreform (`0x81c4`).
   - Bodenschätze (Ware > 9): Zähler = 0.
-  - **Erdöl (Ware 10): Eine Erdölstation explodiert.** Die Plantage ist verloren, das Gefecht endet sofort.
-  - Danach ist das Feld leer (`V_7896 = −1`).
-- **Treffer auf die Gebäude** (Ziel 6): Merker „Gebäude beschädigt“.
+  - **Erdöl (Ware 10): Eine Erdölstation explodiert.** Zugzähler = 38, der zweite Schuss entfällt. Eigenheit: Danach folgt
+    noch Zug 39, also feuert die nächste eigene Kanone noch zweimal.
+  - Danach ist das Feld leer (`V_7896 = −1`). Die Grafik des Feldes bleibt im Original stehen.
+- **Treffer auf die Gebäude** (Fläche 6): Merker „Gebäude beschädigt“.
+
+Folgen für die Aufstellung: Eine eigene Kanone kann nur Rebellen in derselben Höhe (±8) treffen und wird nur von ihnen
+getroffen. Die Rebellenkugeln enden bei E + 8 = 296, 312, 328, … (Abstand 16). Eigene Kanonen mit kx ≤ 288 (Mausklick
+bei x ≤ 280) und solche mit kx = 304 oder 320 liegen nie im offenen Trefferintervall und können daher nicht getroffen
+werden. Im Emulatorlauf (Spalten kx = 274 und 310) wurden nur Kanonen der rechten Spalte zerstört `[SCR:rebellion/06]` (Eigenschaft des Originals, im Remake übernommen).
 
 ## Abrechnung
 
@@ -91,13 +122,10 @@ Die Liste der Ausschlüsse zeigt die Übersicht („Ausgeschlossen in:“, `0x20
 
 ## Offene Punkte
 
-- Flugbahn (Schwerkraft, Geschwindigkeit) und Trefferprüfung, genaue Zielwahl der Rebellen: im Emulator beobachten.
-- Anfangsstellung der Kanonen `V_7800` (Datenquelle).
+- Genaue Pausenlänge je Bildpunkt für NORMAL und ZEITLUPE (`V_77be`), für das Remake ohne Bedeutung.
 
 ## Für das Remake
 
-Regeln umgesetzt in `src/engine/rebellion.ts` (Treffer werden vom Actionspiel gemeldet).
-
-Das Actionspiel wird neu umgesetzt (Canvas). Ablauf, Treffer- und Abrechnungsregeln wie oben. Solange die Ballistik nicht
-entschlüsselt ist, bekommt die eigene Flugbahn einen DEV-Eintrag. Eine Option „ohne Actionspiel“ (automatische Auflösung)
-wäre ebenfalls eine Abweichung mit DEV-Eintrag.
+Regeln, Aufstellung, Schüsse und Treffer in `src/engine/rebellion.ts` (`kanoneAufstellen`, `zugAusfuehren`, Tests in
+`tests/engine/ereignisse.test.ts`). Das Minispiel (`src/ui/ebenen/rebellion.ts`) zeichnet die Szene neu, in denselben
+Bildschirmkoordinaten. Abweichungen: DEV-009.
