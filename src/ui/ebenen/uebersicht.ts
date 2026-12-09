@@ -6,6 +6,7 @@ import type { App } from '../app';
 import { h } from '../dom';
 import { dm, tonnen } from '../format';
 import { deckblatt } from './deckblatt';
+import { statistik2 } from './statistik2';
 
 export function uebersicht(app: App): HTMLElement {
   const sp0 = app.s;
@@ -32,6 +33,7 @@ export function uebersicht(app: App): HTMLElement {
     h('div', { class: 'spalten' },
       h('section', { class: 'papier' }, h('h3', null, 'Spielstand'), stand),
       h('section', { class: 'papier' }, h('h3', null, 'Ereignishäufigkeit'), ereignisse)),
+    statistik2(),
     h('div', { class: 'spalten' },
       h('section', { class: 'papier' }, h('h3', null, 'Termingeschäfte'), termine, h('h3', { style: { marginTop: '14px' } }, 'Ausgeschlossen in:'), h('p', null, ausgeschlossen.length ? ausgeschlossen.join(', ') : 'keiner Stadt')),
       h('section', { class: 'papier' }, h('h3', null, 'Weltmarktpreise'), preise)),

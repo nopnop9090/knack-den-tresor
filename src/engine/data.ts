@@ -32,6 +32,12 @@ export const ERTRAGSINDEX: readonly (readonly number[])[] = WAREN.map((w) => (wa
 export const EXPORTANTEIL: readonly (readonly number[])[] = WAREN.map((w) => (warenJson.exportanteil as Record<string, number[]>)[w]!);
 /** Exportindex [Ware][Hauptstadt]. */
 export const EXPORTINDEX: readonly (readonly number[])[] = WAREN.map((w) => (warenJson.exportindex as Record<string, number[]>)[w]!);
+/** Länder der Export-/Produktionstabellen (Statistik 2). */
+export const LAENDER: readonly string[] = warenJson.exportanteil_laender;
+/** Exportanteil an der jährl. Ernte in % [Ware][Land], wie in Statistik 2 angezeigt. */
+export const EXPORTANTEIL_LAND: readonly (readonly number[])[] = WAREN.map((w) => (warenJson.exportanteil_roh as Record<string, number[]>)[w]!);
+/** Anteil an der Weltproduktion in % [Ware][Land], nur Anzeige (Statistik 2, `[DATA:2082–2198]`). */
+export const WELTPRODUKTION: readonly (readonly number[])[] = WAREN.map((w) => (warenJson.weltproduktion as Record<string, number[]>)[w]!);
 
 export const AKTIEN: readonly string[] = boerseJson.aktien;
 export const BASISKURS: readonly number[] = boerseJson.basiskurs;

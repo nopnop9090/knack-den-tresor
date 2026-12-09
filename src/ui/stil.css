@@ -136,3 +136,14 @@ td.z, th.z { text-align: right; }
 .marke { display: inline-block; padding: 0.05em 0.5em; border-radius: 99px; background: var(--papier2); font-size: 0.85em; }
 .marke.rot { background: #f1d3cc; } .marke.gruen { background: #d3ead9; }
 @media (max-width: 820px) { .deckblatt { grid-template-columns: 1fr; } .unten { grid-template-columns: 1fr; } .galerie { grid-template-columns: repeat(3, 1fr); } .notiz .kv { grid-template-columns: auto 1fr; } }
+/* Statistik 2 */
+.st2 { display: grid; grid-template-columns: minmax(0, 1fr) 230px; gap: 16px; margin-top: 10px; align-items: start; }
+.st2 h3 { margin-top: 0; }
+.st2-balken rect { fill: #fffdf7; stroke: #1d232b; stroke-width: 1; }
+.st2-balken rect.vier { fill: #f3d58c; }
+.st2-balken path { stroke: #1d232b; stroke-width: 0.9; }
+.st2-balken text { font-size: 11px; font-weight: 700; fill: #fff; paint-order: stroke; stroke: #1d232b; stroke-width: 3px; }
+.karte .st2-land { font-size: 10px; fill: #1d232b; font-style: italic; pointer-events: none; }
+.st2-liste { margin: 0; padding: 0; list-style: none; }
+.st2-liste li { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px dotted #c9bd9f; padding: 2px 0; }
+@media (max-width: 800px) { .st2 { grid-template-columns: 1fr; } }

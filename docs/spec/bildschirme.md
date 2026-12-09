@@ -138,7 +138,13 @@ Alle Spieler beginnen in London am Freitag, 1. Jan. 1960.
 
 - Alle 12 Plantagenstädte mit Besitzer, Feldbelegung, Ertrags- und Reformzeit-Balken; Termingeschäfte.
 - Statistik 1: Spielstand „… Punkte von 460“ (`punkte.md`), Ereignishäufigkeit.
-- Statistik 2: Weltkarten-Balken je Ware (Export- und Importanteil, Ernteindex, Anteil an der Weltproduktion).
+- Statistik 2 (`0x1e950`, Zeichnen `0x1fba4`): Ware wählen, dann Weltkarten-Balken für eine von vier Ansichten:
+  Ernteindex (`ERTRAGSINDEX`, 12 Plantagenstädte, Routine `0x1f7a8`), Anteil an der Weltproduktion (`[DATA:2082–2198]`,
+  9 Länder, `0x1f8e0`), Exportanteil an der jährl. Ernte (`[DATA:2199–2315]` ungeschoben, 9 Länder, `0x1f9e8`),
+  Importanteil der Weltproduktion (Exportindex `[DATA:2316–2393]`, 6 Hauptstädte, `0x1fae0`). Bildschirmpunkte der
+  Balken `[DATA:2052–2069]` (Länder) und `[DATA:2070–2081]` (Hauptstädte). Wert ≤ 30: je Prozent ein leeres Kästchen,
+  sonst TRUNC((Wert−1)/4) gekreuzte Kästchen („entspricht 4 Prozent“); 10 Kästchen je Säule, dann 8 Punkte nach rechts.
+  Beschriftet werden nur Städte (Hauptstädte bzw. Plantagenstädte). Remake: DEV-014.
 - Lager der 6 Hauptstädte; Ertrags- und Reforminformation (Anbau 546, Brache 182 Tage); „Ausgeschlossen in:“.
 
 ## Tresor abspeichern (überall)

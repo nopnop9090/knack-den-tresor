@@ -4,7 +4,9 @@
   "basis_weltpreis": "[DATA:545–557]",
   "ertragsindex": "[DATA:2418–2573] [RE:0x136e] je Ware 12 Plantagenstädte",
   "exportanteil": "[DATA:2199–2315] [RE:0x1184] je Ware 9 Länder, auf 12 Plantagenstädte verteilt",
-  "exportindex": "[DATA:2316–2393] [RE:0x1316] je Ware 6 Hauptstädte"
+  "exportindex": "[DATA:2316–2393] [RE:0x1316] je Ware 6 Hauptstädte",
+  "weltproduktion": "[DATA:2082–2198] [RE:0x1f904] je Ware 9 Länder, nur Anzeige in Statistik 2",
+  "statistik2_pos": "[DATA:2052–2081] [RE:0x1f9d0 / 0x1fb8c] Bildschirmpunkte der Balken (9 Länder, 6 Hauptstädte)"
  },
  "_hinweis": "Ware 0–9 Anbau, 10–12 Abbau (Erdöl, Eisenerz, Stahlveredler). Weltpreis zur Laufzeit = Basis · f. Exportanteil in % der Ernte, die in den Exportteil des Lagers geht. Siehe docs/spec/wirtschaft.md, transport.md, termingeschaefte.md.",
  "namen": [
@@ -679,6 +681,217 @@
    1,
    2,
    18
+  ]
+ },
+ "weltproduktion": {
+  "Baumwolle": [
+   9,
+   0,
+   0,
+   1,
+   0,
+   4,
+   1,
+   1,
+   14
+  ],
+  "Kaffee": [
+   2,
+   0,
+   3,
+   0,
+   1,
+   27,
+   11,
+   3,
+   0
+  ],
+  "Kakao": [
+   0,
+   0,
+   0,
+   10,
+   9,
+   22,
+   3,
+   0,
+   0
+  ],
+  "Tabak": [
+   6,
+   0,
+   1,
+   0,
+   0,
+   5,
+   1,
+   0,
+   18
+  ],
+  "Tee": [
+   29,
+   8,
+   6,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "Zuckerrohr": [
+   9,
+   0,
+   2,
+   1,
+   1,
+   10,
+   1,
+   1,
+   5
+  ],
+  "Reis": [
+   20,
+   1,
+   6,
+   1,
+   0,
+   2,
+   0,
+   0,
+   1
+  ],
+  "Bananen": [
+   11,
+   0,
+   0,
+   0,
+   0,
+   16,
+   3,
+   2,
+   0
+  ],
+  "Erdnüsse": [
+   37,
+   0,
+   4,
+   3,
+   1,
+   1,
+   0,
+   0,
+   7
+  ],
+  "Kautschuk": [
+   4,
+   4,
+   24,
+   2,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "Erdöl": [
+   1,
+   0,
+   2,
+   2,
+   0,
+   1,
+   1,
+   0,
+   18
+  ],
+  "Eisenerz": [
+   4,
+   0,
+   0,
+   0,
+   0,
+   13,
+   1,
+   0,
+   0
+  ],
+  "Stahlveredler": [
+   5,
+   0,
+   1,
+   0,
+   0,
+   6,
+   0,
+   0,
+   2
+  ]
+ },
+ "statistik2_pos": {
+  "laender": [
+   [
+    470,
+    110
+   ],
+   [
+    505,
+    153
+   ],
+   [
+    557,
+    179
+   ],
+   [
+    392,
+    154
+   ],
+   [
+    345,
+    151
+   ],
+   [
+    289,
+    203
+   ],
+   [
+    261,
+    155
+   ],
+   [
+    234,
+    134
+   ],
+   [
+    213,
+    93
+   ]
+  ],
+  "hauptstaedte": [
+   [
+    252,
+    90
+   ],
+   [
+    342,
+    84
+   ],
+   [
+    388,
+    90
+   ],
+   [
+    211,
+    126
+   ],
+   [
+    578,
+    228
+   ],
+   [
+    583,
+    92
+   ]
   ]
  }
 }

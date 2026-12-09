@@ -75,6 +75,8 @@ dump('waren.json', {
         'ertragsindex': src(2418, 2573, '0x136e') + ' je Ware 12 Plantagenstädte',
         'exportanteil': src(2199, 2315, '0x1184') + ' je Ware 9 Länder, auf 12 Plantagenstädte verteilt',
         'exportindex': src(2316, 2393, '0x1316') + ' je Ware 6 Hauptstädte',
+        'weltproduktion': src(2082, 2198, '0x1f904') + ' je Ware 9 Länder, nur Anzeige in Statistik 2',
+        'statistik2_pos': src(2052, 2081, '0x1f9d0 / 0x1fb8c') + ' Bildschirmpunkte der Balken (9 Länder, 6 Hauptstädte)',
     },
     '_hinweis': 'Ware 0–9 Anbau, 10–12 Abbau (Erdöl, Eisenerz, Stahlveredler). Weltpreis zur Laufzeit = Basis · f. '
                 'Exportanteil in % der Ernte, die in den Exportteil des Lagers geht. Siehe docs/spec/wirtschaft.md, transport.md, '
@@ -87,6 +89,11 @@ dump('waren.json', {
     'exportanteil_land_je_plantage': land_je_plantage,
     'exportanteil': {waren[g]: [roh[g][land_je_plantage[k]] for k in range(12)] for g in range(13)},
     'exportindex': {waren[g]: [num(2316 + g * 6 + c) for c in range(6)] for g in range(13)},
+    'weltproduktion': {waren[g]: [num(2082 + g * 9 + j) for j in range(9)] for g in range(13)},
+    'statistik2_pos': {
+        'laender': [[num(2052 + 2 * j), num(2053 + 2 * j)] for j in range(9)],
+        'hauptstaedte': [[num(2070 + 2 * c), num(2071 + 2 * c)] for c in range(6)],
+    },
 })
 
 # Börse und Preisniveau
