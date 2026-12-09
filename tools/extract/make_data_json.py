@@ -157,6 +157,22 @@ dump('termingeschaefte.json', {
                'ware': num(674 + 5 * i)} for i in range(5)],
 })
 
+# Geschichtsmeldungen: je Jahr 1960–1979 13 Paare (Schlüssel, Text), leere Paare füllen auf
+geschichte = {}
+for j in range(20):
+    eintraege = []
+    for i in range(13):
+        a = 695 + 26 * j + 2 * i
+        if D.get(a, '') != '':
+            eintraege.append({'schluessel': D[a], 'text': D[a + 1]})
+    geschichte[str(1960 + j)] = eintraege
+dump('geschichte.json', {
+    '_quelle': src(695, 1214, re='0x2cf8'),
+    '_hinweis': 'Je Jahr bis zu 13 Meldungen. Schlüssel = Tag und Monat (1–12) ohne Trennzeichen, z. B. "41" = 4. Januar. '
+                'Das Spiel vergleicht ihn mit Tag und Monat 0–11 (Eigenheit, siehe docs/spec/zeitlauf.md). Quelle der Texte: [UI] Literaturverzeichnis (Lehmann).',
+    'jahre': geschichte,
+})
+
 # Kalender
 dump('kalender.json', {
     '_quelle': {'wochentage': src(183, 189), 'monate': src(190, 213, re='0xf750')},

@@ -1,14 +1,9 @@
 // Spec: docs/original/SAVEGAME.md, docs/spec/bank.md (Währungsreform im Emulator geprüft)
-import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { atariText, leseTre } from '../../src/engine/tre';
+import { ladeTre } from './helfer';
 import { monatsabschluss } from '../../src/engine/monat';
 import { FesteFolge } from '../../src/engine/rng';
 import type { Protokoll } from '../../src/engine/meldung';
-
-export function ladeTre(name: string) {
-  return leseTre(atariText(readFileSync(new URL(`../../docs/original/savegames/${name}`, import.meta.url))));
-}
 
 describe('Original-Spielstände einlesen', () => {
   it('SPIEL1_1960-02-09.TRE', () => {

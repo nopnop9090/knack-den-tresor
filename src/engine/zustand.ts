@@ -53,6 +53,8 @@ export interface Spieler {
   gestohlenesBild: number;
   /** Detektiv beauftragt (`V_7734`) */
   detektiv: boolean;
+  /** Reise unterwegs verzögert: 0 nein, 1 ja, 2 verarbeitet (`V_7854`, zeitlauf.md) */
+  verzoegert: number;
   /** zuletzt angebotenes Bild (`V_7866`) [TODO-RE] */
   letztesAngebot: number;
   /** Ebenenwechsel seit Zugbeginn (`V_7aac`, bildschirme.md) */
@@ -167,6 +169,12 @@ export interface Spiel {
   /** Ereignisstatistik (`V_78cc`) */
   ereignisStatistik: number[];
   parameter: Parameter;
+  /** Geschichtsmeldungen eingeschaltet (`V_7a84`) */
+  geschichteAn: boolean;
+  /** nächster Eintrag der Geschichtsmeldungen des Jahres (`V_7ba8`) */
+  geschichteIndex: number;
+  /** Kaufpreis der freien Plantage, in der der Spieler zuletzt angekommen ist (`V_7b34`) */
+  plantagenpreis: number;
   /** Merker „Transport der Bilder übernommen“ (`V_7a6e`, jahreswechsel.md) */
   transportUebernommen: boolean;
   /** Spiel beendet */

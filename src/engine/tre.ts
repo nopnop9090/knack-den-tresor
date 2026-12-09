@@ -1,7 +1,8 @@
 /**
  * Einlesen eines Original-Spielstands (`*.TRE`, docs/original/SAVEGAME.md und savegame_zeilen.md).
  * Zweck: Regeln der Engine an echten Spielständen prüfen (Tests) und alte Spielstände übernehmen.
- * Nicht im Spielstand: Tresorziffern, Tagessatz `V_7bbc`, Bedarf der Termingeschäfte. Sie werden mit 0 belegt.
+ * Nicht im Spielstand: Tresorziffern, Tagessatz `V_7bbc`, Bedarf der Termingeschäfte, Schalter Geschichtsmeldungen
+ * (`V_7a84`), Verzögerungsmerker. Sie werden mit 0 bzw. aus belegt.
  */
 import { ANZAHL_BILDER, standardParameter } from './spielstart';
 import { MALER, STAEDTE } from './data';
@@ -69,7 +70,7 @@ export function leseTre(text: string, parameter: Parameter = standardParameter()
   const tag = r.zahl();
   const teuerung = r.zahl();
   const reisekostenTag = r.zahl();
-  r.zahl(); // V_7ba8 [TODO-RE]
+  const geschichteIndex = r.zahl(); // V_7ba8
   const ausstellungsstadt = stadtIndex(r.text());
   const transportUebernommen = r.bool();
   const transportfaktor = r.zahl();
@@ -132,7 +133,8 @@ export function leseTre(text: string, parameter: Parameter = standardParameter()
       ausgeschlossen,
       gestohlenesBild,
       detektiv,
-      letztesAngebot,
+      verzoegert: 0,
+    letztesAngebot,
       ebenenwechsel: 0,
     });
   }
@@ -221,6 +223,9 @@ export function leseTre(text: string, parameter: Parameter = standardParameter()
     plantagen,
     ereignisStatistik,
     parameter,
+    geschichteAn: false,
+    geschichteIndex,
+    plantagenpreis: 0,
     transportUebernommen,
     beendet: false,
   };

@@ -19,5 +19,6 @@ die Tabelle einliest. Bedeutung und Verwendung stehen in `docs/spec/`.
 | `ereignisse.json` | Namen der Zufallsereignisse für die Statistik |
 | `kalender.json` | Wochentage, Monatsnamen und -längen |
 | `termingeschaefte.json` | Startliste der Warentermingeschäfte |
+| `geschichte.json` | Geschichtsmeldungen 1960–1979 |
 
 Rechtliche Einordnung: `docs/LEGAL.md` (Inventar, Fragen F1/F2).

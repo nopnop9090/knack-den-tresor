@@ -92,6 +92,7 @@ function leererSpieler(name: string, anzahl: number): Spieler {
     ausgeschlossen: new Array<boolean>(ANZAHL_HAUPTSTAEDTE).fill(false),
     gestohlenesBild: -1,
     detektiv: false,
+    verzoegert: 0,
     letztesAngebot: -1,
     ebenenwechsel: 0,
   };
@@ -159,6 +160,9 @@ export function neuesSpiel(opt: SpielOptionen, rng: Rng): Spiel {
     plantagen: Array.from({ length: ANZAHL_PLANTAGEN }, leerePlantage),
     ereignisStatistik: new Array<number>(17).fill(0),
     parameter,
+    geschichteAn: false,
+    geschichteIndex: 0,
+    plantagenpreis: 0,
     transportUebernommen: false,
     beendet: false,
   };

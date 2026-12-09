@@ -47,7 +47,7 @@ letzten Besuch abgerechnet (Ertrag nur, wenn mehr als 4 Tage vergangen sind):
 ```
 satz   = Ertragsindex(Ware, Stadt) · (250 / f) / (Basis-Weltpreis(Ware) · 10)
 satz   = 0, wenn das Feld brach liegt (Zähler < 0)
-satz  *= (Anbauzeit DIV Zähler)², wenn der Zähler die Anbauzeit überschreitet (ganzzahlig, also 0) [noch zu prüfen]
+satz  *= (Anbauzeit DIV Zähler)³, wenn der Zähler die Anbauzeit überschreitet: ganzzahlig, also 0 (0x132ec–0x133a2, drei IDIV)
 satz  *= 0,8, wenn Ertragsindex > 80 und Plantagenstadt-Nr. < 10
 Pflanzen (Ware 0–9):       Ertrag = TRUNC(Tage · 0,045 · satz · ha     · Mengenindex)
 Bodenschätze (Ware 10–12): Ertrag = TRUNC(Tage · 0,042 · satz · ha · 8 · Mengenindex)
@@ -71,9 +71,16 @@ Felder 1–3 mit Tee, Reis, Kautschuk, Zähler 100, letzter Besuch vor 100 Tagen
 | Lohn | | | 400 · 112, 600 · 112, 500 · 112 | 44.800 / 67.200 / 56.000 DM ✓ |
 
 Bildschirm: [`experimente/ernte_colombo_112tage.png`](../original/screens/experimente/ernte_colombo_112tage.png).
-Noch offen: Überschreiten der Anbauzeit, Lagergrenze (Parameter Lagerkapazität), wohin der Ertrag gebucht wird.
+Überschreiten der Anbauzeit (kein Ertrag mehr), Lagergrenze und Buchung: siehe oben und `transport.md`. Lohn nur für bepflanzte Felder (Ware ≠ −1), auch während der Brache (`0x12fd8`).
 
 ## Für das Remake
 
 - Preisniveau `f` wie im Original würfeln; zusätzlich als Spieloption einstellbar machen (Komfort, DEV-Eintrag bei Umsetzung).
 - Anzeige im Remake korrekt gerundet (DEV-Eintrag bei Umsetzung), Rechenwerte unverändert.
+
+## Offene Prüfung: Rundung der Konstanten
+
+Der Remake liest die Tabellenwerte wie GFA-BASIC mit auf 48 Bit **abgeschnittener** Mantisse (`src/engine/gfa.ts`).
+Das erklärt den Grundpreis 75.999 statt 76.000 bei f = 0,95, ist aber nur an diesem einen Wert belegt. Folge der Annahme:
+bei f = 0,6 wären die Reisekosten im Januar `TRUNC(50 · 0,6) = 29` statt 30 DM. Im Emulator prüfen, sobald ein Spiel mit
+f = 0,6 auftaucht (Spielstand bearbeiten: `250/f` in Zeile 3 auf 416,666… setzen reicht nicht, f wird beim Start gewürfelt).

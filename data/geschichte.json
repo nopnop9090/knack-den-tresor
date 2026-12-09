@@ -1,0 +1,802 @@
+{
+ "_quelle": "[DATA:695–1214] [RE:0x2cf8]",
+ "_hinweis": "Je Jahr bis zu 13 Meldungen. Schlüssel = Tag und Monat (1–12) ohne Trennzeichen, z. B. \"41\" = 4. Januar. Das Spiel vergleicht ihn mit Tag und Monat 0–11 (Eigenheit, siehe docs/spec/zeitlauf.md). Quelle der Texte: [UI] Literaturverzeichnis (Lehmann).",
+ "jahre": {
+  "1960": [
+   {
+    "schluessel": "41",
+    "text": "Europäische Freihandelszone gegründet"
+   },
+   {
+    "schluessel": "191",
+    "text": "Unterzeichnung des Sicherheitspaktes USA/Japan"
+   },
+   {
+    "schluessel": "132",
+    "text": "Frankreichs erste Atombombe in der Sahara gezündet"
+   },
+   {
+    "schluessel": "214",
+    "text": "Brasilia zur Hauptstadt Brasiliens proklamiert"
+   },
+   {
+    "schluessel": "75",
+    "text": "Leonid Breschnjew neuer Staatpräsident der UdSSR"
+   },
+   {
+    "schluessel": "306",
+    "text": "Belgisch-Kongo in die Unabhängigkeit entlassen"
+   },
+   {
+    "schluessel": "247",
+    "text": "Hans Albers gestorben"
+   },
+   {
+    "schluessel": "158",
+    "text": "Zypern unabhängig"
+   },
+   {
+    "schluessel": "188",
+    "text": "Erster Auftritt der Beattles in Hamburg"
+   },
+   {
+    "schluessel": "149",
+    "text": "OPEC gegründet"
+   },
+   {
+    "schluessel": "110",
+    "text": "Nigeria von Großbritannien unabhängig"
+   },
+   {
+    "schluessel": "1210",
+    "text": "Chruschtschows Schuh-Auftritt vor der UN-Vollversammlung"
+   },
+   {
+    "schluessel": "911",
+    "text": "J. F. Kennedy zum US-Präsidenten gewählt"
+   }
+  ],
+  "1961": [
+   {
+    "schluessel": "31",
+    "text": "USA kappen diplomatische Beziehungen zu Kuba"
+   },
+   {
+    "schluessel": "201",
+    "text": "John F. Kennedy als 35. Präsident der USA vereidigt"
+   },
+   {
+    "schluessel": "124",
+    "text": "Sowjetrusse Gagarin als erster Mensch auf Erdumlaufbahn"
+   },
+   {
+    "schluessel": "55",
+    "text": "Erster Amerikaner Alan B. Shepard im Weltraum"
+   },
+   {
+    "schluessel": "135",
+    "text": "Gary Cooper gestorben"
+   },
+   {
+    "schluessel": "106",
+    "text": "Chruschtschow fordert freie Stadt West-Berlin"
+   },
+   {
+    "schluessel": "27",
+    "text": "Ernest Hemingway tot"
+   },
+   {
+    "schluessel": "147",
+    "text": "Papst Johannes XXIII verkündet > Mater et Magistra <"
+   },
+   {
+    "schluessel": "138",
+    "text": "Beginn des Baus der Berliner Mauer"
+   },
+   {
+    "schluessel": "3010",
+    "text": "Leichnam Stalins aus dem Mousoleum in Moskau verbannt"
+   },
+   {
+    "schluessel": "211",
+    "text": "Uraufführung von Max Frischs 'Andorra' in Zürich"
+   },
+   {
+    "schluessel": "911",
+    "text": "Beattles schließen mit Manager Brain Epstein einen Vertrag"
+   },
+   {
+    "schluessel": "1012",
+    "text": "UdSSR bricht diplomatische Beziehungen zu Albanien ab"
+   }
+  ],
+  "1962": [
+   {
+    "schluessel": "172",
+    "text": "Flutkatastrophe an der deutschen Nordseeküste"
+   },
+   {
+    "schluessel": "202",
+    "text": "Erste Erdumkreisung durch Oberstleutnant John Glenn"
+   },
+   {
+    "schluessel": "212",
+    "text": "Uraufführung von Friedrich Dürrenmatts 'Die Physiker' in Zürich"
+   },
+   {
+    "schluessel": "15",
+    "text": "Erster unterirdischer Kernwaffenversuch Frankreichs in der Sahara"
+   },
+   {
+    "schluessel": "48",
+    "text": "Jamaika unabhängig"
+   },
+   {
+    "schluessel": "58",
+    "text": "Marilyn Monroe tot"
+   },
+   {
+    "schluessel": "98",
+    "text": "Herrman Hesse gestorben"
+   },
+   {
+    "schluessel": "19",
+    "text": "12 000 Tote bei Erdbeben in Iran"
+   },
+   {
+    "schluessel": "29",
+    "text": "UdSSR gibt Waffenlieferungen an Kuba bekannt"
+   },
+   {
+    "schluessel": "119",
+    "text": "UdSSR erhebt Kriegsdrohungen gegen die USA wegen Kuba"
+   },
+   {
+    "schluessel": "2210",
+    "text": "Kennedy kündigt Maßnahmen gegen Waffenlieferungen an Kuba an"
+   },
+   {
+    "schluessel": "2610",
+    "text": "Beginn der 'Spiegel'-Affäre in Hamburg"
+   },
+   {
+    "schluessel": "1610",
+    "text": "Charles Laughton gestorben"
+   }
+  ],
+  "1963": [
+   {
+    "schluessel": "81",
+    "text": "Regierungen von USA und UdSSR erklären Kuba-Krise für beendet"
+   },
+   {
+    "schluessel": "114",
+    "text": "Papst Johannes XXIII verkündet > Pacem in Terra <"
+   },
+   {
+    "schluessel": "285",
+    "text": "Wirbelsturm in Bangladesch fordert 30 000 Menschenleben"
+   },
+   {
+    "schluessel": "26",
+    "text": "Formelle Aufhebung der Sklaverei in Saudi-Arabien"
+   },
+   {
+    "schluessel": "36",
+    "text": "Papst Johannes XXIII gestorben"
+   },
+   {
+    "schluessel": "166",
+    "text": "Valentina Tereschkowa (UdSSR) erste Frau im Weltraum"
+   },
+   {
+    "schluessel": "88",
+    "text": "Überfall auf den Postzug Glasgow-London"
+   },
+   {
+    "schluessel": "288",
+    "text": "Marsch von 200 000 Menschen mit Martin Luther King nach Washington"
+   },
+   {
+    "schluessel": "810",
+    "text": "Gustaf Gründgens tot"
+   },
+   {
+    "schluessel": "1110",
+    "text": "Edith Piaf gestorben"
+   },
+   {
+    "schluessel": "111",
+    "text": "Sturz der Regierung Diem in Süd-Vietnam"
+   },
+   {
+    "schluessel": "2211",
+    "text": "John F. Kennedy in Dallas ermordet"
+   },
+   {
+    "schluessel": "2012",
+    "text": "Begin des Ausschwitz-Prozesses in Frankfurt"
+   }
+  ],
+  "1964": [
+   {
+    "schluessel": "271",
+    "text": "Aufnahme diplomatischer Beziehungen zwischen Frankreich und China"
+   },
+   {
+    "schluessel": "102",
+    "text": "Abbruch diplomatischer Beziehungen zwischen Frankreich und China"
+   },
+   {
+    "schluessel": "252",
+    "text": "Cassius Clay wird Boxweltmeister im Schwergewicht"
+   },
+   {
+    "schluessel": "123",
+    "text": "Ausschluß Robert Havemanns aus der SED"
+   },
+   {
+    "schluessel": "125",
+    "text": "Sepp Herberger nimmt Abschied als Fußball-Bundestrainer"
+   },
+   {
+    "schluessel": "136",
+    "text": "Stapellauf der 'Otto Hahn'"
+   },
+   {
+    "schluessel": "196",
+    "text": "Neue US-Gesetze zur Gleichstellung der Farbigen"
+   },
+   {
+    "schluessel": "277",
+    "text": "Winston Churchill zum letztenmal im britischen Unterhaus"
+   },
+   {
+    "schluessel": "49",
+    "text": "Eduardo Frei zum Staatspräsidenten Chiles gewählt"
+   },
+   {
+    "schluessel": "1410",
+    "text": "Chruschtschow gestürzt. Nachfolger ist Leonid Breschnejew"
+   },
+   {
+    "schluessel": "2410",
+    "text": "Britisch Nordrhodesien wird unter den Namen Sambia unabhängig"
+   },
+   {
+    "schluessel": "1012",
+    "text": "Friedensnobelpreis für Pastor Martin Luther King"
+   },
+   {
+    "schluessel": "1112",
+    "text": "Jean Paul Sartre schlägt Nobelpreis für Literatur aus"
+   }
+  ],
+  "1965": [
+   {
+    "schluessel": "201",
+    "text": "Lyndon B. Johnson als US-Präsident vereidigt"
+   },
+   {
+    "schluessel": "241",
+    "text": "Sir Winston Churchill gestorben"
+   },
+   {
+    "schluessel": "152",
+    "text": "Nat 'King' Cole gestorben"
+   },
+   {
+    "schluessel": "73",
+    "text": "Operation 'Rollender Donner' angelaufen"
+   },
+   {
+    "schluessel": "183",
+    "text": "Alexej Leonow als erster Mensch im All außerhalb des Raumschiffes"
+   },
+   {
+    "schluessel": "94",
+    "text": "Verlängerung der Verjährungsfrist für NS-Verbrechen"
+   },
+   {
+    "schluessel": "125",
+    "text": "Aufnahme diplomatischer Beziehungen zwischen BRD und Israel"
+   },
+   {
+    "schluessel": "198",
+    "text": "Verkündung der Urteile im Frankfurter Auschwitz-Prozeß"
+   },
+   {
+    "schluessel": "49",
+    "text": "Albert Schweitzer gestorben"
+   },
+   {
+    "schluessel": "119",
+    "text": "Rolling Stones mit 'Satisfaction' auf Platz eins in Großbritanien"
+   },
+   {
+    "schluessel": "810",
+    "text": "IOC beschließt Teilung der deutschen Mannschaft bei olympischen Spielen"
+   },
+   {
+    "schluessel": "1111",
+    "text": "Rhodesien erklärt seine Unabhängigkeit von Großbritanien"
+   },
+   {
+    "schluessel": "1612",
+    "text": "Somerset Maugham gestorben"
+   }
+  ],
+  "1966": [
+   {
+    "schluessel": "181",
+    "text": "Indira Gandhi wird Premierministerin von Indien"
+   },
+   {
+    "schluessel": "12",
+    "text": "Buster Keaton gestorben"
+   },
+   {
+    "schluessel": "212",
+    "text": "De Gaulle kündigt Frankreichs Austritt aus der NATO an"
+   },
+   {
+    "schluessel": "13",
+    "text": "Sowjetische Raumsonde Venus 3 erreicht den Planeten Venus"
+   },
+   {
+    "schluessel": "94",
+    "text": "400 Jahre alter Index für Katholiken wird abgeschafft"
+   },
+   {
+    "schluessel": "26",
+    "text": "Weiche Landung der US-Mondsonde Surveyor 1"
+   },
+   {
+    "schluessel": "276",
+    "text": "Machtübernahme in Argentinien durch die Armee"
+   },
+   {
+    "schluessel": "67",
+    "text": "Njassaland wird unter den Namen Malawi von Großbritanien unabhängig"
+   },
+   {
+    "schluessel": "198",
+    "text": "2400 Tote bei Erdbeben in der Osttürkei"
+   },
+   {
+    "schluessel": "298",
+    "text": "Letzter Konzertauftritt der Beattles in San Francisco"
+   },
+   {
+    "schluessel": "109",
+    "text": "Cassius Clay verteidigt seinen Box-Weltmeistertitel"
+   },
+   {
+    "schluessel": "510",
+    "text": "Deutsche Erstaufführung des Films 'Doktor Schiwago'"
+   },
+   {
+    "schluessel": "1512",
+    "text": "Walt Disney gestorben"
+   }
+  ],
+  "1967": [
+   {
+    "schluessel": "271",
+    "text": "Vertrag zur friedlichen Nutzung des Weltraumes zwischen USA-UdSSR"
+   },
+   {
+    "schluessel": "281",
+    "text": "Beim Brand einer Appolo-Raumkapsel kommen drei US-Astronauten ums Leben"
+   },
+   {
+    "schluessel": "62",
+    "text": "US-Luftwaffe fliegt erste Entlaubungseinsätze in Vietnam"
+   },
+   {
+    "schluessel": "182",
+    "text": "Robert Oppenheimer gestorben"
+   },
+   {
+    "schluessel": "194",
+    "text": "Konrad Adenauer gestorben"
+   },
+   {
+    "schluessel": "15",
+    "text": "Elvis Presley heiratet in Las Vegas Priscilla Beaulieu"
+   },
+   {
+    "schluessel": "16",
+    "text": "Moshe Dayan israelischer Verteidigungsminister"
+   },
+   {
+    "schluessel": "176",
+    "text": "China gibt Explosion seiner ersten Wasserstoffbombe bekannt"
+   },
+   {
+    "schluessel": "246",
+    "text": "Cassius Clay erhält fünf Jahren Gefängnis wegen Wehrdienstverweigerung"
+   },
+   {
+    "schluessel": "296",
+    "text": "Jane Mansfield bei einem Autounfall tödlich verunglückt"
+   },
+   {
+    "schluessel": "258",
+    "text": "In Europa beginnt in der BRD die Ausstrahlung farbiger Sendungen"
+   },
+   {
+    "schluessel": "910",
+    "text": "Ernesto 'Che' Guevara bei Feuergefecht in Bolivien erschossen"
+   },
+   {
+    "schluessel": "312",
+    "text": "Erste Herzverpflanzung durch Professor Christiaan Barnard"
+   }
+  ],
+  "1968": [
+   {
+    "schluessel": "72",
+    "text": "Todesstrafe in Österreich abgeschafft"
+   },
+   {
+    "schluessel": "163",
+    "text": "Robert Kennedy will für die Präsidentschaftswahlen kandidieren"
+   },
+   {
+    "schluessel": "44",
+    "text": "Pastor Martin Luther King in Memphis ermordet"
+   },
+   {
+    "schluessel": "75",
+    "text": "Studentendemonstrationen und Streiks in Paris"
+   },
+   {
+    "schluessel": "235",
+    "text": "Friedensgespräche zwischen USA und Nord-Vietnam"
+   },
+   {
+    "schluessel": "315",
+    "text": "Sowjetische Truppen rücken zu 'Stabsmanövern' in die CSSR ein"
+   },
+   {
+    "schluessel": "66",
+    "text": "Robert Kennedy erliegt einem Attentat"
+   },
+   {
+    "schluessel": "257",
+    "text": "Pabst Paul VI verkündet seine Ehe-Enzyklika > Humanae Vitae <"
+   },
+   {
+    "schluessel": "208",
+    "text": "Einmarsch von Truppen des Warschauer-Paktes in die CSSR"
+   },
+   {
+    "schluessel": "129",
+    "text": "Formeller Austritt Albaniens aus dem Warschauer-Pakt"
+   },
+   {
+    "schluessel": "1110",
+    "text": "Bemanntes Raumschiff Appolo 7 zur Mondumrundung gestartet"
+   },
+   {
+    "schluessel": "111",
+    "text": "Einstellung der US-Bombenangriffe auf Nord-Vietnam"
+   },
+   {
+    "schluessel": "511",
+    "text": "Richard Nixon Sieger der Präsidentschaftswahlen in den USA"
+   }
+  ],
+  "1969": [
+   {
+    "schluessel": "241",
+    "text": "Ganz Spanien nach Studentenunruhen im Ausnahmezustand"
+   },
+   {
+    "schluessel": "173",
+    "text": "Golda Meir israelische Ministerpräsidentin"
+   },
+   {
+    "schluessel": "283",
+    "text": "Dwight D. Eisenhower gestorben"
+   },
+   {
+    "schluessel": "226",
+    "text": "Judy Garland gestorben"
+   },
+   {
+    "schluessel": "87",
+    "text": "Beginn des 'Fußballkrieges' zwischen El Salvador und Honduras"
+   },
+   {
+    "schluessel": "217",
+    "text": "Neil A. Amstrong und Edwin Aldrin erste Menschen auf dem Mond"
+   },
+   {
+    "schluessel": "58",
+    "text": "Dritter und letzter Tag des Rock-Festivals in Bethel/Woodstock"
+   },
+   {
+    "schluessel": "98",
+    "text": "Sharon Tate auf einer Party in Los Angeles ermordet"
+   },
+   {
+    "schluessel": "39",
+    "text": "Ho Chi Minh gestorben"
+   },
+   {
+    "schluessel": "2310",
+    "text": "Erste US-Truppen verlassen Vietnam"
+   },
+   {
+    "schluessel": "2411",
+    "text": "Ratifizierung des Atomsperrvertrags durch USA und UdSSR"
+   },
+   {
+    "schluessel": "612",
+    "text": "Meredith Hunter bei einem Rolling Stones Konzert in Altamont ermordet"
+   },
+   {
+    "schluessel": "1812",
+    "text": "Todesstrafe in Großbritanien abgeschafft"
+   }
+  ],
+  "1970": [
+   {
+    "schluessel": "182",
+    "text": "Verkündung der Nixon-Doktrin"
+   },
+   {
+    "schluessel": "263",
+    "text": "Beginn der Vier-Mächte-Verhandlungen über die Lage Berlins"
+   },
+   {
+    "schluessel": "164",
+    "text": "Beginn der SALT-Verhandlungen in Genf"
+   },
+   {
+    "schluessel": "128",
+    "text": "Unterzeichnung des Moskauer Vertrages zwischen der BRD und der UdSSR"
+   },
+   {
+    "schluessel": "712",
+    "text": "Unterzeichnung des Warschauer Vertrages zwischen der BRD und Polen"
+   }
+  ],
+  "1971": [
+   {
+    "schluessel": "112",
+    "text": "Vertrag über das Verbot von Kernwaffen auf dem Meeresboden"
+   },
+   {
+    "schluessel": "104",
+    "text": "Beginn einer Reise amerikanischer Tischtennis-Spieler durch China"
+   },
+   {
+    "schluessel": "35",
+    "text": "Erich Honecker wird zum Ersten Sekretär der SED gewählt"
+   },
+   {
+    "schluessel": "97",
+    "text": "Geheimbesuch Henry A.Kissingers in Peking"
+   },
+   {
+    "schluessel": "39",
+    "text": "Unterzeichnung des Vier-Mächte-Abkommens"
+   },
+   {
+    "schluessel": "2510",
+    "text": "VR China wird Mitglied der UNO"
+   },
+   {
+    "schluessel": "1712",
+    "text": "Unterzeichnung des Transitabkommens zwischen der BRD und der DDR"
+   }
+  ],
+  "1972": [
+   {
+    "schluessel": "212",
+    "text": "Besuch Nixons in China"
+   },
+   {
+    "schluessel": "225",
+    "text": "Besuch Nixons in der Sowjetunion"
+   },
+   {
+    "schluessel": "265",
+    "text": "Unterzeichnung des SALT-I-Vertrages in Moskau"
+   },
+   {
+    "schluessel": "36",
+    "text": "Ostvertäge und Vier-Mächte-Abkommen über Berlin treten in Kraft"
+   },
+   {
+    "schluessel": "610",
+    "text": "Amnestie in der DDR bringt etwa 2000 Häftlingen die Freiheit"
+   },
+   {
+    "schluessel": "2211",
+    "text": "Beginn der KSZE-Vorgespräche in Helsinki"
+   },
+   {
+    "schluessel": "2112",
+    "text": "Unterzeichnung des Grundlagenvertrages"
+   }
+  ],
+  "1973": [
+   {
+    "schluessel": "271",
+    "text": "Waffenstillstand in Vietnam"
+   },
+   {
+    "schluessel": "185",
+    "text": "Besuch Breschnews in der Bundesrepublik Deutschland"
+   },
+   {
+    "schluessel": "186",
+    "text": "Besuch Breschnews in den USA"
+   },
+   {
+    "schluessel": "226",
+    "text": "Abkommen zwischen USA und UdSSR zur Verhinderung eines Atomkrieges"
+   },
+   {
+    "schluessel": "189",
+    "text": "Aufnahme der Bundesrepublik und der DDR in die UNO"
+   },
+   {
+    "schluessel": "259",
+    "text": "Beginn der SALT-II-Verhandlungen in Genf"
+   },
+   {
+    "schluessel": "3110",
+    "text": "Beginn der MBFR-Verhandlungen in Wien"
+   }
+  ],
+  "1974": [
+   {
+    "schluessel": "24",
+    "text": "Pompidous gestorben"
+   },
+   {
+    "schluessel": "254",
+    "text": "Marcello Caetano durch die Armee in Portugal gestürzt"
+   },
+   {
+    "schluessel": "165",
+    "text": "Der Bundestag wählt Helmut Schmidt zum Bundeskanzler"
+   },
+   {
+    "schluessel": "157",
+    "text": "Staatsstreich der Nationalgarde in Zypern"
+   },
+   {
+    "schluessel": "207",
+    "text": "Landung türkischer Truppen auf Zypern"
+   },
+   {
+    "schluessel": "88",
+    "text": "Rücktritt Nixons als Folge der Watergate-Affäre"
+   },
+   {
+    "schluessel": "98",
+    "text": "Gerald R. Ford neuer US-Präsident"
+   },
+   {
+    "schluessel": "148",
+    "text": "Austritt Griechenlands aus der NATO"
+   },
+   {
+    "schluessel": "1212",
+    "text": "UNO verabschiedet Charta der wirtschaftlichen Rechte und Pflichten"
+   }
+  ],
+  "1975": [
+   {
+    "schluessel": "111",
+    "text": "Handelsabkommen USA/UdSSR von 1972 durch die UdSSR gekündigt"
+   },
+   {
+    "schluessel": "151",
+    "text": "Übergangsregelung für die Unabhängigkeit Angolas"
+   },
+   {
+    "schluessel": "13",
+    "text": "Ausbruch von Machtkämpfen nach der Unabhängigkeit Angolas"
+   },
+   {
+    "schluessel": "174",
+    "text": "Rote Khmer siegen über die Regierung Lon Nol in Kambodscha"
+   },
+   {
+    "schluessel": "294",
+    "text": "Evakuierung amerikanischer Staatsbürger aus Süd-Vietnam"
+   },
+   {
+    "schluessel": "304",
+    "text": "Kapitulation Süd-Vietnams"
+   },
+   {
+    "schluessel": "18",
+    "text": "Unterzeichnung der KSZE-Akte von Helsinki"
+   },
+   {
+    "schluessel": "112",
+    "text": "Besuch Präsident Fords in China"
+   }
+  ],
+  "1976": [
+   {
+    "schluessel": "77",
+    "text": "Erweiterung der Interviewmöglichkeiten für Journalisten in der UdSSR"
+   },
+   {
+    "schluessel": "99",
+    "text": "Mao Zedong gestorben"
+   },
+   {
+    "schluessel": "109",
+    "text": "Hua Guofeng Nachfolger von Mao"
+   },
+   {
+    "schluessel": "211",
+    "text": "Jimmy Carter gewinnt Präsidentschaftswahlen in den USA"
+   },
+   {
+    "schluessel": "2212",
+    "text": "Ausweisung des Journalisten Lothar Loewe aus der DDR"
+   }
+  ],
+  "1977": [
+   {
+    "schluessel": "201",
+    "text": "Amtseinführung Carters"
+   },
+   {
+    "schluessel": "410",
+    "text": "Eröffung des KSZE-Folgetreffens in Belgrad"
+   }
+  ],
+  "1978": [
+   {
+    "schluessel": "101",
+    "text": "Schließung des Büros des 'Spiegels' in Ost-Berlin durch die DDR"
+   },
+   {
+    "schluessel": "25",
+    "text": "Inkraftreten eines Handelsabkommens zwischen der EG und China"
+   }
+  ],
+  "1979": [
+   {
+    "schluessel": "11",
+    "text": "Aufnahme diplomatischer Beziehungen zwischen den USA und China"
+   },
+   {
+    "schluessel": "263",
+    "text": "Ägyptisch-israelischer Friedensvertrag in Camp David"
+   },
+   {
+    "schluessel": "145",
+    "text": "Ausweisung des Journalisten Peter van Loyen aus der DDR"
+   },
+   {
+    "schluessel": "186",
+    "text": "SALT-II-Abkommen in Wien unterzeichnet"
+   },
+   {
+    "schluessel": "39",
+    "text": "Beginn des sechsten Gipfeltreffen der Blockfreien in Havanna"
+   },
+   {
+    "schluessel": "1212",
+    "text": "Nachrüstungsbeschluß der NATO"
+   },
+   {
+    "schluessel": "2712",
+    "text": "Einmarsch sowjetischer Truppen in Afghanistan"
+   }
+  ]
+ }
+}
