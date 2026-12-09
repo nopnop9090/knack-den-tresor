@@ -34,11 +34,12 @@ Variablen des Originals (a5-Offset), siehe [`docs/original/re/README.md`](../ori
 5. **Bieterwahl:** Klick auf das Pfeilfeld (x 470–508, y 115–135) oder Taste ↑ wählt reihum den nächsten
    Spieler aus der Bieterliste (`V_7f6c`). `0x58c4–0x59a2`
 6. **Gebot:** Klick auf den Namen (x 470–590, y 140–160) oder Return, wenn ein Spieler gewählt ist. `0x59ec–0x5a86`
-   - **Erhöhung bei genau einem möglichen Bieter:** `TRUNC(5000·(Jahr−1959)·(RND+0,05))`
-     (+ `Preis·TRUNC(V_7d9c)`, Faktor normalerweise 0). `0x5a9c–0x5b38`
-   - **Erhöhung bei mehreren Bietern:** `TRUNC(5000·(Jahr−1959)·(RND+0,1))` + `1000·RANDOM(11)` − `1000·RANDOM(10)`. `0x5b3a–0x5bb6`
+   - **Erhöhung bei genau einem möglichen Bieter:** `TRUNC(10000·(Jahr−1959)·(RND+0,1))`
+     + `Preis·TRUNC(ABS(V_7d9c))`. `V_7d9c` ist die aufsummierte Inflation (siehe `boerse.md`); sobald sie
+     betragsmäßig 1 erreicht, verdoppelt ein Gebot eines einzelnen Bieters den Preis mindestens. `0x5a9c–0x5b38`
+   - **Erhöhung bei mehreren Bietern:** `TRUNC(10000·(Jahr−1959)·(RND+0,2))` + `1000·RANDOM(11)` − `1000·RANDOM(10)`. `0x5b3a–0x5bb6`
    - Höchstpreis 100.000.000 DM. Danach startet der Countdown neu (`V_7b10 = 0`).
-   - Beobachtet 1960 mit einem Bieter: +1.969 DM (erwarteter Bereich 250–5.250).
+   - Beobachtet 1960 mit einem Bieter: +1.969 DM (erwarteter Bereich 1.000–11.000).
 7. **Langmaack bietet nie aktiv mit.** Er gewinnt nur, wenn kein Spieler bietet („Langmaack ersteigert einen …“). `0x5f3a`
 8. **Zuschlag an einen Spieler** (`0x5cc4–0x5f06`):
    - Mit Wahrscheinlichkeit 1/20 (`RANDOM(20)=0`): **„Das Bild wird als Fälschung entlarvt!“**, kein Kauf.
@@ -55,4 +56,4 @@ Variablen des Originals (a5-Offset), siehe [`docs/original/re/README.md`](../ori
 
 - Regeln 1:1 übernehmen, RANDOM(n) = gleichverteilte Ganzzahl 0…n−1, RND = gleichverteilt [0,1).
 - Countdown in Echtzeit wie im Original (ca. 4,8 s), aber mit gut sichtbarer Bieterauswahl; Tastatur ↑/Return beibehalten.
-- Offene Punkte: Bedeutung von `V_7d9c`; genaue Bedingung „Bild bei allen Spielern“; Auswirkungen des Rufs.
+- Offene Punkte: genaue Bedingung „Bild bei allen Spielern“; Auswirkungen des Rufs.

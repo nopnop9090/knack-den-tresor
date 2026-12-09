@@ -8,8 +8,11 @@
   `a3` = Stapel für FOR-Grenzen, `fp` = Laufzeitdaten.
 - Datensegment: GFA-`DATA`-Zeilen als nullterminierte Texte (siehe `extracted/tresor19_data.tsv`), danach der
   String-Pool ab 0x393a8 (Texte ohne Trenner, Länge steht im Code: `lea STR,a2; moveq #len,d0; jsr a4@(-20380)`).
-- Fließkomma: GFA-48-Bit-Format, Mantisse in d0 (32 Bit) + d1 (16 Bit), Exponent mit Vorzeichen in d2, Bias 1023
-  (Wert = Mantisse/2^48 · 2^(Exp−1023), z. B. d0=0x9C400000, d2=1039 → 40000).
+- Fließkomma: GFA-48-Bit-Format, Mantisse in d0 (32 Bit) + d1 (16 Bit) mit gesetztem Oberbit, Exponent in d2
+  (Bias 1023, negatives Vorzeichen = negierter Exponent). Wert = (Mantisse/2^31) · 2^(Exp−1023),
+  z. B. 0x80000000/1023 = 1,0; 0x9C400000/1036 = 10000; 0xCCCCCCCC/1019 = 0,1.
+  Korrektur 2026-12-09: eine erste Fassung rechnete mit Mantisse/2^32 und lag um Faktor 2 daneben; aufgefallen am
+  Abgleich der Aktienkurse mit dem Monatsbericht (siehe `docs/spec/boerse.md`).
 - Zufall: `RANDOM(n)` = `(rnd16 · n) >> 16` (Bibliothek 0x26118).
 
 ## Werkzeuge
