@@ -177,6 +177,8 @@ export interface Spiel {
   plantagenpreis: number;
   /** Merker „Transport der Bilder übernommen“ (`V_7a6e`, jahreswechsel.md) */
   transportUebernommen: boolean;
+  /** Sieger (Spielerindex), sobald feststeht */
+  sieger?: number;
   /** Spiel beendet */
   beendet: boolean;
 }

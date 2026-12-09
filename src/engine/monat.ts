@@ -84,7 +84,14 @@ export function kurseUndInflation(spiel: Spiel, rng: Rng, out: Protokoll): void 
   }
   spiel.kursverlauf[monat] = spiel.kurse.slice(1).map((k) => trunc(k));
 
-  // Aussetzungen prüfen (0x13f46)
+  boerse.push(...aussetzungenPruefenListe(spiel, rng));
+  if (boerse.length > 0) fernschreiber(out, ['+++ Börsenmeldung +++', ...boerse].join('\n'));
+  monatsende(spiel, infl, out);
+}
+
+/** Aussetzungen prüfen (0x13f46), liefert die Meldungszeilen. */
+function aussetzungenPruefenListe(spiel: Spiel, rng: Rng): string[] {
+  const boerse: string[] = [];
   for (let i = 1; i < 5; i++) {
     if (spiel.aussetzung[i - 1] !== 0) continue;
     const kurs = spiel.kurse[i]!;
@@ -96,8 +103,16 @@ export function kurseUndInflation(spiel: Spiel, rng: Rng, out: Protokoll): void 
       boerse.push(`Der Ankauf der Aktie ${AKTIEN[i]} wird ausgesetzt!`);
     }
   }
-  if (boerse.length > 0) fernschreiber(out, ['+++ Börsenmeldung +++', ...boerse].join('\n'));
+  return boerse;
+}
 
+/** Aussetzungsprüfung mit Börsenmeldung (auch nach Kursereignissen, ereignisse.md). */
+export function aussetzungenPruefen(spiel: Spiel, rng: Rng, out: Protokoll): void {
+  const boerse = aussetzungenPruefenListe(spiel, rng);
+  if (boerse.length > 0) fernschreiber(out, ['+++ Börsenmeldung +++', ...boerse].join('\n'));
+}
+
+function monatsende(spiel: Spiel, infl: number, out: Protokoll): void {
   spiel.inflationSumme += infl;
   const s = spiel.inflationSumme;
   spiel.teuerung = s > 3.5 ? 3 : s > 2.5 ? 2 : 1;

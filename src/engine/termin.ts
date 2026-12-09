@@ -81,3 +81,21 @@ export function terminPlatzt(spiel: Spiel, rng: Rng, out: Protokoll): boolean {
   for (const sp of spiel.spieler) sp.terminZusage[0] = 0;
   return true;
 }
+
+/** Noch offener Bedarf des Geschäfts an Position i (Bedarf minus alle Zusagen). */
+export function terminRestbedarf(spiel: Spiel, i: number): number {
+  const t = spiel.termingeschaefte[i]!;
+  return t.bedarf - spiel.spieler.reduce((s, sp) => s + (sp.terminZusage[i] ?? 0), 0);
+}
+
+/**
+ * Lieferzusage im Angebotsdialog (termingeschaefte.md, Dialog 0x14c30). Gibt die neue Restmenge zurück;
+ * eine Menge über dem Restbedarf wird abgelehnt („Es werden noch … t benötigt.“).
+ * Standard: das zuletzt angehängte Geschäft. [TODO-RE: Telegrammgebühren 0x1530e]
+ */
+export function terminZusagen(spiel: Spiel, p: number, menge: number, i = spiel.termingeschaefte.length - 1): { ok: boolean; rest: number } {
+  const rest = terminRestbedarf(spiel, i);
+  if (!Number.isInteger(menge) || menge <= 0 || menge > rest) return { ok: false, rest };
+  spiel.spieler[p]!.terminZusage[i]! += menge;
+  return { ok: true, rest: rest - menge };
+}

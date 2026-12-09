@@ -1,0 +1,181 @@
+// Spec: docs/spec/ereignisse.md, docs/spec/auktion.md, docs/spec/termingeschaefte.md, docs/spec/tresor.md (Jahreswechsel)
+import { describe, expect, it } from 'vitest';
+import { Rng } from '../../src/engine/rng';
+import { neuesSpiel } from '../../src/engine/spielstart';
+import { STAT, plantageZuruecksetzen, zufallsereignis } from '../../src/engine/ereignisse';
+import { LANGMAACK, auktionStarten, bieten, zuschlag } from '../../src/engine/auktion';
+import { terminRestbedarf, terminZusagen } from '../../src/engine/termin';
+import { jahresuebersicht } from '../../src/engine/jahreswechsel';
+import { KEIN_ORT, TANKER, FRACHTER } from '../../src/engine/zustand';
+import type { Meldung } from '../../src/engine/meldung';
+
+/** Erst die vorgegebenen Werte, danach normaler Zufall (für Folgeziehungen wie Listen-Aufrücken). */
+class Skript extends Rng {
+  constructor(private werte: number[]) {
+    super(99);
+  }
+  override rnd(): number {
+    return this.werte.length ? this.werte.shift()! : super.rnd();
+  }
+  override random(n: number): number {
+    if (!this.werte.length) return super.random(n);
+    const w = this.werte.shift()!;
+    if (w >= n) throw new Error(`${w} passt nicht zu RANDOM(${n})`);
+    return w;
+  }
+}
+
+function spiel(n = 2) {
+  return neuesSpiel({ namen: ['A', 'B', 'C', 'D'].slice(0, n) }, new Rng(3));
+}
+
+describe('Zufallsereignisse (ereignisse.md)', () => {
+  it('Geld entwendet: e=2, 10 % des Bargelds', () => {
+    const s = spiel();
+    s.spieler[1]!.bargeld = 50000;
+    const out: Meldung[] = [];
+    // e−1=1, p=1, RANDOM(10)=0
+    zufallsereignis(s, new Skript([1, 1, 0]), out);
+    expect(s.spieler[1]!.bargeld).toBe(45000);
+    expect(s.ereignisStatistik[STAT.geldEntwendet]).toBe(1);
+    expect(out[0]!.text).toContain('5.000');
+  });
+
+  it('Lotteriegewinn: 20000 + 1000·a − 1000·b + 10000·(J−1960)', () => {
+    const s = spiel();
+    const vorher = s.spieler[0]!.bargeld;
+    zufallsereignis(s, new Skript([5, 0, 0, 3, 1]), []);
+    expect(s.spieler[0]!.bargeld - vorher).toBe(22000);
+  });
+
+  it('Reise verzögert nur zwischen Plantagenstädten (Start und Ziel > 6)', () => {
+    const s = spiel();
+    const sp = s.spieler[0]!;
+    Object.assign(sp, { stadt: 7, ziel: 9, restTage: 5, verzoegert: 0 });
+    zufallsereignis(s, new Skript([8, 0, 0, 2, 4]), []);
+    expect(sp.restTage).toBe(5 + 15 + 2 - 4);
+    expect(sp.verzoegert).toBe(1);
+    sp.ziel = 3;
+    sp.verzoegert = 0;
+    zufallsereignis(s, new Skript([8, 0, 0]), []);
+    expect(sp.verzoegert).toBe(0);
+  });
+
+  it('Stürme ohne Wartungsvertrag halbieren den Schiffszustand, mit Vertrag kosten sie 55·T bzw. 110·T', () => {
+    const s = spiel();
+    const pl = s.plantagen[2]!;
+    pl.besitzer = 0;
+    pl.schiffe[TANKER]!.kapazitaet = 0;
+    pl.schiffe[FRACHTER]!.zustand = 81;
+    pl.wartungsvertrag = false;
+    // e=18, p=0, RANDOM(6−2)=0, k=2, RANDOM(5)≠0, RANDOM(3)=0
+    zufallsereignis(s, new Skript([17, 0, 0, 2, 1, 0]), []);
+    expect(pl.schiffe[FRACHTER]!.zustand).toBe(40);
+    pl.wartungsvertrag = true;
+    s.tagessatz = 100;
+    const vorher = s.spieler[0]!.bargeld;
+    zufallsereignis(s, new Skript([17, 0, 0, 2, 1, 0]), []);
+    expect(vorher - s.spieler[0]!.bargeld).toBeCloseTo(5500, 6);
+  });
+
+  it('Große Naturkatastrophe: Plantage herrenlos, Felder wie Landreform', () => {
+    const s = spiel();
+    const pl = s.plantagen[0]!;
+    pl.besitzer = 1;
+    const A = s.parameter.anbauzeit;
+    pl.felder[0]!.ware = 2;
+    pl.felder[0]!.zaehler = A; // reif → −1
+    pl.felder[4]!.ware = 10;
+    pl.felder[4]!.zaehler = 7;
+    zufallsereignis(s, new Skript([2, 1, 0, 0, 0]), []);
+    expect(pl.besitzer).toBe(-1);
+    expect(pl.felder[0]).toEqual({ ware: -1, zaehler: -1 });
+    expect(pl.felder[4]).toEqual({ ware: -1, zaehler: 0 });
+    expect(s.ereignisStatistik[STAT.naturkatastrophe]).toBe(1);
+  });
+
+  it('Zurücksetzen: Feld mitten im Anbau bekommt −((A−z)·B DIV A)', () => {
+    const s = spiel();
+    const { anbauzeit: A, brachzeit: B } = s.parameter;
+    const f = s.plantagen[3]!.felder[1]!;
+    Object.assign(f, { ware: 1, zaehler: 1 });
+    plantageZuruecksetzen(s, 3, false);
+    expect(f.zaehler).toBe(-Math.floor(((A - 1) * B) / A));
+  });
+
+  it('Rebellion (e=19) wird nur gegen den eigenen Besitz gemeldet', () => {
+    const s = spiel(2);
+    s.plantagen[4]!.besitzer = 0;
+    expect(zufallsereignis(s, new Skript([18, 0, 0, 4]), [])).toEqual({ rebellion: { k: 4, anstifter: -1 } });
+    expect(zufallsereignis(s, new Skript([18, 1, 0, 4]), [])).toEqual({});
+  });
+});
+
+describe('Auktion (auktion.md)', () => {
+  function auktionsspiel() {
+    const s = spiel();
+    const a = s.auktionen[0]!;
+    s.datum = { ...a.datum };
+    s.spieler.forEach((p) => Object.assign(p, { stadt: a.stadt, restTage: 0, bargeld: 10_000_000 }));
+    return s;
+  }
+
+  it('ohne Gebot bekommt Langmaack das Bild, die Liste rückt auf', () => {
+    const s = auktionsspiel();
+    const zweite = s.auktionen[1];
+    const stand = auktionStarten(s);
+    expect(stand.hoechstbieter).toBe(LANGMAACK);
+    expect(zuschlag(s, stand, new Rng(1))).toEqual({ art: 'langmaack' });
+    expect(s.auktionen[0]).toEqual(zweite);
+  });
+
+  it('Zuschlag: RANDOM(20)≠0, Platz bild+40·RANDOM(2); Platz belegt → Fälschung entlarvt', () => {
+    const s = auktionsspiel();
+    const stand = auktionStarten(s);
+    bieten(s, stand, 1, new Rng(2));
+    const preis = stand.preis;
+    const sp = s.spieler[1]!;
+    sp.bilder[stand.bild]!.stadt = KEIN_ORT;
+    const z = zuschlag(s, stand, new Skript([5, 0]));
+    expect(z).toMatchObject({ art: 'gekauft', spieler: 1, platz: stand.bild, preis });
+    expect(sp.bargeld).toBe(10_000_000 - preis);
+    expect(s.grundpreis[stand.bild]).toBe(preis);
+
+    const s2 = auktionsspiel();
+    const st2 = auktionStarten(s2);
+    bieten(s2, st2, 0, new Rng(2));
+    s2.spieler[0]!.bilder[st2.bild + 40]!.stadt = 1;
+    expect(zuschlag(s2, st2, new Skript([5, 1]))).toEqual({ art: 'faelschung-entlarvt', spieler: 0 });
+  });
+});
+
+describe('Termingeschäfte: Zusagen (termingeschaefte.md)', () => {
+  it('Zusagen bis zum Bedarf, darüber abgelehnt', () => {
+    const s = spiel();
+    const i = s.termingeschaefte.length - 1;
+    s.termingeschaefte[i]!.bedarf = 1000;
+    expect(terminZusagen(s, 0, 600)).toEqual({ ok: true, rest: 400 });
+    expect(terminZusagen(s, 1, 500)).toEqual({ ok: false, rest: 400 });
+    expect(terminZusagen(s, 1, 400)).toEqual({ ok: true, rest: 0 });
+    expect(terminRestbedarf(s, i)).toBe(0);
+  });
+});
+
+describe('Jahreswechsel (tresor.md)', () => {
+  it('Ablauf ohne Epoche: Übersicht, Lotterie, Tresorfrage, Geschichtsfrage; Nein schaltet aus', () => {
+    const s = spiel(1);
+    const g = jahresuebersicht(s, new Rng(5));
+    const typen: string[] = [];
+    let r = g.next();
+    while (!r.done) {
+      const st = r.value;
+      typen.push(st.typ === 'frage' ? `frage:${st.frage}` : st.typ);
+      r = g.next(st.typ === 'frage' && st.frage === 'tresor' ? -1 : st.typ === 'frage' ? false : undefined);
+    }
+    expect(typen[0]).toBe('meldung');
+    expect(typen).toContain('lotterie');
+    expect(typen.filter((t) => t === 'frage:tresor')).toHaveLength(1);
+    expect(typen.at(-1)).toBe('frage:geschichte');
+    expect(s.geschichteAn).toBe(false);
+  });
+});

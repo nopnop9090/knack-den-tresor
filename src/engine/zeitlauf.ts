@@ -10,6 +10,7 @@ import { ANZAHL_HAUPTSTAEDTE, STAEDTE } from './data';
 import { auktionslisteAufruecken } from './auktion';
 import { ereignisFaellig, zufallsereignis } from './ereignisse';
 import { detektive } from './galerie';
+import { jahresuebersicht } from './jahreswechsel';
 import { ENDJAHR, tageImMonat } from './kalender';
 import type { Meldung, Protokoll } from './meldung';
 import { fernschreiber, hinweis } from './meldung';
@@ -27,8 +28,10 @@ export type Schritt =
   | { typ: 'meldung'; meldung: Meldung }
   /** Neues Termingeschäft (Index 4) wurde angekündigt; Zusagen mit terminZusagen() */
   | { typ: 'terminangebot' }
-  /** Jahresübersicht ist fällig (jahreswechsel.ts) */
-  | { typ: 'jahresuebersicht' }
+  | { typ: 'frage'; frage: 'angebot'; spieler: number; bild: number; preis: number; text: string }
+  | { typ: 'frage'; frage: 'tresor'; spieler: number; epoche: number; versuche: number; text: string }
+  | { typ: 'frage'; frage: 'geschichte'; text: string }
+  | { typ: 'lotterie'; gewinner: number; bild: number; stadt: number; text: string }
   | { typ: 'rebellion'; k: number; anstifter: number }
   | { typ: 'spielende' }
   | { typ: 'ankunft'; spieler: number; lohn?: number; ernte?: Ernte[]; plantagenpreis?: number };
@@ -85,8 +88,7 @@ function* einTag(spiel: Spiel, rng: Rng, out: Protokoll): Generator<Schritt> {
         yield { typ: 'spielende' };
         return;
       }
-      spiel.geschichteIndex = 0;
-      yield { typ: 'jahresuebersicht' };
+      yield* jahresuebersicht(spiel, rng);
       if (spiel.beendet) return;
     }
     waehrungsreformPruefen(spiel, rng, out);
@@ -170,7 +172,17 @@ export function* zeitlauf(spiel: Spiel, rng: Rng): Generator<Schritt, void, unkn
   yield ankunft;
 }
 
-/** Zeitlauf ohne Oberfläche bis zum Ende (für Tests und Simulation). Nimmt keine Zusagen und keine Entscheidungen an. */
-export function zeitlaufDurchlaufen(spiel: Spiel, rng: Rng): Schritt[] {
-  return [...zeitlauf(spiel, rng)];
+/** Antwortgeber für Fragen im Zeitlauf (Standard: alles ablehnen, Tresorziffer 0). */
+export type Antworten = (s: Schritt) => unknown;
+
+/** Zeitlauf ohne Oberfläche bis zum Ende (für Tests und Simulation). */
+export function zeitlaufDurchlaufen(spiel: Spiel, rng: Rng, antworten: Antworten = (s) => (s.typ === 'frage' && s.frage === 'tresor' ? 0 : false)): Schritt[] {
+  const g = zeitlauf(spiel, rng);
+  const schritte: Schritt[] = [];
+  let r = g.next();
+  while (!r.done) {
+    schritte.push(r.value);
+    r = g.next(antworten(r.value));
+  }
+  return schritte;
 }
