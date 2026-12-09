@@ -30,3 +30,7 @@ npm run build    # statische Seite in dist/
   wird im Code erzeugt (`src/ui/bilder.ts`).
 - Spielstände liegen im Browser (localStorage) und lassen sich als Datei exportieren. Original-Spielstände
   (`*.TRE`) können geladen werden.
+
+## Auf Tablet und Smartphone
+
+Das Spiel passt sich an schmale Bildschirme an (Karte mit Zoom per Finger, Städteliste beim Reisen). Im Browser über „Zum Startbildschirm hinzufügen“ lässt es sich als Web-App installieren und danach auch offline spielen.

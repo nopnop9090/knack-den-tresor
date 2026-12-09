@@ -99,7 +99,7 @@ export function plantage(app: App): HTMLElement {
   const zurueck = () => app.zeige(deckblatt);
   let inhalt: HTMLElement;
   if (pl.besitzer === p) {
-    inhalt = h('div', { class: 'spalten', style: { gridTemplateColumns: '2fr 1fr' } },
+    inhalt = h('div', { class: 'spalten sp-21' },
       h('section', { class: 'papier' }, h('p', { class: 'blass' }, 'Feld anklicken: freie Felder bestellen, bestellte Felder per Landreform räumen.'),
         lageplan(app, k, async (i) => { await feldAktion(app, k, i); app.zeichnen(); })),
       h('section', { class: 'papier' }, h('h3', null, 'Information'), h('table', null, h('tbody', null, pl.felder.map((_, i) => {
@@ -107,8 +107,8 @@ export function plantage(app: App): HTMLElement {
         return h('tr', null, h('td', null, `${i + 1}`), h('td', null, `${FELDER[i]!.ha} ha`), h('td', null, z.text));
       }))),
       h('p', { class: 'blass' }, `Anbauzeit ${sp0.parameter.anbauzeit} Tage, Brachzeit ${sp0.parameter.brachzeit} Tage.`),
-      h('details', null, h('summary', null, 'An- und Abbaupreise je ha'), h('table', null, h('tbody', null, WAREN.map((w, j) =>
-        h('tr', null, h('td', null, w), h('td', { class: 'z' }, geld(anbaupreisJeHa(sp0, j))), h('td', { class: 'z blass' }, `${arbeiterJeHa(j)} Arbeiter/ha`))))))));
+      h('details', null, h('summary', null, 'An- und Abbaupreise je ha'), h('div', { class: 'scroll' }, h('table', null, h('tbody', null, WAREN.map((w, j) =>
+        h('tr', null, h('td', null, w), h('td', { class: 'z' }, geld(anbaupreisJeHa(sp0, j))), h('td', { class: 'z blass' }, `${arbeiterJeHa(j)} Arbeiter/ha`)))))))));
   } else if (pl.besitzer === -1) {
     inhalt = h('section', { class: 'papier' }, h('h2', null, `Die Plantage in ${stadt} steht zum Verkauf`),
       h('p', null, `Der Preis beträgt: ${geld(sp0.plantagenpreis)}`),

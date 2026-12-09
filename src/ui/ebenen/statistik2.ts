@@ -9,6 +9,7 @@ import { ANZAHL_HAUPTSTAEDTE, ERTRAGSINDEX, EXPORTANTEIL_LAND, EXPORTINDEX, LAEN
 import { h, s } from '../dom';
 import { KARTE_B, KARTE_H, KARTE_N, KARTE_S } from '../weltkarte_pfad';
 import { punkt, weltkarte } from './reisen';
+import { zoombar } from '../zoom';
 
 /** Ungefähre Lage (Länge, Breite) der 9 Länder; eigene Geodaten statt der Bildschirmpunkte des Originals. */
 const LAND_LAGE: [number, number][] = [
@@ -71,7 +72,7 @@ export function statistik2(): HTMLElement {
     const orte = a.orte();
     const extra = orte.map((o, i) => balken(o.x, o.y, werte[i]!));
     if (a.orte === laender) orte.forEach((o, i) => werte[i]! > 0 && extra.push(s('text', { class: 'st2-land', x: o.x, y: o.y + 4, 'text-anchor': 'middle' }, o.name)));
-    kartenplatz.replaceChildren(weltkarte({ extra }));
+    kartenplatz.replaceChildren(zoombar(weltkarte({ extra }), [500, 170]));
     kopf.textContent = `${a.titel}: ${WAREN[ware]}`;
     warenKnoepfe.forEach((b, w) => b.classList.toggle('haupt', w === ware));
     ansichtKnoepfe.forEach((b, i) => b.classList.toggle('haupt', i === ansicht));

@@ -19,7 +19,7 @@
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; background: radial-gradient(circle at 30% 20%, var(--tisch2), var(--tisch) 70%); }
 body { min-height: 100vh; }
-#app { max-width: 1180px; margin: 0 auto; padding: 18px; min-height: 100vh; display: flex; flex-direction: column; gap: 14px; }
+#app { max-width: 1180px; margin: 0 auto; padding: max(18px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) max(18px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left)); min-height: 100vh; display: flex; flex-direction: column; gap: 14px; }
 h1, h2, h3 { margin: 0 0 0.4em; font-weight: 650; letter-spacing: 0.01em; }
 h1 { font-size: 1.6rem; } h2 { font-size: 1.25rem; } h3 { font-size: 1.02rem; }
 button { font: inherit; cursor: pointer; border-radius: 8px; border: 1px solid #b8ab8e; background: linear-gradient(#fffdf7, #efe6d2);
@@ -40,9 +40,10 @@ td.z, th.z { text-align: right; }
 .gruen { color: var(--gruen); } .rot { color: var(--rot); }
 .zeile { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 .spalten { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
-.kopf { display: flex; align-items: center; gap: 18px; color: #e9e2d0; padding: 4px 4px 0; flex-wrap: wrap; }
+.kopf { display: flex; align-items: center; gap: 8px 18px; color: #e9e2d0; padding: 4px 4px 0; flex-wrap: wrap; }
 .kopf .titel { font-size: 1.35rem; font-weight: 700; color: var(--messing2); margin-right: auto; }
-.kopf .info { font-size: 0.95rem; }
+.kopf .infos { display: flex; gap: 4px 18px; flex-wrap: wrap; align-items: center; }
+.kopf .info { font-size: 0.95rem; white-space: nowrap; }
 .kopf .info b { color: #fff; }
 
 /* Deckblatt */
@@ -68,6 +69,11 @@ td.z, th.z { text-align: right; }
 
 /* Weltkarte */
 .karte { width: 100%; height: auto; display: block; background: #23405a; border-radius: var(--rund); }
+.karte.zoombar { aspect-ratio: 1000 / 389; touch-action: none; user-select: none; -webkit-user-select: none; }
+.karte .stadt circle.treffer { fill: transparent !important; stroke: none !important; }
+.zoomhuelle { position: relative; overflow: hidden; border-radius: var(--rund); }
+.zoomleiste { position: absolute; right: 8px; top: 8px; display: flex; flex-direction: column; gap: 6px; }
+.zoomleiste button { width: 40px; height: 40px; padding: 0; font-size: 1.2rem; opacity: 0.92; }
 .karte .land { fill: #d9cfb6; stroke: #a99d80; stroke-width: 0.6; pointer-events: none; }
 .karte .stadt circle { stroke: #1d232b; stroke-width: 1.5; cursor: pointer; }
 .karte .stadt.haupt circle { fill: var(--messing2); }
@@ -79,7 +85,7 @@ td.z, th.z { text-align: right; }
 .karte .stadt .eigen { fill: rgba(143, 227, 162, 0.25); stroke: #8fe3a2; stroke-width: 3; }
 .karte .stadt .haus { fill: #8fe3a2; stroke: #1d232b; stroke-width: 1.2; pointer-events: none; }
 .karte .route { stroke: #fff; stroke-width: 2; stroke-dasharray: 5 4; fill: none; opacity: 0.85; }
-.karte .stadt:not(.gesperrt):hover circle:not(.eigen) { r: 9; }
+.karte .stadt:not(.gesperrt):hover circle:not(.eigen):not(.treffer) { r: 9; }
 
 /* Dialoge */
 .schleier { position: fixed; inset: 0; background: rgba(10, 15, 22, 0.55); display: grid; place-items: center; z-index: 50; padding: 16px; animation: ein 0.12s ease-out; }
@@ -103,7 +109,8 @@ td.z, th.z { text-align: right; }
 .zahlenbox .tasten button { padding: 0.6em 0; font-size: 1.1rem; }
 
 /* Zeitlauf */
-.zeitlauf { display: grid; gap: 14px; }
+.zeitlauf { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+.zeitlauf > *, .spalten > *, .st2 > *, .deckblatt > * { min-width: 0; }
 .kalenderblatt { text-align: center; padding: 18px; }
 .kalenderblatt .tag { font-size: 3rem; font-weight: 750; line-height: 1; }
 .kalenderblatt .monat { font-size: 1.2rem; }
@@ -133,6 +140,7 @@ td.z, th.z { text-align: right; }
 .fuss a { color: #b9c5d1; }
 .fuss .badge { display: block; width: fit-content; margin: 8px auto 0; background: #f6f1e4; border-radius: 8px; padding: 2px 6px; line-height: 0; }
 .fuss .badge img { height: 36px; width: auto; }
+.fuss .badge.text { line-height: 1.4; padding: 6px 10px; color: var(--tinte); font-weight: 600; text-decoration: none; }
 .diagramm rect { fill: var(--messing); }
 .leiste { display: flex; gap: 8px; flex-wrap: wrap; }
 .marke { display: inline-block; padding: 0.05em 0.5em; border-radius: 99px; background: var(--papier2); font-size: 0.85em; }
@@ -148,4 +156,48 @@ td.z, th.z { text-align: right; }
 .karte .st2-land { font-size: 10px; fill: #1d232b; font-style: italic; pointer-events: none; }
 .st2-liste { margin: 0; padding: 0; list-style: none; }
 .st2-liste li { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px dotted #c9bd9f; padding: 2px 0; }
-@media (max-width: 800px) { .st2 { grid-template-columns: 1fr; } }
+@media (max-width: 800px) { .st2 { grid-template-columns: minmax(0, 1fr); } }
+
+/* Schmale Bildschirme (PLAN_MOBIL.md) */
+.tresore { grid-template-columns: repeat(5, 1fr); }
+.spalten.sp-21 { grid-template-columns: 2fr 1fr; } .spalten.sp-121 { grid-template-columns: 1.2fr 1fr; }
+.nur-mobil { display: none; }
+.plantagenkarten { gap: 8px; }
+.pkarte { border: 1px solid var(--linie); border-radius: 8px; padding: 8px 10px; background: #fffdf7; }
+.pkarte .zeile { justify-content: space-between; }
+.pfelder { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 6px; }
+.pfeld { font-size: 0.8rem; background: var(--papier2); border-radius: 5px; padding: 3px 5px; min-height: 2.4em; }
+.pfeld.belegt { background: #dcebd2; }
+.scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+@media (max-width: 700px) {
+  #app { padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left)); gap: 10px; }
+  .papier { padding: 12px; }
+  .kopf .titel { font-size: 1.2rem; }
+  .kopf .infos { order: 3; width: 100%; gap: 2px 12px; }
+  .kopf .info { font-size: 0.85rem; }
+  .kopf button { min-height: 40px; }
+  button { min-height: 40px; }
+  button.klein { min-height: 34px; }
+  th, td { padding: 0.25em 0.35em; }
+  .notiz { padding-left: 12px; padding-right: 12px; }
+  .notiz .liste div { font-size: 0.9rem; white-space: normal; }
+  .dialog { padding: 16px; min-width: 0; width: 100%; }
+  .telegramm { min-width: 0; width: 100%; }
+  .galerie { grid-template-columns: repeat(2, 1fr); }
+  .lageplan { grid-template-columns: repeat(2, 1fr); }
+  .spalten, .spalten.sp-21, .spalten.sp-121 { grid-template-columns: minmax(0, 1fr); }
+  .nur-mobil { display: grid; } .nur-desktop { display: none; }
+  .nm { display: none; }
+  .notiz .kv > * { grid-column: auto !important; }
+  .tresore { grid-template-columns: repeat(3, 1fr); }
+  .tresore .kachel { padding: 8px 4px; }
+  .karte.zoombar { aspect-ratio: auto; height: min(58vh, 460px); }
+}
+
+/* Städteliste Reisen (Enhanced Mode, DEV-015) */
+.staedteliste { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 6px; margin-top: 8px; }
+.staedteliste button { display: grid; grid-template-columns: 1fr auto; gap: 0 8px; text-align: left; padding: 8px 10px; min-height: 48px; }
+.staedteliste button small { color: var(--blass); grid-column: 1 / -1; }
+.staedteliste button .t { font-variant-numeric: tabular-nums; text-align: right; }
+.staedteliste button.hier { border-color: var(--rot); }
+.staedteliste button.eigen { border-color: #5fae73; box-shadow: inset 4px 0 0 #8fe3a2; }

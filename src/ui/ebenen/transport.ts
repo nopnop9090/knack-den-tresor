@@ -39,7 +39,7 @@ export function transport(app: App): HTMLElement {
     h('tbody', null, WAREN.map((w, i) => (pl.exportTeil[i]! > 0 ? h('tr', null, h('td', null, w), h('td', { class: 'z' }, tonnen(pl.exportTeil[i]!)),
       h('td', { class: 'z' }, h('button', { class: 'klein', onclick: async () => { await transportDialog(app, i, pl.exportTeil[i]!); app.zeichnen(); } }, 'Verschiffen'))) : null))));
   const termine = h('table', null, h('thead', null, h('tr', null, h('th', null, 'Termin'), h('th', null, 'Ware'), h('th', null, 'Lieferstadt'), h('th', { class: 'z' }, 'Zusage'), h('th', { class: 'z' }, 'dort auf Lager'))),
-    h('tbody', null, sp0.termingeschaefte.map((t, i) => h('tr', null, h('td', null, formatKurz(t.datum)), h('td', null, WAREN[t.ware]), h('td', null, STAEDTE[t.stadt]),
+    h('tbody', null, sp0.termingeschaefte.map((t, i) => h('tr', null, h('td', { style: { whiteSpace: 'nowrap' } }, formatKurz(t.datum)), h('td', null, WAREN[t.ware]), h('td', null, STAEDTE[t.stadt]),
       h('td', { class: 'z' }, sp.terminZusage[i] ? tonnen(sp.terminZusage[i]!) : '–'), h('td', { class: 'z' }, tonnen(sp.lager[t.stadt]![t.ware]!))))));
   return h('main', { class: 'zeitlauf' }, app.kopf(`Transport ${STAEDTE[sp.stadt]}`, () => app.zeige(deckblatt)),
     h('div', { class: 'spalten' },
@@ -49,7 +49,7 @@ export function transport(app: App): HTMLElement {
       }))), h('p', { class: 'blass' }, 'Erdöl fährt mit dem Tanker, alles andere mit dem Frachter. Die Menge wird auf die Schiffskapazität gekürzt.'),
         h('button', { onclick: () => app.zeige(zentrale) }, 'Zentrale (Werft)')),
       h('section', { class: 'papier' }, h('h3', null, 'Exportlager'), pl.exportTeil.some((x) => x > 0) ? exportlager : h('p', { class: 'blass' }, 'Kein Exportteil auf Lager.'))),
-    h('div', { class: 'spalten' }, h('section', { class: 'papier' }, h('h3', null, 'Transportpreise'), preise), h('section', { class: 'papier' }, h('h3', null, 'Termingeschäfte'), termine)));
+    h('div', { class: 'spalten' }, h('section', { class: 'papier' }, h('h3', null, 'Transportpreise'), preise), h('section', { class: 'papier' }, h('h3', null, 'Termingeschäfte'), h('div', { class: 'scroll' }, termine))));
 }
 
 export function zentrale(app: App): HTMLElement {

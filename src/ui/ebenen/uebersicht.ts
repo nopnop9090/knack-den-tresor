@@ -17,6 +17,14 @@ export function uebersicht(app: App): HTMLElement {
       ...pl.felder.map((f) => h('td', { style: { minWidth: '80px' } },
         f.ware >= 0 ? h('div', null, h('small', null, WAREN[f.ware]), f.ware < 10 ? h('div', { class: 'balken' }, h('div', { style: { width: `${Math.min(100, Math.max(0, (f.zaehler / A) * 100))}%` } })) : null)
           : f.zaehler < 0 && f.zaehler > -sp0.parameter.brachzeit ? h('small', { class: 'blass' }, `Brache noch ${sp0.parameter.brachzeit + f.zaehler} T.`) : h('small', { class: 'blass' }, '–')))))));
+  // schmale Bildschirme: je Plantage eine Karte mit 6 Feldkacheln statt der breiten Tabelle (PLAN_MOBIL.md)
+  const feldText = (f: { ware: number; zaehler: number }) =>
+    f.ware >= 0 ? WAREN[f.ware]! : f.zaehler < 0 && f.zaehler > -sp0.parameter.brachzeit ? `Brache ${sp0.parameter.brachzeit + f.zaehler} T.` : '–';
+  const plantagenKarten = h('div', { class: 'plantagenkarten nur-mobil' }, sp0.plantagen.map((pl, k) => h('div', { class: 'pkarte' },
+    h('div', { class: 'zeile' }, h('b', null, STAEDTE[k + 6]), h('span', { class: 'blass' }, pl.besitzer >= 0 ? sp0.spieler[pl.besitzer]!.name : 'frei')),
+    pl.besitzer >= 0 ? h('div', { class: 'pfelder' }, pl.felder.map((f, i) => h('div', { class: `pfeld ${f.ware >= 0 ? 'belegt' : ''}` }, h('small', null, `${i + 1}`), ' ', feldText(f),
+      f.ware >= 0 && f.ware < 10 ? h('div', { class: 'balken' }, h('div', { style: { width: `${Math.min(100, Math.max(0, (f.zaehler / A) * 100))}%` } })) : null))) : null)));
+  plantagen.classList.add('nur-desktop');
   const pkt = sp0.spieler.map((_, i) => punkte(sp0, i));
   const stand = h('table', null, h('thead', null, h('tr', null, h('th', null, 'Kategorie'), ...sp0.spieler.map((o) => h('th', { class: 'z' }, o.name)), h('th', { class: 'z' }, 'Optimum'))),
     h('tbody', null, PUNKTE_KATEGORIEN.map((kat, j) => h('tr', null, h('td', null, kat.name.replace('Orginal', 'Original')), ...pkt.map((x) => h('td', { class: 'z' }, String(x.kategorien[j]))), h('td', { class: 'z blass' }, String(kat.optimum)))),
@@ -29,13 +37,13 @@ export function uebersicht(app: App): HTMLElement {
   const preise = h('table', null, h('tbody', null, WAREN.map((w, i) => h('tr', null, h('td', null, w), h('td', { class: 'z' }, `${dm(sp0.weltpreis[i]!)} DM/t`)))));
   const ausgeschlossen = sp.ausgeschlossen.map((x, c) => (x ? STAEDTE[c] : null)).filter(Boolean);
   return h('main', { class: 'zeitlauf' }, app.kopf('Übersicht', () => app.zeige(deckblatt)),
-    h('section', { class: 'papier' }, h('h3', null, 'Plantagen'), plantagen, h('p', { class: 'blass' }, `Anbauzeit ${A} Tage, Brachzeit ${sp0.parameter.brachzeit} Tage. Der Balken zeigt den Fortschritt der Anbauzeit.`)),
+    h('section', { class: 'papier' }, h('h3', null, 'Plantagen'), plantagen, plantagenKarten, h('p', { class: 'blass' }, `Anbauzeit ${A} Tage, Brachzeit ${sp0.parameter.brachzeit} Tage. Der Balken zeigt den Fortschritt der Anbauzeit.`)),
     h('div', { class: 'spalten' },
-      h('section', { class: 'papier' }, h('h3', null, 'Spielstand'), stand),
+      h('section', { class: 'papier' }, h('h3', null, 'Spielstand'), h('div', { class: 'scroll' }, stand)),
       h('section', { class: 'papier' }, h('h3', null, 'Ereignishäufigkeit'), ereignisse)),
     statistik2(),
     h('div', { class: 'spalten' },
       h('section', { class: 'papier' }, h('h3', null, 'Termingeschäfte'), termine, h('h3', { style: { marginTop: '14px' } }, 'Ausgeschlossen in:'), h('p', null, ausgeschlossen.length ? ausgeschlossen.join(', ') : 'keiner Stadt')),
       h('section', { class: 'papier' }, h('h3', null, 'Weltmarktpreise'), preise)),
-    h('section', { class: 'papier' }, h('h3', null, `Lager von ${sp.name} in den Hauptstädten`), lager));
+    h('section', { class: 'papier' }, h('h3', null, `Lager von ${sp.name} in den Hauptstädten`), h('div', { class: 'scroll' }, lager)));
 }

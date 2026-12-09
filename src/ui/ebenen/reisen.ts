@@ -9,6 +9,7 @@ import { formatLang, plusTage, tagesnummer, type Datum } from '../../engine/kale
 import { geld } from '../format';
 import { KARTE_B, KARTE_H, KARTE_N, KARTE_S, LAND_PFAD } from '../weltkarte_pfad';
 import { deckblatt } from './deckblatt';
+import { zoombar } from '../zoom';
 import { zeitlaufStarten } from './zeitlauf';
 
 /** Geografische Lage (Länge, Breite) der 18 Städte, für die eigene Kartendarstellung. */
@@ -39,6 +40,8 @@ export function weltkarte(opt: { hier?: number; klick?: (c: number) => void; hov
     const [dx, dy, anker] = BESCHRIFTUNG[c] ?? [8, 4, 'start'];
     const g = s('g', { class: `stadt ${c < ANZAHL_HAUPTSTAEDTE ? 'haupt' : 'plantage'} ${erlaubt ? '' : 'gesperrt'} ${c === opt.hier ? 'hier' : ''}`, tabindex: erlaubt && opt.klick ? 0 : undefined, role: opt.klick ? 'button' : undefined, 'aria-label': name },
       // Enhanced Mode (DEV-012): eigene Plantagen mit Ring und Haus-Symbol
+      // unsichtbare Trefferfläche für Finger
+      s('circle', { class: 'treffer', cx: x, cy: y, r: 15 }),
       opt.eigene?.has(c) ? s('circle', { class: 'eigen', cx: x, cy: y, r: 12 }) : null,
       s('circle', { cx: x, cy: y, r: c < ANZAHL_HAUPTSTAEDTE ? 7 : 6 }),
       opt.eigene?.has(c) ? s('path', { class: 'haus', d: `M${x - 25},${y + 1} l5,-5 l5,5 v6 h-10 z` }) : null,
@@ -127,8 +130,23 @@ export function reisen(app: App): HTMLElement {
     await app.protokoll(out);
     await zeitlaufStarten(app);
   };
+  const erlaubt = (c: number) => c === sp.stadt || fahrzeit(sp.stadt, c) !== null;
+  const karte = zoombar(weltkarte({ hier: sp.stadt, klick, hover: anzeigen, eigene, erlaubt }), punkt(sp.stadt));
+  // Enhanced Mode (DEV-015): Städteliste als zweiter Bedienweg, vor allem für Touch-Geräte
+  const liste = enhanced
+    ? h('section', { class: 'papier' }, h('h3', null, 'Ziele'),
+        h('div', { class: 'staedteliste' },
+          [sp.stadt, ...STAEDTE.map((_, c) => c).filter((c) => c !== sp.stadt).sort((a, b) => (fahrzeit(sp.stadt, a) ?? 999) - (fahrzeit(sp.stadt, b) ?? 999))].map((c) => {
+            const t = fahrzeit(sp.stadt, c);
+            const hier = c === sp.stadt;
+            return h('button', { class: `${hier ? 'hier' : ''} ${eigene?.has(c) ? 'eigen' : ''}`, disabled: !erlaubt(c), onclick: () => klick(c) },
+              h('b', null, STAEDTE[c]),
+              h('span', { class: 't' }, hier ? 'bleiben' : t === null ? '–' : `${t} Tage`),
+              h('small', null, hier ? 'Dauer des Aufenthaltes wählen' : t === null ? 'keine Verbindung' : `${geld(t * app.s.reisekostenTag)}${eigene?.has(c) ? ' · eigene Plantage' : ''}${c < ANZAHL_HAUPTSTAEDTE ? ' · Hauptstadt' : ''}`));
+          })))
+    : null;
   return h('main', { class: 'zeitlauf' }, app.kopf('Reisen', () => app.zeige(deckblatt)),
-    h('div', { class: 'papier', style: { padding: '10px' } }, weltkarte({ hier: sp.stadt, klick, hover: anzeigen, eigene, erlaubt: (c) => c === sp.stadt || fahrzeit(sp.stadt, c) !== null }),
+    h('div', { class: 'papier', style: { padding: '10px' } }, karte,
       eigene && eigene.size ? h('div', { class: 'blass', style: { padding: '6px 4px 0' } }, 'Grüner Ring mit Haus: eigene Plantage') : null),
-    info);
+    info, liste);
 }

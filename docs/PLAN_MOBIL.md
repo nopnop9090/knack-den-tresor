@@ -51,7 +51,11 @@ alle Bildschirme ohne Laufzeitfehler.
 Schritte 1–2 zuerst (größter Nutzen: Reisen ist der häufigste Bildschirm), dann 3, dann 4–5, zuletzt 6–7.
 Grob: 1–2 eine Sitzung, 3–5 eine bis zwei Sitzungen, 6–7 eine halbe.
 
-## Offene Fragen an den Projektinhaber
+## Stand 2026-12-09 (umgesetzt)
+
+Schritte 1–6 umgesetzt: Kopfzeile, Grundlayout ohne Überbreite ab 360 px (geprüft für alle Bildschirme in 390 px, 768 px, 1024 px), Karte mit Zoom/Verschieben und Trefferflächen (`src/ui/zoom.ts`, auch in Statistik 2), Städteliste (DEV-015), Plantagenkarten in der Übersicht, Aktien im 3er-Raster, Sammlung ohne Bild-/Originalspalte, Auktion und Plantage einspaltig, Rebellion mit Zielen per Antippen/Ziehen, PWA mit Service Worker (offline geprüft). Abweichungen: DEV-015, DEV-016.
+
+## Fragen an den Projektinhaber (beantwortet: beides ja)
 
 - Städteliste auf dem Handy als zusätzlicher Bedienweg in Ordnung (DEV-Eintrag), oder nur Karte mit Zoom?
 - PWA (Installation auf dem Startbildschirm, offline spielbar) gewünscht?

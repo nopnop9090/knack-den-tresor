@@ -35,7 +35,7 @@ function gefecht(app: App, stand: Rebellionsstand, modus: 'auto' | 'zeitlupe' | 
   const sp0 = app.s;
   const rng = app.rng;
   return new Promise((fertig) => {
-    const canvas = h('canvas', { width: B * 2, height: H * 2, style: { width: 'min(92vw, 900px)', aspectRatio: `${B} / ${H}`, borderRadius: '10px', cursor: 'crosshair', background: '#6f8f5a' } });
+    const canvas = h('canvas', { width: B * 2, height: H * 2, style: { width: 'min(92vw, 900px)', aspectRatio: `${B} / ${H}`, borderRadius: '10px', cursor: 'crosshair', background: '#6f8f5a', touchAction: 'none' } });
     const info = h('div', { style: { color: '#fff', textAlign: 'center', marginTop: '8px' } });
     const schleier = h('div', { class: 'schleier' }, h('div', null, canvas, info));
     document.body.append(schleier);
@@ -204,7 +204,7 @@ function gefecht(app: App, stand: Rebellionsstand, modus: 'auto' | 'zeitlupe' | 
       const r = canvas.getBoundingClientRect();
       return [((e.clientX - r.left) / r.width) * B, ((e.clientY - r.top) / r.height) * H];
     };
-    canvas.addEventListener('mousemove', (e) => { ziel = pos(e); if (!flug) zeichnen(); });
+    canvas.addEventListener('pointermove', (e) => { ziel = pos(e); if (!flug) zeichnen(); });
     canvas.addEventListener('click', (e) => schuss(pos(e)));
     const tasten = (e: KeyboardEvent) => {
       const d = e.shiftKey ? 2 : 8;

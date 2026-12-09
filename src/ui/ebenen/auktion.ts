@@ -82,7 +82,7 @@ export function auktion(app: App): HTMLElement {
   zeichneStand();
   return h('main', { class: 'zeitlauf' },
     h('header', { class: 'kopf' }, h('span', { class: 'titel' }, `Auktion in ${STAEDTE[stand.stadt]}`)),
-    h('div', { class: 'spalten', style: { gridTemplateColumns: '1.2fr 1fr' } },
+    h('div', { class: 'spalten sp-121' },
       h('section', { class: 'papier' }, h('div', { class: 'blass' }, 'Es wird angeboten:'), h('h2', null, `${MALER[stand.bild]} (${EPOCHEN[Math.floor(stand.bild / 5)]})`),
         bildElement(stand.bild), h('p', null, `zum Preise von: ${geld(stand.preis)}`)),
       h('section', { class: 'papier', style: { display: 'grid', gap: '14px', alignContent: 'start' } }, kreis, hoechst,

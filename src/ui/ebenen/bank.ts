@@ -57,7 +57,7 @@ export function bank(app: App): HTMLElement {
   const einnahmen = sp0.spieler.reduce((a, o, i) => a + (i !== p ? o.wechsel[p]! : 0), 0);
   const ausgaben = sp.wechsel.reduce((a, x) => a + x, 0);
   const neu = () => app.zeichnen();
-  const tresore = h('div', { class: 'spalten', style: { gridTemplateColumns: 'repeat(5, 1fr)' } }, AKTIEN.map((name, a) => {
+  const tresore = h('div', { class: 'spalten tresore' }, AKTIEN.map((name, a) => {
     const st = aktienStatus(sp0, a);
     const fuell = Math.min(1, Math.sqrt(sp.aktien[a]! / MAX_AKTIEN));
     return h('button', { class: 'kachel', style: { display: 'block', textAlign: 'center' }, onclick: async () => { await handeln(app, a); neu(); }, 'data-fokus': `tresor${a}` },
