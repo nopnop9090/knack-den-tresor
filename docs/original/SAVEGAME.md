@@ -26,7 +26,7 @@ python3 -I tools/re/savegame_layout.py build/t19.ann ca04 dcc0 <Spielerzahl> <da
 | 374 | Aussetzungsstatus Aktien 1–4 (0 normal, 1 Verkauf, 2 Ankauf ausgesetzt) |
 | 375–378 | Ereignisstatistik (`V_78cc`, 17 Zähler) |
 | 379–382 | Auktionskalender: Maler, Stadt, Datum (Text), Startpreis |
-| 383–387 | Warentermingeschäfte: Status, Tag, Monat, Jahr, Stadt, Ware |
+| 383–387 | Warentermingeschäfte: Preis je t, Tag, Monat (0–11), Jahr, Ware, Stadt (Beispiel `0,5,2,1960,3,1` = 5. März 1960, Tabak, London; Preis 0 bei den Startgeschäften) |
 | 388–400 | Weltmarktpreise der 13 Waren |
 | 401–484 | 12 × 7 Zeilen je Plantagenstadt (siehe unten) |
 | 485–536 | `V_7848` / `V_7842` (je 13 × 2 Zeilen à 6 Werte), vermutlich Termingeschäfts-/Exportdaten `[TODO-RE]` |
@@ -37,7 +37,7 @@ python3 -I tools/re/savegame_layout.py build/t19.ann ca04 dcc0 <Spielerzahl> <da
 |---|---|
 | +0 | Name, Merkmal `V_773a` (Inlandspreis ×0,6), Jahresabgabe, zuletzt angebotenes Bild |
 | +1 | aktuelle Stadt, Zielstadt, Restreisetage, **Bargeld** |
-| +2 | `V_7860` (5 Werte, je Aktie) `[TODO-RE]` |
+| +2 | zugesagte Mengen für die 5 Termingeschäfte (`V_7860`) |
 | +3 | **Aktienbestand** Dollar, Hanse, Vermeer, Kaiser, Krone |
 | +4 | `V_7890` (beim Transport gestohlenes Bild), Merker `V_7734` |
 | +5 … +6 | Daueraufträge an Spieler 1…n (`V_787e`, eine Zeile je Spieler) |
