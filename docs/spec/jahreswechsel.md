@@ -7,7 +7,7 @@ Stand: 2026-12-09. Quelle: `TRESOR19.PRG`, Tagesablauf `0x11d80–0x11eac` (Mona
 
 Am letzten Tag eines Monats: Monat +1. Im Dezember zusätzlich Jahr +1; ist 1980 erreicht → **Spielende**.
 Sonst Jahresübersicht (unten). Danach (jeden Monat): mögliche Währungsreform (`0x16174`) und Bankenzusammenbruch
-(`0x1623c`) `[TODO-RE: Bedingungen]`, Kurse und Inflation (`boerse.md`), Fernschreiber-Monatsbericht.
+(`0x1623c`) bei aufsummierter Inflation > 4,5 bzw. < −1 (`bank.md`), Kreditzinsen 10 % (`bank.md`), Kurse und Inflation (`boerse.md`), Fernschreiber-Monatsbericht.
 
 ## Jahresübersicht (jedes Jahresende)
 
@@ -28,7 +28,7 @@ Sonst Jahresübersicht (unten). Danach (jeden Monat): mögliche Währungsreform 
      (erstes fehlendes Original ab Bild 5, in der Ausstellungsstadt, Wert = Grundpreis);
    - hat er alle 40: „Ich übernehme den Transport Ihrer Bilder nach *Ausstellungsstadt*“. Alle Bilder stehen dann dort → Sieg.
 8. Frage „Möchten Sie die Geschichtsmeldungen telegraphiert bekommen?“
-9. **Jahreszahlungen** zwischen den Spielern (`V_787e(von, an)`) und feste Jahresabgaben (`V_78a2`) werden verbucht `[TODO-RE: Herkunft, vermutlich Daueraufträge der Bank]`.
+9. **Jahreszahlungen:** Restschuld des Bankkredits `V_78a2` wird vom Bargeld abgezogen, Überweisungen unter Spielern werden mit 110 % zurückgezahlt (`V_787e(Sender, Empfänger)`), siehe `bank.md`.
 
 ## Spielende (`0x17de6`)
 

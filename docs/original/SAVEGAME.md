@@ -35,7 +35,7 @@ python3 -I tools/re/savegame_layout.py build/t19.ann ca04 dcc0 <Spielerzahl> <da
 
 | Relativ | Inhalt |
 |---|---|
-| +0 | Name, Merkmal `V_773a` (in Hauptstadt), Jahresabgabe, zuletzt angebotenes Bild |
+| +0 | Name, Merkmal `V_773a` (in Hauptstadt), Kreditschuld `V_78a2`, zuletzt angebotenes Bild |
 | +1 | aktuelle Stadt, Zielstadt, Restreisetage, **Bargeld** |
 | +2 | zugesagte Mengen für die 5 Termingeschäfte (`V_7860`) |
 | +3 | **Aktienbestand** Dollar, Hanse, Vermeer, Kaiser, Krone |

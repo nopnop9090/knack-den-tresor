@@ -58,7 +58,7 @@ Lohn je Feld = Arbeiter · Tage · Teuerungsstufe      (Arbeiter = 10 je ha bei 
 - **Felder** `[DATA:128–151]`: je Feld Breite × Höhe in 16-px-Kacheln und Bildschirmposition. Fläche = Breite · Höhe:
   Feld 1 8×5 = 40 ha, Feld 2 5×12 = 60 ha, Feld 3 5×10 = 50 ha, Feld 4 7×7 = 49 ha, Feld 5 5×5 = 25, Feld 6 6×5 = 30.
 - **Ertragsindex** `V_78de(Ware, Plantagenstadt)` `[DATA:2418–2573]`, Werte 0–101 (0 = Ware dort nicht anbaubar).
-- **Exportindex** `V_78d8(Ware, Auktionsstadt)` `[DATA:2316–2393]`, Verwendung (Exportpreise/Nachfrage) `[TODO-RE]`.
+- **Exportindex** `V_78d8(Ware, Auktionsstadt)` `[DATA:2316–2393]`, Verwendung: Auswahl der Termingeschäfte (`termingeschaefte.md`); Daten in `data/waren.json`.
 
 **Messung** (präparierter Spielstand [`EXP_ERNTE_COLOMBO.TRE`](../original/savegames/EXP_ERNTE_COLOMBO.TRE): CLAUDE besitzt Colombo,
 Felder 1–3 mit Tee, Reis, Kautschuk, Zähler 100, letzter Besuch vor 100 Tagen; Reise Tokio → Colombo 12 Tage; f = 0,95):

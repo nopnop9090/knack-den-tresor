@@ -128,7 +128,7 @@ Veröffentlichung eine IT-Rechts-Prüfung möglich ist. Die dort gesammelten Fra
 
 | Phase | Stand |
 |---|---|
-| 1 Rekonstruktion | Läuft: Texte und Tabellen extrahiert, Original läuft im Emulator (`tools/emulator/`), erste Screenshots unter `docs/original/screens/` |
+| 1 Rekonstruktion | Weitgehend fertig: 13 Spezifikationen in `docs/spec/` (alle Systeme und Bildschirme), Spielstandformat vollständig, Zahlentabellen in `data/*.json`, Kernformeln im Emulator geprüft (Börse, Ernte, Transportpreise, Werft, Währungsreform, Kreditzins). Offen: Ballistik des Rebellenspiels, einzelne `[TODO-RE]`-Stellen |
 | 2 Engine | offen |
 | 3 Oberfläche | offen |
 | 4 Abgleich | offen |
