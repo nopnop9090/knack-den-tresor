@@ -2,6 +2,7 @@
 import { ERSTE_ABBAUWARE, FELDER, STAEDTE, WAREN } from '../../engine/data';
 import { anbauen, anbaupreis, anbaupreisJeHa, arbeiterJeHa, bracheLaeuft, landreform, PLANTAGENSTADT_OFFSET, plantageKaufen } from '../../engine/plantage';
 import { rebellionAusloesen, rebellionMoeglich } from '../../engine/rebellion';
+import { aktienwert } from '../../engine/bank';
 import type { App } from '../app';
 import { h, s } from '../dom';
 import { auswahl, frage, jaNein, meldung } from '../dialog';
@@ -101,9 +102,14 @@ export function plantage(app: App): HTMLElement {
         h('tr', null, h('td', null, w), h('td', { class: 'z' }, geld(anbaupreisJeHa(sp0, j))), h('td', { class: 'z blass' }, `${arbeiterJeHa(j)} Arbeiter/ha`))))))));
   } else if (pl.besitzer === -1) {
     inhalt = h('section', { class: 'papier' }, h('h2', null, `Die Plantage in ${stadt} steht zum Verkauf`),
-      h('p', null, `Kaufpreis: ${geld(sp0.plantagenpreis)}`), lageplan(app, k),
+      h('p', null, `Der Preis beträgt: ${geld(sp0.plantagenpreis)}`),
+      h('p', null, `Eigenes Vermögen: ${geld(sp.bargeld + aktienwert(sp0, p))} (Bargeld+Aktien)`),
+      h('p', { class: 'blass' }, `Zum Vergleich: Anbau auf Feld 1 (40 ha) kostet je nach Ware ab ${geld(Math.min(...WAREN.slice(0, ERSTE_ABBAUWARE).map((_, j) => anbaupreis(sp0, 0, j))))}.`),
+      lageplan(app, k),
       h('div', { class: 'leiste', style: { marginTop: '12px' } }, h('button', { class: 'haupt', onclick: async () => {
-        if (!(await jaNein(`Plantage in ${stadt} für ${geld(sp0.plantagenpreis)} kaufen?`))) return;
+        const knapp = sp.bargeld < sp0.plantagenpreis;
+        // Wie im Original keine Prüfung des Bargelds; die Oberfläche warnt nur (plantage.md)
+        if (!(await jaNein(`Plantage in ${stadt} für ${geld(sp0.plantagenpreis)} kaufen?` + (knapp ? `\n\nAchtung: Ihr Bargeld (${geld(sp.bargeld)}) reicht dafür nicht. Der Kauf wird trotzdem abgebucht, danach fehlt Geld für den Anbau.` : '')))) return;
         const w = await jaNein('Sollen die Schiffe Ihrer Plantage ständig gewartet werden?\n(Kosten werden abgebucht)');
         plantageKaufen(sp0, p, w);
         app.zeichnen();

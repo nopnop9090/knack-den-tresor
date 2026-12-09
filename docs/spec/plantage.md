@@ -9,6 +9,10 @@ Stand: 2026-12-09. Quelle: `TRESOR19.PRG`, Plantagenbildschirm `0x78d0–0x8778`
 - Der Kaufpreis wird bei der Ankunft gewürfelt (`zeitlauf.md`, `V_7b34`). Anzeige „Diese Plantage steht zum Verkauf. Der
   Preis beträgt: …“, „Eigenes Vermögen: … (Bargeld+Aktien)“, KAUFEN / NICHT KAUFEN.
 - **Keine Prüfung des Bargelds**: Der Preis wird abgezogen, auch wenn das Bargeld dafür nicht reicht.
+- Preis (`0x12502–0x125b4`, bei der Ankunft): `Summe der Ertragsindizes der Stadt über alle 13 Waren · 1000 · (Jahr − 1959)
+  + 10000·RANDOM(10) + 1000·RANDOM(20) − 10000·RANDOM(5)`. Grundsummen: Kalkutta 599, Jakarta 498, Rio 476, Bogota 447,
+  Salvador 409, Lagos 373, Houston 310, Atlanta 298, Guatemala 284, Richmond 282, Colombo 239, Akkra 208. 1960 kostet
+  eine Plantage also etwa 160.000 bis 700.000 DM, später ein Vielfaches (Faktor wächst jährlich). Nachgeprüft 2026-12-09.
 - Besitzer = Spieler, Wartungsvertrag aus, Tanker-Kapazität 0, Frachter 5.000 t im Hafen (Ziel −1, Restzeit 0, Ladung 0),
   Zustand beider Schiffe 100 %. Die Felder bleiben, wie sie sind.
 - Danach die Frage „*Name*, sollen Ihre Schiffe in *Stadt* ständig gewartet werden? (Kosten werden abgebucht)“ → Wartungsvertrag.
