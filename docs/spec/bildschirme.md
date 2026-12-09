@@ -97,7 +97,7 @@ Alle Spieler beginnen in London am Freitag, 1. Jan. 1960.
   kaufen/verkaufen über die Zahlenbox (ohne Gebühr beobachtet). Gesperrte Käufe/Verkäufe laut Börsenmeldung.
 - Guthaben: Bargeld, Aktienwert, Bilder; ausstehende Einnahmen und Ausgaben.
 - Kurse: Balkendiagramm über 12 Monate, seit Beginn oder im Quartal.
-- Kredit, Überweisung, Wechsel `[TODO-RE: Bank-Dialoge]`.
+- Kredit, Überweisung (Wechsel): `bank.md`.
 
 ## Plantage (Plantagenstadt) `[PIC:PLANTAGE]`
 
@@ -159,6 +159,6 @@ Actionspiel, siehe `rebellion.md`.
 
 ## Offene Punkte
 
-- Bank-Dialoge Kredit, Überweisung, Wechsel.
+
 - Gemäldetransport mit Diebstahl und Detektiv.
 - Jahresübersicht und Spielende (Bestenliste `ALL_STAR.DAT`) als eigene Bildschirmbeschreibung.
