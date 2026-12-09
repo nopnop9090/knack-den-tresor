@@ -6,6 +6,22 @@ import type { Spiel } from '../engine/zustand';
 
 export const FORMAT = 1;
 const PREFIX = 'knack-den-tresor:';
+
+/** localStorage kann fehlen oder Fehler werfen (z. B. in eingebetteten Ansichten): dann ohne Speichern weiterspielen. */
+const ls = {
+  get(k: string): string | null {
+    try { return ls.get(k); } catch { return null; }
+  },
+  set(k: string, v: string): void {
+    try { ls.set(k, v); } catch { /* nicht verfügbar */ }
+  },
+  del(k: string): void {
+    try { ls.del(k); } catch { /* nicht verfügbar */ }
+  },
+  keys(): string[] {
+    try { return Array.from({ length: localStorage.length }, (_, i) => localStorage.key(i)!); } catch { return []; }
+  },
+};
 export const AUTOSAVE = 'autosave';
 
 export interface Spielstand {
@@ -18,25 +34,24 @@ export interface Spielstand {
 
 export function speichern(slot: string, name: string, spiel: Spiel, rng: number): void {
   const st: Spielstand = { format: FORMAT, name, gespeichert: new Date().toISOString(), rng, spiel };
-  localStorage.setItem(PREFIX + 'stand:' + slot, JSON.stringify(st));
+  ls.set(PREFIX + 'stand:' + slot, JSON.stringify(st));
 }
 
 export function laden(slot: string): Spielstand | null {
-  const t = localStorage.getItem(PREFIX + 'stand:' + slot);
+  const t = ls.get(PREFIX + 'stand:' + slot);
   return t ? pruefen(JSON.parse(t)) : null;
 }
 
 export function loeschen(slot: string): void {
-  localStorage.removeItem(PREFIX + 'stand:' + slot);
+  ls.del(PREFIX + 'stand:' + slot);
 }
 
 export function liste(): { slot: string; stand: Spielstand }[] {
   const out: { slot: string; stand: Spielstand }[] = [];
-  for (let i = 0; i < localStorage.length; i++) {
-    const k = localStorage.key(i)!;
+  for (const k of ls.keys()) {
     if (!k.startsWith(PREFIX + 'stand:')) continue;
     try {
-      const st = pruefen(JSON.parse(localStorage.getItem(k)!));
+      const st = pruefen(JSON.parse(ls.get(k)!));
       out.push({ slot: k.slice((PREFIX + 'stand:').length), stand: st });
     } catch {
       /* defekte Einträge überspringen */
@@ -61,11 +76,11 @@ export function exportieren(st: Spielstand): void {
 }
 
 export function einstellung<T>(name: string, vorgabe: T): T {
-  const t = localStorage.getItem(PREFIX + 'opt:' + name);
+  const t = ls.get(PREFIX + 'opt:' + name);
   return t === null ? vorgabe : (JSON.parse(t) as T);
 }
 export function einstellungSetzen(name: string, wert: unknown): void {
-  localStorage.setItem(PREFIX + 'opt:' + name, JSON.stringify(wert));
+  ls.set(PREFIX + 'opt:' + name, JSON.stringify(wert));
 }
 
 /** Bestenliste (statt BILDER/ALL_STAR.DAT, DEV-002). */
