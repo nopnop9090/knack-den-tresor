@@ -34,7 +34,14 @@ Sonst Jahresübersicht (unten). Danach (jeden Monat): mögliche Währungsreform 
 
 „+++ Wichtige Meldung +++ Das Spiel ist zu Ende. Es wird gleich bekannt gegeben, wer der Gewinner des Spieles ist und ob eine Aufnahme
 in die Bestenliste erfolgen kann.“ Danach Punktewertung und Bestenliste (`BILDER/ALL_STAR.DAT`), Frage „Möchten Sie die Bestenliste löschen?“
-`[TODO-RE: Gewinnerermittlung im Detail]`.
+
+**Gewinnerermittlung (`0x17de6–0x180ac`):**
+- Vorzeitiges Ende (Jahr < 1980): Kandidaten sind alle Spieler, deren 40 Originale in der Ausstellungsstadt stehen. Nur der
+  Sieger wird gewertet (`0x1798a`), die anderen haben 0 Punkte.
+- 1980: alle Spieler werden gewertet; Sieger ist die höchste Summe. Das Maximum läuft über alle 4 Plätze, leere Plätze
+  zählen 0 (Eigenheit: sind alle Summen negativ, gibt es keinen Kandidaten und Spieler 1 gilt als Sieger).
+- Gleichstand: `TRUNC(RND · Spielerzahl)` wird so lange gezogen, bis ein Kandidat getroffen ist.
+- Umsetzung `src/engine/spielende.ts`.
 
 ## Für das Remake
 

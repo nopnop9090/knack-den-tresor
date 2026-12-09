@@ -46,7 +46,6 @@ export function* jahresuebersicht(spiel: Spiel, rng: Rng): Generator<Schritt, vo
   const sieger = spiel.spieler.findIndex((_, i) => alleInAusstellung(spiel, i));
   if (sieger >= 0) {
     spiel.beendet = true;
-    spiel.sieger = sieger;
     yield { typ: 'spielende' };
     return;
   }

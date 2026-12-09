@@ -52,6 +52,8 @@ Gewinn  = zerstörte Rebellenkanonen · Preis   („Gewinn durch erbeutete Kanon
 Verlust = zerstörte eigene Kanonen   · Preis   („Verlust durch zerstörte Kanonen“)
 ```
 
+- Zufallsfolge (`0x1b840–0x1ba8c`): Reparatur (nur bei Gebäudetreffer, auch nach einer Explosion), dann Preis für den
+  Gewinn, dann Preis für den Verlust.
 - Der Besitzer bekommt den Gewinn und zahlt Verlust und Reparatur.
 - Hat ein Mitspieler die Rebellion ausgelöst, **bezahlt dieser den Gewinn des Besitzers** (er finanziert die Rebellen).
 - Eigenheit: Der Kanonenpreis kann ab 1967 negativ werden (1975 z. B. zwischen −12.400 und +14.000 DM). Dann kehren sich
@@ -66,7 +68,10 @@ Die Plantage geht verloren, wenn
 - alle bebauten Felder beschädigt **und** die Gebäude getroffen wurden („Es wurde die gesamte Plantage sowie die Gebäude
   völlig zerstört. …“).
 
-Dann wird die Plantage zurückgesetzt (`0x1a140`) und hat keinen Besitzer mehr (`V_78f6 = −1`), steht also wieder zum Verkauf.
+Geprüft wird `Explosion ODER (beschädigte Felder = bebaute Felder bei Beginn UND Gebäude getroffen)` (`0x1bb9a`).
+Eigenheit: Eine Plantage ohne bebaute Felder geht daher schon durch einen Gebäudetreffer verloren (Remake übernimmt das).
+
+Dann wird die Plantage mit Lager zurückgesetzt (`0x1a140`, Merker −1) und hat keinen Besitzer mehr (`V_78f6 = −1`), steht also wieder zum Verkauf.
 
 ## Ruf und Ausschluss (`0x119b6–0x11c24`)
 
@@ -90,6 +95,8 @@ Die Liste der Ausschlüsse zeigt die Übersicht („Ausgeschlossen in:“, `0x20
 - Anfangsstellung der Kanonen `V_7800` (Datenquelle).
 
 ## Für das Remake
+
+Regeln umgesetzt in `src/engine/rebellion.ts` (Treffer werden vom Actionspiel gemeldet).
 
 Das Actionspiel wird neu umgesetzt (Canvas). Ablauf, Treffer- und Abrechnungsregeln wie oben. Solange die Ballistik nicht
 entschlüsselt ist, bekommt die eigene Flugbahn einen DEV-Eintrag. Eine Option „ohne Actionspiel“ (automatische Auflösung)

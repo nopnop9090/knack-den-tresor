@@ -179,3 +179,63 @@ describe('Jahreswechsel (tresor.md)', () => {
     expect(s.geschichteAn).toBe(false);
   });
 });
+
+import { rebellionStarten, zielTreffer, kanoneTreffer, rebellionAbrechnen, REBELLEN, VERTEIDIGER, GEBAEUDE } from '../../src/engine/rebellion';
+import { spielergebnis } from '../../src/engine/spielende';
+
+describe('Rebellion: Treffer und Abrechnung (rebellion.md)', () => {
+  it('Kanonen: Gewinn zahlt der Anstifter, Verlust der Besitzer; Reparatur bei Gebäudetreffer', () => {
+    const s = spiel(2);
+    s.datum.jahr = 1960;
+    const pl = s.plantagen[1]!;
+    pl.besitzer = 0;
+    pl.felder[0]!.ware = 1;
+    pl.felder[0]!.zaehler = 3;
+    const st = rebellionStarten(s, 1, 1);
+    kanoneTreffer(st, REBELLEN, 0);
+    kanoneTreffer(st, REBELLEN, 5);
+    kanoneTreffer(st, VERTEIDIGER, 2);
+    zielTreffer(s, st, GEBAEUDE);
+    s.spieler[0]!.bargeld = 0;
+    s.spieler[1]!.bargeld = 0;
+    // Reparatur: RANDOM 2,1,3,4 → 1.000.000 + 100.000 + 30.000 − 4.000; Preise: 1,0 → 11.000; 0,10 → 9.000
+    const e = rebellionAbrechnen(s, st, new Skript([2, 1, 3, 4, 1, 0, 0, 10]), []);
+    expect(e).toEqual({ reparatur: 1_126_000, gewinn: 22000, verlust: 9000, plantageVerloren: false });
+    expect(s.spieler[0]!.bargeld).toBe(-1_126_000 + 22000 - 9000);
+    expect(s.spieler[1]!.bargeld).toBe(-22000);
+  });
+
+  it('Erdöltreffer: Plantage verloren und herrenlos', () => {
+    const s = spiel(1);
+    const pl = s.plantagen[5]!;
+    pl.besitzer = 0;
+    pl.felder[4]!.ware = 10;
+    pl.felder[4]!.zaehler = 0;
+    const st = rebellionStarten(s, 5, -1);
+    zielTreffer(s, st, 4);
+    expect(st.explodiert).toBe(true);
+    const e = rebellionAbrechnen(s, st, new Skript([0, 0, 0, 0]), []);
+    expect(e.plantageVerloren).toBe(true);
+    expect(pl.besitzer).toBe(-1);
+  });
+
+  it('Eigenheit: leere Plantage geht schon bei einem Gebäudetreffer verloren', () => {
+    const s = spiel(1);
+    s.plantagen[2]!.besitzer = 0;
+    const st = rebellionStarten(s, 2, -1);
+    zielTreffer(s, st, GEBAEUDE);
+    expect(rebellionAbrechnen(s, st, new Rng(1), []).plantageVerloren).toBe(true);
+  });
+});
+
+describe('Spielende (0x17de6)', () => {
+  it('1980: höchste Punktzahl gewinnt, Gleichstand wird ausgelost', () => {
+    const s = spiel(3);
+    s.datum.jahr = 1980;
+    s.plantagen[0]!.besitzer = 1;
+    s.plantagen[1]!.besitzer = 2;
+    const e = spielergebnis(s, new Skript([0.1, 0.9]));
+    expect(e.vorzeitig).toBe(false);
+    expect(e.sieger).toBe(2);
+  });
+});
