@@ -51,3 +51,26 @@ Jede Beobachtung verweist auf einen Screenshot (`[SCR:…]`, Pfad relativ zu die
 - Information `[SCR:plantage/02_information_preise.png]`: Größe 40/60/50/49 ha, Arbeiter 400/600/500/490/2500/3000.
   **An/Abbaupreis = Fläche × Satz je Ware** (z. B. Baumwolle 473,8 DM/ha, Kaffee 760,9 DM/ha, Reis 243,7 DM/ha;
   Abbau 572,02 DM je Arbeiter für Erdöl, Eisenerz und Stahlveredler gleich). Ob der Satz von Stadt oder Inflation abhängt: `[TODO-RE]`.
+
+### Markt (Atlanta)
+- Inlandsverkaufspreise je Ware in DM/t `[SCR:markt/01_markt.png]`, am 19. Jan. 1960: Baumwolle 47,38, Kaffee 76,08, Kakao 46,38, Tabak 59,63, Tee 76,97, Zuckerrohr 28,25, Reis 24,37, Bananen 25,63, Erdnüsse 35,58, Kautschuk 28,46, Erdöl 18,03, Eisenerz 25,61, Stahlveredler 94,76.
+- **Auffällig: An/Abbaupreis je ha = 10 × Inlandspreis je t** (Baumwolle 473,8 ↔ 47,38; Kaffee 760,9 ↔ 76,08; Reis 243,7 ↔ 24,37). Hypothese, `[TODO-RE]`.
+- Felder-Tabelle: Feld, An/Abbau, Ertrag [t], Arbeiter, Lohn [DM]; „Letzter Besuch vor 18 Tagen“.
+
+### Transport (Atlanta)
+- Transportpreis je t in die 6 Auktionsstädte, Öl halber Preis; von Atlanta nur New York (2,87 DM/t) `[SCR:transport/01_transport.png]`.
+- Export-Lager der Stadt je Ware, Zustand und Kapazität der Schiffe (Frachter 100 %, 5000 t; Tanker nicht im Besitz), Termingeschäfte mit Lieferung und Lagerbestand.
+- Fahrzeiten: LKW Plantage→Lager 5 Tage, Lager→Hafen 1 Tag, Schiff Atlanta→New York 3 Tage `[SCR:transport/02_fahrzeiten.png]`.
+
+### Zentrale
+- Zustand Tanker/Frachter/LKW in %, Kapazität erhöhen/verringern, Zustand, Frachtroute; Karte mit Heimathafen `[SCR:zentrale/01_zentrale.png]`.
+- **Tanker kaufen: 344.000 DM für 20.000 t** (17,20 DM/t) `[SCR:zentrale/03_tanker_kaufen.png]`. **Frachter-Ausbau: 1000 t kosten 8.600 DM** (8,60 DM/t, also halb so viel wie Tanker) `[SCR:zentrale/04_frachter_kapazitaet.png]`.
+- Frachtroute-Tabelle: Stadt, Schiff, Zustand, Kapazität, Route („auf Reede im Heimathafen“), Ankunft `[SCR:zentrale/05_frachtroute.png]`.
+
+### Übersicht
+- Tabelle aller 12 Plantagenstädte mit Besitzer („zu kaufen“ / Spielername), An/Abbau-Muster je Feld, Ertragszeit- und Reformzeit-Balken `[SCR:uebersicht/01_uebersicht.png]`. Rechts unten die Termingeschäfte.
+- Statistik 1: aktueller Spielstand „5 Punkte von 460“ bzw. „4 Punkte von 460“ `[SCR:uebersicht/03_statistik1_spielstand.png]`; Maximum ist also 460 Punkte. Ereignishäufigkeit (noch leer) `[SCR:uebersicht/04_statistik1_ereignisse_leer.png]`. Aufteilung der Spielstandpunkte blieb zu Spielbeginn leer.
+- Statistik 2: Weltkarten-Balken je Ware für Exportanteil, Importanteil der Weltproduktion, Ernteindex, Anteil an der Weltproduktion; ein Kästchen = 1 % bzw. 4 % `[SCR:uebersicht/07_statistik2_export_baumwolle.png]`.
+- Lager der 6 Geschäftsstädte `[SCR:uebersicht/08_lager_geschaeftsstaedte.png]`.
+- **Ertrags- und Reforminformation** `[SCR:uebersicht/09_ertrags_reforminfo.png]`: Ertragsindex 100 % bei An/Abbaudauer 546 Tage, danach fallend (Kurve, Teilstrich 40 Tage); Brachzeit 181–182 Tage, Ertragsindex steigt linear auf 100 %.
+  Die Werte 546 und 182 stehen auch am Anfang des Datensegments `[DATA:10–11]`, gefolgt von 85000 und 250000 (Lagerkapazität Anbau/Abbau). Das sind also die Standardwerte der RSC-Parameter. **Die Anleitung (1 Jahr Anbau, 6 Jahre Brache) beschreibt eine ältere Version.**
