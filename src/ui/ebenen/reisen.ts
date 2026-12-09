@@ -76,8 +76,9 @@ export function reisen(app: App): HTMLElement {
   const klick = async (c: number) => {
     const out: Meldung[] = [];
     if (c === sp.stadt) {
-      const tage = await zahlenbox('Dauer des Aufenthaltes', { einheit: 'Tage' });
+      const tage = await zahlenbox('Dauer des Aufenthaltes', { einheit: 'Tage', max: 365 });
       if (tage === null) return;
+      if (tage > 365) return; // Zahlenbox des Originals: höchstens 365 Tage (0x50a6)
       bleiben(app.s, tage, app.rng, out);
     } else {
       const t = fahrzeit(sp.stadt, c)!;

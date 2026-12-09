@@ -57,8 +57,9 @@ Faktor aus der Tabelle (Suche per Skript). Die Startkurse haben vermutlich mehr 
 
 ## Aktienhandel in der Bank (`0xb236–0xb3a8`)
 
-- **Kaufen** (n Stück): nur wenn Status ≠ 1 und Bestand + n ≤ 600.000. Bestand + n, Bargeld − n · Kurs. Keine Gebühr, keine
-  Prüfung des Bargelds im Code (die Zahlenbox begrenzt die Eingabe, `[TODO-RE: MAX der Zahlenbox]`).
+- **Kaufen** (n Stück): nur wenn Status ≠ 1 und Bestand + n ≤ 600.000. Bestand + n, Bargeld − n · Kurs. Keine Gebühr.
+  Die Kaufbox öffnet nur bei Bargeld > 0 (`0x1e5c0–0x1e6cc`), ihre Höchstmenge ist `TRUNC(Bargeld / Kurs)` (`0x1e370`).
+  **Aktien lassen sich also nicht auf Schulden kaufen** (anders als An/Abbau und Transport).
 - **Verkaufen**: nur wenn Status ≠ 2 und n ≤ Bestand. Bestand − n, Bargeld + n · Kurs.
 - Die Meldungen sind aus Sicht der Bank formuliert: „Der **Verkauf** der Aktie … wird ausgesetzt“ (Status 1, Kurs zu niedrig)
   heißt, die Bank verkauft nicht mehr, der Spieler kann also **nicht kaufen**. „Der **Ankauf** … wird ausgesetzt“ (Status 2,

@@ -12,6 +12,16 @@ export function aktienStatus(spiel: Spiel, s: number): number {
   return s === 0 ? 0 : spiel.aussetzung[s - 1]!;
 }
 
+/**
+ * Höchstmenge in der Zahlenbox beim Kauf (0x1e370): TRUNC(Bargeld / Kurs). Die Kaufbox öffnet nur bei Bargeld > 0
+ * (0x1e5c0–0x1e6cc), Kauf auf Schulden ist also nicht möglich. Die Grenze 600.000 Stück prüft der Kauf selbst.
+ */
+export function aktienKaufbar(spiel: Spiel, spieler: number, s: number): number {
+  const sp = spiel.spieler[spieler]!;
+  if (sp.bargeld <= 0) return 0;
+  return Math.trunc(sp.bargeld / spiel.kurse[s]!);
+}
+
 export function aktienKaufen(spiel: Spiel, spieler: number, s: number, n: number): boolean {
   const sp = spiel.spieler[spieler]!;
   if (!Number.isInteger(n) || n <= 0) return false;

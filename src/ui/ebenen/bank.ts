@@ -1,6 +1,6 @@
 /** Bank (bildschirme.md „Bank“, bank.md, boerse.md): 5 Tresore, Guthaben, Kurse, Kredit, Überweisung. */
 import { AKTIEN, MONATE } from '../../engine/data';
-import { aktienKaufen, aktienStatus, aktienVerkaufen, aktienwert, kreditAufnehmen, kreditTilgen, MAX_AKTIEN, ueberweisen } from '../../engine/bank';
+import { aktienKaufbar, aktienKaufen, aktienStatus, aktienVerkaufen, aktienwert, kreditAufnehmen, kreditTilgen, MAX_AKTIEN, ueberweisen } from '../../engine/bank';
 import { MAX_KREDIT } from '../../engine/monat';
 import { KEIN_ORT } from '../../engine/zustand';
 import type { App } from '../app';
@@ -24,10 +24,12 @@ async function handeln(app: App, a: number): Promise<void> {
       { text: 'Zurück', wert: '', haupt: true, abbruch: true },
     ], `Tresor ${a + 1}: ${AKTIEN[a]}`);
   if (wahl === 'kauf') {
-    const max = Math.max(0, Math.min(MAX_AKTIEN - sp.aktien[a]!, Math.floor(sp.bargeld / kurs)));
+    const max = aktienKaufbar(sp0, p, a);
+    if (max <= 0) return meldung('Ihr Bargeld reicht nicht.');
     const n = await zahlenbox(`${AKTIEN[a]} kaufen`, { max, einheit: 'Stück', text: `Kurs ${dm(kurs)} DM` });
     if (!n) return;
-    // Keine Prüfung des Bargelds (boerse.md), nur die Höchstgrenze je Sorte
+    // Zahlenbox begrenzt auf TRUNC(Bargeld / Kurs), kein Kauf auf Schulden (boerse.md)
+    if (n > max) return meldung(`Höchstens ${zahl(max)} Stück (Bargeld / Kurs).`);
     if (sp.aktien[a]! + n > MAX_AKTIEN) return meldung(`Höchstens ${zahl(MAX_AKTIEN)} Aktien je Sorte.`);
     aktienKaufen(sp0, p, a, n);
   } else if (wahl === 'verkauf') {

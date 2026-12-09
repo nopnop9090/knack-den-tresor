@@ -7,7 +7,7 @@ Plantagen und Schiffe `0x128a6`, Geschichtsmeldungen laden `0x2cf8`. Alle Angabe
 ## Abreise (`0x503c–0x53da`)
 
 1. Ein Ziel ist gewählt. „Letzter Besuch“ der **Stadt, die verlassen wird,** wird auf 0 gesetzt (`V_784e(p, Stadt)`).
-2. **Ziel = eigene Stadt** („Dauer des Aufenthaltes:“, Zahlenbox): Bleiben für die eingegebene Zahl Tage.
+2. **Ziel = eigene Stadt** („Dauer des Aufenthaltes:“, Zahlenbox bis 365 Tage, `0x50a6`): Bleiben für die eingegebene Zahl Tage.
    Hat der Spieler die Ebenenwechsel-Grenze überschritten (`V_7aac > V_7b30`) und ist die Dauer unter 11 Tagen, wird sie auf
    `11 + RANDOM(10)` gesetzt: „Ihre Verzögerung bringt den Fahrplan durcheinander. Die Fahrzeit erhöht sich. Fahrzeit: … Tage“.
 3. **Anderes Ziel:** Reicht das Bargeld nicht für die Reisekosten (Fahrzeit · `V_7bd0`): „Ihr Bargeld reicht nicht für die

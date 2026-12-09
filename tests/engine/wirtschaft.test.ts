@@ -4,7 +4,7 @@ import { FesteFolge, Rng } from '../../src/engine/rng';
 import { neuesSpiel } from '../../src/engine/spielstart';
 import { anbauen, anbaupreis, bracheLaeuft, landreform, plantageKaufen, verkaufen, verkaufspreis } from '../../src/engine/plantage';
 import { kapazitaetAendern, reparieren, tankerKaufen, tankerpreis, transportieren, transportpreisJeT } from '../../src/engine/transport';
-import { aktienKaufen, aktienVerkaufen, jahreszahlungen, kreditAufnehmen, ueberweisen } from '../../src/engine/bank';
+import { aktienKaufbar, aktienKaufen, aktienVerkaufen, jahreszahlungen, kreditAufnehmen, ueberweisen } from '../../src/engine/bank';
 import { plantagenUndSchiffe } from '../../src/engine/schiffe';
 import type { Spiel } from '../../src/engine/zustand';
 
@@ -154,6 +154,15 @@ describe('Transport und Zentrale (transport.md)', () => {
 });
 
 describe('Bank (boerse.md, bank.md)', () => {
+  it('Aktienkauf höchstens TRUNC(Bargeld / Kurs), bei Bargeld ≤ 0 gar nicht (0x1e370)', () => {
+    const s = neuesSpiel({ namen: ['A'] }, new Rng(4));
+    s.kurse[1] = 100;
+    s.spieler[0]!.bargeld = 1050;
+    expect(aktienKaufbar(s, 0, 1)).toBe(10);
+    s.spieler[0]!.bargeld = -5;
+    expect(aktienKaufbar(s, 0, 1)).toBe(0);
+  });
+
   it('Status 1 sperrt den Kauf, Status 2 den Verkauf; Höchstbestand 600.000', () => {
     const s = referenz();
     s.aussetzung = [1, 2, 0, 0];
