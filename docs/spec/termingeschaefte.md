@@ -22,7 +22,7 @@ Danach rückt die Liste auf und ein neues Geschäft wird erzeugt.
 ```
 Ware   g = RANDOM(13)
 Tag    = 1 + RANDOM(27)
-Monat  = aktueller Monat + 1 + RANDOM(M)          (M = Spielparameter „Zeitraum der Termingeschäfte“, Standard 8 [DATA:17], 6–11 [RSC])
+Monat  = aktueller Monat + 1 + RANDOM(M)          (M = Spielparameter „Zeitraum der Termingeschäfte“, Standard 11 [DATA:17], 6–11 [RSC])
 Stadt  c = RANDOM(6)
 neu ziehen, wenn  Exportindex(c, g) = 0
              oder Exportindex < 5  und RANDOM(3) ≠ 0

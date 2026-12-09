@@ -29,13 +29,13 @@ python3 -I tools/re/savegame_layout.py build/t19.ann ca04 dcc0 <Spielerzahl> <da
 | 383–387 | Warentermingeschäfte: Preis je t, Tag, Monat (0–11), Jahr, Ware, Stadt (Beispiel `0,5,2,1960,3,1` = 5. März 1960, Tabak, London; Preis 0 bei den Startgeschäften) |
 | 388–400 | Weltmarktpreise der 13 Waren |
 | 401–484 | 12 × 7 Zeilen je Plantagenstadt (siehe unten) |
-| 485–536 | `V_7848` / `V_7842` (je 13 × 2 Zeilen à 6 Werte), vermutlich Termingeschäfts-/Exportdaten `[TODO-RE]` |
+| 485–536 | `V_7848` / `V_7842` (je 13 × 2 Zeilen à 6 Werte), Lageranteile je Ware und Plantagenstadt: `V_7848` für Export, `V_7842` Inland (transport.md) |
 
 ### Block je Spieler (184 Zeilen)
 
 | Relativ | Inhalt |
 |---|---|
-| +0 | Name, Merkmal `V_773a` (Inlandspreis ×0,6), Jahresabgabe, zuletzt angebotenes Bild |
+| +0 | Name, Merkmal `V_773a` (in Hauptstadt), Jahresabgabe, zuletzt angebotenes Bild |
 | +1 | aktuelle Stadt, Zielstadt, Restreisetage, **Bargeld** |
 | +2 | zugesagte Mengen für die 5 Termingeschäfte (`V_7860`) |
 | +3 | **Aktienbestand** Dollar, Hanse, Vermeer, Kaiser, Krone |

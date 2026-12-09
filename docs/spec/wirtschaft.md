@@ -15,7 +15,7 @@ gezogen (`V_7dbc`). Er skaliert das ganze Spiel:
 | Aktienkurse (5) | Basiswert `[DATA:558–562]` (4,42 / 131,24 / 162,36 / 153,58 / 125,46) · f | 4,19 / 124,67 / 154,24 / 145,90 / 119,18 ✓ |
 | Grundpreis jedes Gemäldes | `TRUNC(80000 · f)` | 75.999 ✓ (Fließkomma-Rundung) |
 | Reisekosten je Tag `V_7bd0` | `TRUNC(50 · f)` | 47 DM ✓ |
-| `V_7db4` | `f · 1,0132` | Verwendung `[TODO-RE]` |
+| `V_7db4` | `f · 1,0132` | Transportkosten je t und Fahrtag (transport.md) |
 | `V_7dac` | `250 / f` | Ertragsberechnung |
 
 Die Basis-Weltmarktpreise werden zusätzlich unskaliert aufbewahrt (`V_7a4c`), als Bezug für die Ernte.
@@ -25,7 +25,7 @@ Hinweis Anzeige: Das Original schneidet bei der DM-Anzeige ab, statt zu runden (
 ## Markt (Verkauf im Inland)
 
 - **Inlandspreis je t = Weltmarktpreis · 0,3** (Atlanta 19.1.1960: Baumwolle 157,94 · 0,3 = 47,38 ✓, Kaffee 76,08 ✓, Reis 24,37 ✓).
-- Ist beim Spieler das Merkmal `V_773a` gesetzt, gilt **· 0,6** `[TODO-RE: Bedeutung des Merkmals]`.
+- In einer Hauptstadt (Merkmal `V_773a`, Städte 0–5) gilt **· 0,6**; dorthin kommt Ware nur per Transport (siehe transport.md).
 - Erlös beim Verkauf: `Menge · Weltmarktpreis · 0,3` (bzw. 0,6) aufs Bargeld.
 - An-/Abbaupreis je ha = 10 · Inlandspreis = 3 · Weltmarktpreis (beobachtet, Formel im Code noch zu bestätigen).
 
@@ -37,7 +37,7 @@ Hinweis Anzeige: Das Original schneidet bei der DM-Anzeige ab, statt zu runden (
   `V_7bbc = 5000 + 5000·(J−1960) + 1000·RANDOM(3) + 100·RANDOM(5) − 100·RANDOM(10)`.
 - Alle Plantagen zählen „Letzter Besuch vor … Tagen“ hoch (`V_784e(spieler, stadt)`).
 - Schiffe verlieren alle 21 Tage `3 + RANDOM(2) − RANDOM(2)` % Zustand; mit Wartungsvertrag (`V_7716`) werden sie auf 100 %
-  gesetzt gegen `(100 − Zustand) · (Feld-Anteil) · V_7bbc · 1,1` DM `[TODO-RE: genaue Faktoren 0x12a40]`.
+  gesetzt gegen `(100 − Zustand) · (2 DIV (Schiff+1)) · V_7bbc · 1,1` DM (Details in transport.md).
 
 ## Ertrag und Lohn beim Besuch einer Plantage (im Emulator verifiziert)
 
