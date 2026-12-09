@@ -80,8 +80,7 @@ function fuss(): HTMLElement {
   return h('footer', { class: 'fuss' },
     'Remake von „Knack den Tresor“ (Atari ST, Andreas Langmaack, Public Domain). ',
     h('a', { href: 'https://github.com/nopnop9090/knack-den-tresor', target: '_blank', rel: 'noopener' }, 'Quelltext und Dokumentation'),
-    // Badge von notbyhumans.fyi (frei nutzbar, Verlinkung erbeten), siehe docs/LEGAL.md
+    // Badge von notbyhumans.fyi als lokale Kopie, verlinkt auf die Website (docs/LEGAL.md)
     h('a', { class: 'badge', href: 'https://notbyhumans.fyi', target: '_blank', rel: 'noopener', title: 'Entwickelt von einer KI (Claude)' },
-      h('img', { src: 'https://notbyhumans.fyi/badges/developed-ink.svg', width: 165, height: 54, alt: 'Developed by AI, not by humans', loading: 'lazy', referrerpolicy: 'no-referrer',
-        onerror: (e: Event) => { const a = (e.target as HTMLElement).parentElement!; a.replaceChildren('Developed by AI, not by humans'); a.classList.add('text'); } })));
+      h('img', { src: './badges/developed-paper.svg', width: 165, height: 54, alt: 'Developed by AI, not by humans' })));
 }

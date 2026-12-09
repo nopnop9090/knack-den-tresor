@@ -1,6 +1,6 @@
 # Knack den Tresor – Browser-Remake
 
-[![Developed by AI, not by humans](https://notbyhumans.fyi/badges/developed-ink.svg)](https://notbyhumans.fyi)
+[![Developed by AI, not by humans](public/badges/developed-ink.svg)](https://notbyhumans.fyi)
 
 Remake des Atari-ST-Kunst-Handelsspiels „Knack den Tresor“ von Andreas Langmaack (Public Domain, V1.9)
 für den Browser.

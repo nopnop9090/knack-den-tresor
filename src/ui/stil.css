@@ -138,9 +138,8 @@ td.z, th.z { text-align: right; }
 
 .fuss { margin-top: auto; color: #8796a5; font-size: 0.8rem; text-align: center; padding: 8px; }
 .fuss a { color: #b9c5d1; }
-.fuss .badge { display: block; width: fit-content; margin: 8px auto 0; background: #f6f1e4; border-radius: 8px; padding: 2px 6px; line-height: 0; }
+.fuss .badge { display: block; width: fit-content; margin: 8px auto 0; line-height: 0; }
 .fuss .badge img { height: 36px; width: auto; }
-.fuss .badge.text { line-height: 1.4; padding: 6px 10px; color: var(--tinte); font-weight: 600; text-decoration: none; }
 .diagramm rect { fill: var(--messing); }
 .leiste { display: flex; gap: 8px; flex-wrap: wrap; }
 .marke { display: inline-block; padding: 0.05em 0.5em; border-radius: 99px; background: var(--papier2); font-size: 0.85em; }
