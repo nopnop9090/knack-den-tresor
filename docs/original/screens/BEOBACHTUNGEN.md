@@ -99,3 +99,8 @@ Jede Beobachtung verweist auf einen Screenshot (`[SCR:…]`, Pfad relativ zu die
 ### Spielstand
 - „Tresor abspeichern“ fragt ABSPEICHERN/ENDE, dann eigene Dateiauswahl (`*.TRE`) `[SCR:speichern/02_dateiauswahl.png]`.
 - **Der Spielstand ist eine Textdatei** (GFA `WRITE#`, Werte durch Komma getrennt, 536 Zeilen, 5,3 KB), siehe [`../savegames/SPIEL1_1960-02-09.TRE`](../savegames/SPIEL1_1960-02-09.TRE). Damit lässt sich der komplette Spielzustand lesen und durch Vergleich von Spielständen vor und nach einer Aktion die Regeln ableiten. Das ist der wichtigste Hebel für die Rekonstruktion.
+
+## Experiment: Währungsreform und Kreditzinsen (2026-12-09)
+- Präparierter Spielstand mit aufsummierter Inflation 5 und 100.000 DM Schulden, Monatswechsel Februar → März 1960.
+  Meldung „Währungsreform“ `[SCR:experimente/waehrungsreform_meldung.png]`, Bargeld geviertelt, Schulden +10 %,
+  neue Preisbasis. Auswertung in [`../../spec/bank.md`](../../spec/bank.md).

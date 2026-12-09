@@ -40,13 +40,30 @@ Gemeinsamer Ablauf (`0x16286`):
    f = T[RANDOM(18)] wird gewürfelt (wie beim Spielstart, `wirtschaft.md`) und auf alle Aktien und Weltpreise angewandt.
 4. `V_7dac = 250 / f`, `V_7db4 = f · 1,0102`, Reisekosten je Tag `V_7bd0 = TRUNC(50 · f)`.
 
-Nur bei der Währungsreform zusätzlich: Jedes positive Bargeld wird umgerechnet (Laufzeitroutine `0x284fa` mit Argument 2,
-vermutlich Division durch 4 passend zu F = 0,25) `[TODO-RE: im Emulator prüfen]`. Schulden und Forderungen bleiben unverändert.
+Nur bei der Währungsreform zusätzlich: Jedes positive Bargeld wird durch 4 geteilt (`0x161c8`). Schulden und Forderungen
+bleiben unverändert. In beiden Fällen wird die aufsummierte Inflation `V_7d9c` auf 0 gesetzt (`clrw V_7d96` bei `0x1629a`,
+das ist das Exponentenwort von `V_7d9c`).
 
-Eigenheit: `V_7d9c` wird dabei **nicht** zurückgesetzt. Die Reform wiederholt sich also jeden Monat, bis die Inflation den
-Wert wieder unter 4,5 bringt. Der Remake übernimmt das (Original-Verhalten).
+### Im Emulator geprüft (2026-12-09)
+
+Spielstand `docs/original/savegames/EXP_REFORM_VORHER.TRE` (aus SPIEL2: Datum 27. Feb. 1960, `V_7d9c = 5`, ANNA Schulden
+100.000 DM), CLAUDE wartet 3 Tage in Tokio. Ergebnis `EXP_REFORM_NACHHER.TRE`,
+`[SCR:experimente/waehrungsreform_meldung.png]` `[SCR:experimente/waehrungsreform_deckblatt.png]`:
+
+| Wert | vorher | nachher | erwartet |
+|---|---|---|---|
+| Meldung | – | „+++ ACHTUNG +++ Währungsreform“, danach Verkaufsaussetzungen für Hanse … Krone | ✓ |
+| Bargeld CLAUDE | 25.235,84 | 6.308,96 | ÷ 4 ✓ |
+| Bargeld ANNA | 10.075,39 | 2.518,85 | ÷ 4 ✓ |
+| Schulden ANNA | 100.000 | 110.000 | Monatszins 10 % ✓ |
+| Preisniveau f (aus `250/f`) | 0,95 | 1,2 | neu gewürfelt ✓ |
+| Baumwolle Weltpreis | 167,80 | 241,40 | 166,25 · 1,2 · (1 + 0,6 · 0,35) = 241,395 ✓ |
+| Dollar | 4,42 | 6,26 | 4,42 · 1,2 · (1 + 0,6 · 0,3) = 6,2587 ✓ |
+| Hanse | 135,81 | 57,24 | 135,81 · 0,25 · 1,2 · (1 + 0,6 · 1,35 / 2) ✓ |
+| `V_7d9c` | 5 | 0,6 | 0 + Monatsinflation 0,6 ✓ |
+
+Die Monatsinflation war hier zufällig der Sonderwert 0,6 (Index 60, siehe `boerse.md`).
 
 ## Offene Punkte
 
-- Umrechnung des Bargelds bei der Währungsreform bestätigen.
 - Anzeige „ausstehende Einnahmen (Geschäft)“: vermutlich zugesagte Termingeschäfte.
