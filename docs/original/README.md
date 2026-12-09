@@ -15,6 +15,8 @@ Quellenmarke, damit spätere Schritte und Abweichungen nachvollziehbar bleiben.
 | `[WEB:x]` | Webquelle, siehe Abschnitt „Webquellen“ |
 | `[TODO-RE]` | Noch nicht verifiziert, muss per Emulator/Disassembly bestätigt werden |
 
+Screenshots aus dem laufenden Original liegen unter [`screens/`](screens/) (Marke `[SCR:pfad]`).
+
 Die Extraktion ist reproduzierbar: `python3 -I tools/extract/extract_strings.py original/TRESOR docs/original/extracted`.
 
 ## Steckbrief
@@ -99,7 +101,7 @@ Quelle: Lehmann, *Die unruhigen 60er*, Hueber `[UI]`.
 | Markt | `[PIC:MARKT]` | Inlandspreise der 13 Waren, Ware auswählen/verkaufen, Feldübersicht |
 | Bank | `[PIC:BANK]` | 5 Tresore = Aktien, Kurse, Kredit aufnehmen/tilgen, Überweisung, Wechsel |
 | Übersicht | `[PIC:UEBERBLI]` | Plantagen aller Städte, Ertrags-/Reformzeit, Lager, Statistiken 1+2 |
-| Tresor | `[PIC:STRING1]` | Namensgeber: Zahlenschloss, „Ihre bekannten Zahlen des Tresors lauten …“, Belohnung mit Gemälde `[UI]` `[TODO-RE]` |
+| Tresor | `[PIC:STRING1]` | Namensgeber: Zahlenschloss mit 9 Ziffern (3×3 Drehknöpfe, Titelbild). Man erspielt sich Versuche bzw. Ziffern („Ihre bekannten Zahlen des Tresors lauten: … Möglichkeiten eine weitere Nummer zu ermitteln“). Bei richtiger Nummer: „DIE NUMMER STIMMT, Sie sind der Beste … Ich schenke Ihnen ein Bild von …“ bzw. „Ich übernehme den Transport Ihrer Bilder nach …“ `[UI]`. Erinnerung des Projektinhabers bestätigt das grob. Wie man Versuche erhält: `[TODO-RE]` |
 | Rechner/Zahlenbox | `[PIC:STRING1]` | Taschenrechner (Help-Taste) und Zifferneingabe mit K, Cl, MAX |
 | Drucker | `[PIC:STRING2]` | „Mega-Print 24 Faden“ Hardcopy-Animation |
 

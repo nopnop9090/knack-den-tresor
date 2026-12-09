@@ -65,11 +65,13 @@ auch unabhängig vom Remake.
 2. **Ebenen umsetzen:** Deckblatt, Reisen, Auktion, Galerie, Sammlung, Plantage, Transport, Zentrale,
    Markt, Bank, Übersicht mit Statistiken, Dialoge, Rechner und Zahlenbox. Bedienung per Maus und
    Tastatur wie im Original (Pfeiltasten, Return, Funktionstasten F1, F9, F10, Help).
-3. **Kunst in die neue Zeit:** Statt der gerasterten Monochrombilder echte Gemälde der 40 Maler als
-   Abbildungen gemeinfreier Werke (z. B. Wikimedia Commons), mit Lizenz- und Quellenangabe je Bild in
-   `assets/art/credits.json`. Für Maler, deren Werke noch geschützt sind (Picasso, Braque, Heckel),
-   eigene stilisierte Illustrationen oder Textkarten. Langmaacks „Fälschungen“ bekommen einen
-   erkennbaren eigenen Stil.
+3. **Kunst in die neue Zeit, mit austauschbaren Bildpaketen:** Jedes Bild ist ein Slot mit fester ID,
+   Bildpakete liegen unter `assets/packs/<name>/` mit `manifest.json` (Datei, Werk, Quelle, Lizenz,
+   Rechtsgrundlage je Slot). Paket `neutral` (komplett selbst erstellt, immer vorhanden) und Paket
+   `gemeinfrei` (Abbildungen gemeinfreier Gemälde, z. B. Wikimedia Commons). Für noch geschützte Maler
+   (Braque, Heckel, Picasso) Rückfall auf `neutral` oder nur ein Verweis. Pakete lassen sich ohne
+   Codeänderung tauschen. Langmaacks „Fälschungen“ bekommen einen erkennbaren eigenen Stil.
+   Details und Schutzfristen: [`docs/LEGAL.md`](LEGAL.md).
 4. **Lexikontexte:** Neue, kurze Malerporträts im Stil des Originals schreiben, da die Texte von 1961
    wahrscheinlich noch geschützt sind. Das Original bleibt in der Doku als Referenz.
 5. **Plantagen, Karten, Flotte:** Plantage als illustrierter Lageplan mit 6 Feldern, Wachstum, Brache
@@ -102,11 +104,31 @@ data/                     Spieldaten als JSON (aus dem Original abgeleitet)
 src/                      Remake (Engine und UI)
 ```
 
-## Offene Fragen an dich
+## Rechtliches und Lizenz
 
-1. **Gemälde:** Echte gemeinfreie Gemälde verwenden (Vorschlag) oder eigene, einheitliche Illustrationen?
-2. **Malertexte:** Neu schreiben (Vorschlag) oder für eine private Version die Originaltexte behalten?
-3. **Sprache:** Nur Deutsch wie das Original, oder später zusätzlich Englisch?
-4. **Spielerzahl:** Hot-Seat für 1–4 Spieler wie im Original. Reicht das, oder ist später Online-Mehrspieler gewünscht?
-5. **Erinnerungen:** Weißt du noch Details, die man in den Dateien nicht sieht, z. B. wie die Klasse
-   „Langmaack“ funktioniert oder wie man den Tresor knackt? Das hilft bei Phase 1.
+Das Remake wird wie das Original frei veröffentlicht, mit Quellcode. Alle übernommenen und neuen
+Inhalte werden mit Herkunft und Rechtslage in [`docs/LEGAL.md`](LEGAL.md) erfasst, damit vor der
+Veröffentlichung eine IT-Rechts-Prüfung möglich ist. Die dort gesammelten Fragen F1–F8 sind vorher zu klären.
+
+## Entscheidungen
+
+| Datum | Entscheidung | Von |
+|---|---|---|
+| 2026-12-09 | Remake wird frei mit Quellcode veröffentlicht | Projektinhaber |
+| 2026-12-09 | Gemälde über austauschbare Bildpakete, Rechte-Doku für Anwalt | Projektinhaber |
+| 2026-12-09 | Emulator: Hatari + EmuTOS (frei, kein Original-TOS nötig), Original läuft in der Cloud | Claude |
+
+## Offene Fragen
+
+1. **Malertexte:** Neu schreiben (Vorschlag, siehe LEGAL F5).
+2. **Sprache:** Nur Deutsch wie das Original, oder später zusätzlich Englisch?
+3. **Spielerzahl:** Hot-Seat für 1–4 Spieler wie im Original, Online-Mehrspieler nicht geplant.
+
+## Fortschritt
+
+| Phase | Stand |
+|---|---|
+| 1 Rekonstruktion | Läuft: Texte und Tabellen extrahiert, Original läuft im Emulator (`tools/emulator/`), erste Screenshots unter `docs/original/screens/` |
+| 2 Engine | offen |
+| 3 Oberfläche | offen |
+| 4 Abgleich | offen |

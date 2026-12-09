@@ -1,0 +1,92 @@
+# Rechte-Dokumentation (zur Vorlage bei einer Fachanwältin / einem Fachanwalt für IT-Recht)
+
+Stand: 09.12.2026. Dieses Dokument ist **keine Rechtsberatung**. Es sammelt Fakten, Quellen und offene
+Fragen, damit eine rechtliche Prüfung vor der Veröffentlichung schnell möglich ist. Es wird bei jeder
+Übernahme oder Neuerstellung von Inhalten fortgeschrieben.
+
+## 1. Ausgangslage
+
+- **Original:** „Knack den Tresor“ V1.9 (1990) von Andreas Langmaack, Hannover. Verbreitet als
+  Public-Domain-Software, u. a. auf ST-Computer PD-Diskette 302 (MAXON Computer).
+- **Bedingungen des Originals**, wörtlich:
+  - aus `INFO_TRE.PRG` `[MAN]`: „Dieses Spiel ist eine Public Domain Software. Jede kommerzielle
+    Nutzung des Spieles, sowie Teile des Source-Listings sind verboten.“
+  - aus `PD_INFO.302` (Diskettenbeilage des Verlags): „Die Programme dürfen nicht kommerziell
+    genutzt werden. Das Löschen oder Verändern dieses Files oder der Urheberschaft der auf der
+    Diskette enthaltenen Programme ist untersagt.“
+- „Public Domain“ bedeutete in der deutschen Heimcomputerszene um 1990 meist „frei kopierbar, nicht
+  kommerziell“, nicht Gemeinfreiheit im Rechtssinn. Das Urheberrecht des Autors besteht fort.
+- **Vorhaben:** Nicht-kommerzielles Browser-Remake, veröffentlicht mit Quellcode, wieder als freie Software.
+
+## 2. Bestandsaufnahme der Inhalte
+
+| Inhalt | Herkunft | Verwendung im Remake (geplant) | Offene Frage |
+|---|---|---|---|
+| Spielidee, Regeln, Zahlenwerte | Langmaack | Nachbau | F1, F2 |
+| Bildschirmvorlagen (`*.PIC`), Icons, Karten | Langmaack (Karten nach Diercke-Weltatlas 1987 gezeichnet `[UI]`) | Nur als Referenz und optionaler „Original-Modus“ | F1, F3 |
+| Dialog- und Anleitungstexte | Langmaack | Übernahme, sprachlich unverändert | F1 |
+| Geschichtsmeldungen 1960–1979 (ca. 250 Zeilen) | Ausgewählt nach Lehmann, „Die unruhigen 60er“, Hueber `[UI]` | Übernahme | F4 |
+| Malerbiografien (40) | Nach R. Darmstaedter, „Künstler-Lexikon“, Francke 1961 `[UI]` | **Nicht** übernehmen, neu schreiben | F5 |
+| Wirtschaftsdaten | Nach Diercke Weltwirtschaftsatlas 1983, Fischer Weltalmanach '85, UN Statistical Yearbook 85/86 `[UI]` | Zahlen als Spielwerte übernommen | – |
+| Gemäldeabbildungen | Neu, siehe Abschnitt 3 | Austauschbare Bildpakete | F6, F7 |
+| Emulator-Werkzeuge | Hatari (GPL), EmuTOS (GPL) | Nur zur Analyse, nicht Teil des Remakes | – |
+
+## 3. Gemälde: Schutzfristen und Bildpakete
+
+Grundlage der Einschätzung: Schutzdauer 70 Jahre nach Tod des Urhebers, Ablauf zum Jahresende (§ 64, § 69 UrhG).
+Fotografische Reproduktionen gemeinfreier Werke der bildenden Kunst sind nach § 68 UrhG (seit 2021)
+nicht gesondert geschützt. Ein allgemeines „Fair Use“ wie in den USA gibt es im deutschen Recht nicht;
+das Zitatrecht (§ 51 UrhG) ist eng begrenzt.
+
+| Maler | Todesjahr | Werke frei seit | Status |
+|---|---|---|---|
+| Dürer, Rembrandt, Hals, Rubens, van Dyck, Vermeer, David, Goya, Cornelius, Chardin, Tischbein, Turner, Schwind, Friedrich, Runge, Delacroix, Ingres, Monet, Pissarro, Sisley, Renoir, Manet, Redon, Hodler, Böcklin, Moreau, Van Gogh, Gauguin, Macke (1914), Marc (1916) | vor 1930 | lange | gemeinfrei |
+| Barlach | 1938 | 2009 | gemeinfrei |
+| Kirchner | 1938 | 2009 | gemeinfrei |
+| Kandinsky | 1944 | 2015 | gemeinfrei |
+| Munch | 1944 | 2015 | gemeinfrei |
+| Kollwitz | 1945 | 2016 | gemeinfrei |
+| Ensor | 1949 | 2020 | gemeinfrei |
+| Derain | 1954 | 2025 | gemeinfrei |
+| **Braque** | 1963 | 2034 | **geschützt** |
+| **Heckel** | 1970 | 2041 | **geschützt** |
+| **Picasso** | 1973 | 2044 | **geschützt** |
+
+Die Todesjahre sind noch einmal gegen eine Primärquelle zu prüfen (Aufgabe in Phase 3).
+
+**Technische Vorsorge (austauschbare Bildpakete):** Jedes Bild im Spiel ist ein „Slot“ mit fester ID
+(z. B. `art.vermeer`). Ein Bildpaket ist ein Ordner `assets/packs/<name>/` mit `manifest.json`, das je
+Slot Datei, Werk, Maler, Quelle (URL), Lizenz und Rechtsgrundlage nennt. Geplante Pakete:
+
+- `neutral`: eigene Illustrationen oder typografische Karten, vollständig selbst erstellt. Immer
+  vorhanden, Standard für die Veröffentlichung, falls die Prüfung es verlangt.
+- `gemeinfrei`: Abbildungen gemeinfreier Gemälde, z. B. von Wikimedia Commons, mit vollständigen
+  Quellenangaben. Für Braque, Heckel und Picasso fällt es auf `neutral` zurück.
+- Weitere Pakete können ohne Codeänderung ergänzt oder entfernt werden.
+
+Alternativ möglich: Statt Bilddateien nur Verweise (Link zur Wikipedia-/Commons-Seite des Werks)
+anzeigen. Ob das Einbetten fremd gehosteter Bilder zulässig ist, ist Teil von F7.
+
+## 4. Fragen an die rechtliche Prüfung
+
+- **F1** Darf ein nicht-kommerzielles Remake Regeln, Texte und Grafiken des Originals übernehmen, und
+  unter welcher Lizenz darf das Ergebnis veröffentlicht werden, wenn das Original kommerzielle Nutzung
+  ausschließt? Reicht Namensnennung des Autors, oder ist seine Zustimmung einzuholen? (Empfehlung im
+  Projekt: Kontaktversuch zum Autor, Ergebnis hier dokumentieren.)
+- **F2** Ist eine Lizenz wie CC0/Unlicense für den eigenen Code vereinbar mit übernommenen Original-Inhalten,
+  oder müssen Code (frei) und Original-Inhalte (nicht-kommerziell) getrennt lizenziert werden?
+- **F3** Sind die Weltkarten des Originals, die nach dem Diercke-Weltatlas gezeichnet wurden, unbedenklich, oder sollen neue Karten aus freien Geodaten (z. B. Natural Earth, gemeinfrei) entstehen?
+- **F4** Sind die kurzen, sachlichen Geschichtsmeldungen schutzfähig (Auswahl/Datenbank nach Lehmann)?
+- **F5** Bestätigung, dass die Lexikontexte von 1961 nicht übernommen werden dürfen bzw. sollen.
+- **F6** Bestätigung der Einschätzung zu gemeinfreien Gemälden und § 68 UrhG für Reproduktionen; Umgang
+  mit Commons-Dateien, die zusätzlich eine CC-Lizenz tragen.
+- **F7** Zulässigkeit von Verweisen oder Einbettung (Framing) fremd gehosteter Abbildungen geschützter
+  Werke (Braque, Heckel, Picasso) statt eigener Kopien.
+- **F8** Umgang mit der Namensprüfung im Original (siehe DEV-001) und den Namen realer Personen in
+  Geschichtsmeldungen (unproblematisch als historische Fakten?).
+
+## 5. Protokoll
+
+| Datum | Eintrag |
+|---|---|
+| 2026-12-09 | Dokument angelegt. Originaldateien aus dem Archiv des Projektinhabers in `original/TRESOR` übernommen (unverändert, privates Repository). |
