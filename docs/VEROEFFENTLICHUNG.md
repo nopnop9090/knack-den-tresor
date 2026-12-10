@@ -39,7 +39,13 @@ Rechtliche Einzelfragen stehen in [`LEGAL.md`](LEGAL.md) (F1–F10), die Abweich
 - `.github/workflows/pages.yml`: baut, testet und veröffentlicht `dist/` auf GitHub Pages. Startet **nur von Hand**
   (`workflow_dispatch`), damit nichts ungewollt öffentlich wird.
 
+## Freigabe
+
+2026-12-10: Repository öffentlich, Standardbranch `main`, Seite auf GitHub Pages:
+https://nopnop9090.github.io/knack-den-tresor/ (Ablauf „GitHub Pages“ von Hand gestartet). Originaldateien bleiben
+vorerst im Repository (Entscheidung Projektinhaber); Anwaltsprüfung, Lizenz und Impressum laufen nebenher.
+
 ## Nach der Freigabe
 
 - Credits im Spiel und im README prüfen (Original: Andreas Langmaack, Version 1.9, Public Domain; Remake-Hinweis).
-- Link auf die Seite in README eintragen.
+- Link auf die Seite in README eintragen (erledigt).
