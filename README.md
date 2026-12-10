@@ -27,7 +27,8 @@ npm run build    # statische Seite in dist/
   (Deckblatt, Reisen, Auktion, Galerie, Sammlung, Bank, Markt und Lager, Plantage, Transport/Zentrale,
   Übersicht, Tresor abspeichern, Rebellion, Spielende).
 - `public/packs/<name>/manifest.json`: austauschbare Bildpakete (siehe `docs/LEGAL.md`). Das Paket `neutral`
-  wird im Code erzeugt (`src/ui/bilder.ts`).
+  wird im Code erzeugt (`src/ui/bilder.ts`). Das Paket `gemeinfrei` enthält Abbildungen gemeinfreier Gemälde von
+  Wikimedia Commons (Nachweis in `docs/BILDNACHWEIS.md`); auswählbar auf dem Titelbildschirm.
 - Spielstände liegen im Browser (localStorage) und lassen sich als Datei exportieren. Original-Spielstände
   (`*.TRE`) können geladen werden.
 

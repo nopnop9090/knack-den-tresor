@@ -200,3 +200,4 @@ td.z, th.z { text-align: right; }
 .staedteliste button .t { font-variant-numeric: tabular-nums; text-align: right; }
 .staedteliste button.hier { border-color: var(--rot); }
 .staedteliste button.eigen { border-color: #5fae73; box-shadow: inset 4px 0 0 #8fe3a2; }
+.galerie figcaption a { color: inherit; }

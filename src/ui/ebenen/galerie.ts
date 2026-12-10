@@ -4,7 +4,7 @@ import { bildVerkaufen, detektivBeauftragen, verkaufWarnung, zurAusstellung } fr
 import type { Meldung } from '../../engine/meldung';
 import { KEIN_ORT } from '../../engine/zustand';
 import type { App } from '../app';
-import { bildElement } from '../bilder';
+import { bildElement, bildNachweis } from '../bilder';
 import { h } from '../dom';
 import { frage, jaNein, meldung } from '../dialog';
 import { geld } from '../format';
@@ -12,6 +12,12 @@ import { MALERTEXTE } from '../malertexte';
 import { deckblatt } from './deckblatt';
 
 let epoche = 0;
+
+function nachweis(b: number): HTMLElement | null {
+  const n = bildNachweis(b);
+  if (!n?.werk) return null;
+  return h('div', { class: 'blass', style: { fontSize: '0.8rem' } }, n.werk, n.quelle ? [' · ', h('a', { href: n.quelle, target: '_blank', rel: 'noopener' }, n.lizenz === 'CC0' ? 'Quelle (CC0)' : 'Quelle (gemeinfrei)')] : null);
+}
 
 export function galerie(app: App): HTMLElement {
   const sp0 = app.s;
@@ -61,7 +67,7 @@ export function galerie(app: App): HTMLElement {
         h('span', { style: { marginLeft: 'auto' } }, h('button', { disabled: !imOrt || hier === sp0.ausstellungsstadt, onclick: transport }, `Transport zur Ausstellung (${STAEDTE[sp0.ausstellungsstadt]})`))),
       h('div', { class: 'galerie', style: { marginTop: '14px' } }, plaetze.map((x, n) => h('figure', null,
         bildElement(x.platz, x.platz === null),
-        h('figcaption', null, h('b', null, `${n + 1}. ${MALER[x.b]}`), x.platz !== null ? h('div', { class: 'blass' }, `Wert ${geld([x.b, x.b + 40].reduce((a, y) => a + (sp.bilder[y]!.stadt === hier ? sp.bilder[y]!.wert : 0), 0))}`) : h('div', { class: 'blass' }, 'nicht hier'),
+        h('figcaption', null, h('b', null, `${n + 1}. ${MALER[x.b]}`), nachweis(x.b), x.platz !== null ? h('div', { class: 'blass' }, `Wert ${geld([x.b, x.b + 40].reduce((a, y) => a + (sp.bilder[y]!.stadt === hier ? sp.bilder[y]!.wert : 0), 0))}`) : h('div', { class: 'blass' }, 'nicht hier'),
           h('div', null, x.platz !== null ? h('button', { class: 'klein', onclick: () => verkaufen(x.b) }, 'Verkaufen') : null, ' ',
             // Information (Original: Lexikontext nach Nummer); Texte neu geschrieben, DEV-004
             h('button', { class: 'klein', onclick: () => meldung(MALERTEXTE[x.b]!, `${n + 1}. ${MALER[x.b]}`) }, 'Information')))))),

@@ -9,7 +9,8 @@ import type { App } from '../app';
 import { h, s } from '../dom';
 import { frage, jaNein, meldung } from '../dialog';
 import { geld, zahl } from '../format';
-import { AUTOSAVE, laden, liste, pruefen, type Spielstand } from '../speicher';
+import { AUTOSAVE, einstellung, einstellungSetzen, laden, liste, pruefen, type Spielstand } from '../speicher';
+import { bildpaketLaden } from '../bilder';
 import { deckblatt } from './deckblatt';
 import { bestenlisteAnzeige } from './spielende';
 
@@ -59,6 +60,7 @@ export function titel(app: App): HTMLElement {
       auto ? h('button', { onclick: () => fortsetzen(app, auto) }, `Fortsetzen (${auto.spiel.spieler.map((p) => p.name).join(', ')})`) : null,
       h('button', { onclick: () => datei.click() }, 'Spielstand laden …'),
       h('button', { onclick: () => bestenlisteAnzeige() }, 'Bestenliste')),
+    bildpaketWahl(),
     staende.length
       ? h('section', { style: { marginTop: '24px', textAlign: 'left', maxWidth: '640px', marginInline: 'auto' } }, h('h3', null, 'Gespeicherte Spiele'),
           h('table', null, h('tbody', null, staende.map((x) =>
@@ -67,6 +69,22 @@ export function titel(app: App): HTMLElement {
               h('td', { class: 'z' }, h('button', { class: 'klein', onclick: () => fortsetzen(app, x.stand) }, 'Laden')))))))
       : null,
     datei);
+}
+
+/** Wahl des Bildpakets (LEGAL.md Abschnitt 3): neutral (eigene Motive) oder gemeinfreie Gemälde. */
+function bildpaketWahl(): HTMLElement {
+  const wahl = h('select', { 'aria-label': 'Bilder der Gemälde' },
+    h('option', { value: 'neutral' }, 'Eigene abstrakte Motive'),
+    h('option', { value: 'gemeinfrei' }, 'Gemeinfreie Gemälde (Wikimedia Commons)'));
+  wahl.value = einstellung('bildpaket', 'neutral');
+  wahl.addEventListener('change', async () => {
+    if (await bildpaketLaden(wahl.value)) einstellungSetzen('bildpaket', wahl.value);
+    else {
+      wahl.value = 'neutral';
+      await meldung('Das Bildpaket konnte nicht geladen werden.');
+    }
+  });
+  return h('p', { class: 'zeile', style: { justifyContent: 'center', marginTop: '18px' } }, h('span', { class: 'blass' }, 'Bilder der Gemälde:'), wahl);
 }
 
 function fortsetzen(app: App, st: Spielstand): void {

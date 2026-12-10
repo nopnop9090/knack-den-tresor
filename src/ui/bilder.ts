@@ -144,6 +144,11 @@ export async function bildpaketLaden(name: string): Promise<boolean> {
   }
 }
 
+/** Werk und Quelle des geladenen Bildpakets für Platz 0–79, falls vorhanden (Bildnachweis). */
+export function bildNachweis(platz: number): { werk?: string; quelle?: string; lizenz?: string } | null {
+  return paket?.manifest.slots[String(platz % 40)] ?? null;
+}
+
 /** Bild-URL für Platz 0–79 (≥ 40 = Fälschung). */
 export function bildUrl(platz: number): string {
   const hit = cache.get(platz);

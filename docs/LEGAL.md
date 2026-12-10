@@ -66,8 +66,11 @@ Slot Datei, Werk, Maler, Quelle (URL), Lizenz und Rechtsgrundlage nennt. Geplant
 
 - `neutral`: eigene Illustrationen oder typografische Karten, vollständig selbst erstellt. Immer
   vorhanden, Standard für die Veröffentlichung, falls die Prüfung es verlangt.
-- `gemeinfrei`: Abbildungen gemeinfreier Gemälde, z. B. von Wikimedia Commons, mit vollständigen
-  Quellenangaben. Für Braque, Heckel und Picasso fällt es auf `neutral` zurück.
+- `gemeinfrei` (umgesetzt 2026-12-10): 37 Abbildungen gemeinfreier Werke von Wikimedia Commons, verkleinert,
+  ohne Bearbeitung des Bildinhalts. Jede Datei ist auf Commons als „Public domain“ (36) oder CC0 (1) gekennzeichnet;
+  Werk, Quelle und Lizenz je Slot stehen im Manifest und in `docs/BILDNACHWEIS.md` und werden in der Galerie unter
+  dem Bild angezeigt. Für Braque, Heckel und Picasso fällt es auf `neutral` zurück. Barlach und Kollwitz sind mit
+  Druckgrafik vertreten (zweidimensional, also § 68 UrhG). Auswahl auf dem Titelbildschirm, Standard bleibt `neutral`.
 - Weitere Pakete können ohne Codeänderung ergänzt oder entfernt werden.
 
 Alternativ möglich: Statt Bilddateien nur Verweise (Link zur Wikipedia-/Commons-Seite des Werks)

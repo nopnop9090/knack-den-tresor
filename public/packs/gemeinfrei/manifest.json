@@ -1,0 +1,303 @@
+{
+ "name": "gemeinfrei",
+ "beschreibung": "Abbildungen gemeinfreier Gemälde und Grafiken von Wikimedia Commons, auf höchstens 800 Bildpunkte verkleinert. Für Heckel, Picasso und Braque (Werke noch geschützt) bleibt das neutrale Motiv.",
+ "rechtsgrundlage": "Werke gemeinfrei (Urheber vor 1955 gestorben, § 64 UrhG); originalgetreue Reproduktionen zweidimensionaler gemeinfreier Werke nicht gesondert geschützt (§ 68 UrhG). Lizenzangabe je Datei laut Commons. Siehe docs/LEGAL.md, F6.",
+ "slots": {
+  "0": {
+   "datei": "00.jpg",
+   "maler": "Barlach",
+   "werk": "Der neue Tag (Lithografie)",
+   "quelle": "https://commons.wikimedia.org/wiki/File:Barlach_Der_neue_Tag.jpg",
+   "lizenz": "Public domain",
+   "groesse": "500×386"
+  },
+  "1": {
+   "datei": "01.jpg",
+   "maler": "Dürer",
+   "werk": "Selbstbildnis im Pelzrock (1500)",
+   "quelle": "https://commons.wikimedia.org/wiki/File:D%C3%BCrer_-_Selbstbildnis_im_Pelzrock_-_Alte_Pinakothek.jpg",
+   "lizenz": "Public domain",
+   "groesse": "569×800"
+  },
+  "2": {
+   "datei": "02.jpg",
+   "maler": "Ingres",
+   "werk": "Die große Odaliske (1814)",
+   "quelle": "https://commons.wikimedia.org/wiki/File:Jean_Auguste_Dominique_Ingres,_La_Grande_Odalisque,_1814.jpg",
+   "lizenz": "Public domain",
+   "groesse": "800×446"
+  },
+  "3": {
+   "datei": "03.jpg",
+   "maler": "Kollwitz",
+   "werk": "Ein Weberaufstand: Weberzug (Radierung, 1897)",
+   "quelle": "https://commons.wikimedia.org/wiki/File:K%C3%A4the_Kollwitz,_Ein_Weberaufstand_-_Weberzug,_,_KKS19696,_Statens_Museum_for_Kunst.jpg",
+   "lizenz": "Public domain",
+   "groesse": "800×618"
+  },
+  "4": {
+   "datei": "04.jpg",
+   "maler": "Munch",
+   "werk": "Der Schrei (1893)",
+   "quelle": "https://commons.wikimedia.org/wiki/File:Edvard_Munch,_1893,_The_Scream,_oil,_tempera_and_pastel_on_cardboard,_91_x_73_cm,_National_Gallery_of_Norway.jpg",
+   "lizenz": "Public domain",
+   "groesse": "645×800"
+  },
+  "5": {
+   "datei": "05.jpg",
+   "maler": "Rembrandt",
+   "werk": "Die Nachtwache (1642)",
+   "quelle": "https://commons.wikimedia.org/wiki/File:The_Nightwatch_by_Rembrandt_-_Rijksmuseum.jpg",
+   "lizenz": "Public domain",
+   "groesse": "800×651"
+  },
+  "6": {
+   "datei": "06.jpg",
+   "maler": "Hals",
+   "werk": "Der lachende Kavalier (1624)",
+   "quelle": "https://commons.wikimedia.org/wiki/File:Frans_Hals_%E2%80%93_The_Laughing_Cavalier.jpg",
+   "lizenz": "Public domain",
+   "groesse": "655×800"
+  },
+  "7": {
+   "datei": "07.jpg",
+   "maler": "Rubens",
+   "werk": "Das Urteil des Paris",
+   "quelle": "https://commons.wikimedia.org/wiki/File:Rubens_-_Judgement_of_Paris.jpg",
+   "lizenz": "Public domain",
+   "groesse": "800×593"
+  },
+  "8": {
+   "datei": "08.jpg",
+   "maler": "van Dyck",
+   "werk": "Karl I. auf der Jagd (um 1635)",
+   "quelle": "https://commons.wikimedia.org/wiki/File:Anthony_van_Dyck_-_Charles_I_at_the_Hunt.jpg",
+   "lizenz": "Public domain",
+   "groesse": "623×800"
+  },
+  "9": {
+   "datei": "09.jpg",
+   "maler": "Vermeer",
+   "werk": "Das Mädchen mit dem Perlenohrring (um 1665)",
+   "quelle": "https://commons.wikimedia.org/wiki/File:1665_Girl_with_a_Pearl_Earring.jpg",
+   "lizenz": "Public domain",
+   "groesse": "675×800"
+  },
+  "10": {
+   "datei": "10.jpg",
+   "maler": "David",
+   "werk": "Der Schwur der Horatier (1784)",
+   "quelle": "https://commons.wikimedia.org/wiki/File:Jacques-Louis_David,_Le_Serment_des_Horaces.jpg",
+   "lizenz": "Public domain",
+   "groesse": "800×617"
+  },
+  "11": {
+   "datei": "11.jpg",
+   "maler": "Goya",
+   "werk": "Der 3. Mai 1808 (1814)",
+   "quelle": "https://commons.wikimedia.org/wiki/File:El_Tres_de_Mayo,_by_Francisco_de_Goya,_from_Prado_thin_black_margin.jpg",
+   "lizenz": "Public domain",
+   "groesse": "800×618"
+  },
+  "12": {
+   "datei": "12.jpg",
+   "maler": "Cornelius",
+   "werk": "Die drei Marien am Grab",
+   "quelle": "https://commons.wikimedia.org/wiki/File:Peter_von_Cornelius_-_The_Three_Marys_at_the_Tomb_-_WGA05274.jpg",
+   "lizenz": "Public domain",
+   "groesse": "800×666"
+  },
+  "13": {
+   "datei": "13.jpg",
+   "maler": "Chardin",
+   "werk": "Seifenblasen (um 1734)",
+   "quelle": "https://commons.wikimedia.org/wiki/File:Jean_Sim%C3%A9on_Chardin_-_Soap_Bubbles_-_Google_Art_Project.jpg",
+   "lizenz": "Public domain",
+   "groesse": "646×800"
+  },
+  "14": {
+   "datei": "14.jpg",
+   "maler": "Tischbein",
+   "werk": "Goethe in der Campagna (1787)",
+   "quelle": "https://commons.wikimedia.org/wiki/File:Johann_Heinrich_Wilhelm_Tischbein_-_Goethe_in_the_Roman_Campagna_-_Google_Art_Project.jpg",
+   "lizenz": "Public domain",
+   "groesse": "800×633"
+  },
+  "15": {
+   "datei": "15.jpg",
+   "maler": "Turner",
+   "werk": "Die letzte Fahrt der Temeraire (1839)",
+   "quelle": "https://commons.wikimedia.org/wiki/File:The_Fighting_Temeraire,_JMW_Turner,_National_Gallery.jpg",
+   "lizenz": "Public domain",
+   "groesse": "800×594"
+  },
+  "16": {
+   "datei": "16.jpg",
+   "maler": "Schwind",
+   "werk": "Die Hochzeitsreise (1862)",
+   "quelle": "https://commons.wikimedia.org/wiki/File:Moritz-von-schwind-die-hochzeitsreise.jpg",
+   "lizenz": "Public domain",
+   "groesse": "500×627"
+  },
+  "17": {
+   "datei": "17.jpg",
+   "maler": "Friedrich",
+   "werk": "Der Wanderer über dem Nebelmeer (um 1818)",
+   "quelle": "https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Wanderer_above_the_sea_of_fog.jpg",
+   "lizenz": "Public domain",
+   "groesse": "625×800"
+  },
+  "18": {
+   "datei": "18.jpg",
+   "maler": "Runge",
+   "werk": "Die Hülsenbeckschen Kinder (1805)",
+   "quelle": "https://commons.wikimedia.org/wiki/File:Philipp_Otto_Runge_-_Die_H%C3%BClsenbeckschen_Kinder.jpg",
+   "lizenz": "Public domain",
+   "groesse": "800×735"
+  },
+  "19": {
+   "datei": "19.jpg",
+   "maler": "Delacroix",
+   "werk": "Die Freiheit führt das Volk (1830)",
+   "quelle": "https://commons.wikimedia.org/wiki/File:Eug%C3%A8ne_Delacroix_-_La_libert%C3%A9_guidant_le_peuple.jpg",
+   "lizenz": "Public domain",
+   "groesse": "800×633"
+  },
+  "20": {
+   "datei": "20.jpg",
+   "maler": "Monet",
+   "werk": "Impression, soleil levant (1872)",
+   "quelle": "https://commons.wikimedia.org/wiki/File:Monet_-_Impression,_Sunrise.jpg",
+   "lizenz": "Public domain",
+   "groesse": "800×621"
+  },
+  "21": {
+   "datei": "21.jpg",
+   "maler": "Pissarro",
+   "werk": "Boulevard Montmartre, Frühling (1897)",
+   "quelle": "https://commons.wikimedia.org/wiki/File:Camille_Pissarro_-_Boulevard_Montmartre,_Spring_-_Google_Art_Project.jpg",
+   "lizenz": "Public domain",
+   "groesse": "800×638"
+  },
+  "22": {
+   "datei": "22.jpg",
+   "maler": "Sisley",
+   "werk": "Überschwemmung in Port-Marly (1872)",
+   "quelle": "https://commons.wikimedia.org/wiki/File:Alfred_Sisley,_Flood_at_Port-Marly,_1872,_NGA_66436.jpg",
+   "lizenz": "CC0",
+   "groesse": "800×599"
+  },
+  "23": {
+   "datei": "23.jpg",
+   "maler": "Renoir",
+   "werk": "Bal du moulin de la Galette (1876)",
+   "quelle": "https://commons.wikimedia.org/wiki/File:Auguste_Renoir_-_Dance_at_Le_Moulin_de_la_Galette_-_Google_Art_Project.jpg",
+   "lizenz": "Public domain",
+   "groesse": "800×595"
+  },
+  "24": {
+   "datei": "24.jpg",
+   "maler": "Manet",
+   "werk": "Bar in den Folies-Bergère (1882)",
+   "quelle": "https://commons.wikimedia.org/wiki/File:Edouard_Manet,_A_Bar_at_the_Folies-Berg%C3%A8re.jpg",
+   "lizenz": "Public domain",
+   "groesse": "800×598"
+  },
+  "25": {
+   "datei": "25.jpg",
+   "maler": "Redon",
+   "werk": "Der Zyklop (um 1914)",
+   "quelle": "https://commons.wikimedia.org/wiki/File:Odilon_Redon_-_The_Cyclops,_c._1914.jpg",
+   "lizenz": "Public domain",
+   "groesse": "636×800"
+  },
+  "26": {
+   "datei": "26.jpg",
+   "maler": "Hodler",
+   "werk": "Der Holzfäller (1910)",
+   "quelle": "https://commons.wikimedia.org/wiki/File:Ferdinand_Hodler_-_Woodcutter_-_Google_Art_Project.jpg",
+   "lizenz": "Public domain",
+   "groesse": "609×800"
+  },
+  "27": {
+   "datei": "27.jpg",
+   "maler": "Böcklin",
+   "werk": "Die Toteninsel (1883)",
+   "quelle": "https://commons.wikimedia.org/wiki/File:Arnold_B%C3%B6cklin_-_Die_Toteninsel_III_(Alte_Nationalgalerie,_Berlin).jpg",
+   "lizenz": "Public domain",
+   "groesse": "800×426"
+  },
+  "28": {
+   "datei": "28.jpg",
+   "maler": "Ensor",
+   "werk": "Die Intrige (1890)",
+   "quelle": "https://commons.wikimedia.org/wiki/File:James_Ensor_-_The_Intrigue.jpg",
+   "lizenz": "Public domain",
+   "groesse": "800×673"
+  },
+  "29": {
+   "datei": "29.jpg",
+   "maler": "Moreau",
+   "werk": "Die Erscheinung (1876)",
+   "quelle": "https://commons.wikimedia.org/wiki/File:Gustave_Moreau_-_The_Apparition_-_Google_Art_Project.jpg",
+   "lizenz": "Public domain",
+   "groesse": "542×800"
+  },
+  "31": {
+   "datei": "31.jpg",
+   "maler": "Derain",
+   "werk": "Charing Cross Bridge (1906)",
+   "quelle": "https://commons.wikimedia.org/wiki/File:Derain_CharingCrossBridge.png",
+   "lizenz": "Public domain",
+   "groesse": "800×647"
+  },
+  "32": {
+   "datei": "32.jpg",
+   "maler": "Marc",
+   "werk": "Blaues Pferd I (1911)",
+   "quelle": "https://commons.wikimedia.org/wiki/File:Marc,_Franz_-_Blue_Horse_I_-_Google_Art_Project.jpg",
+   "lizenz": "Public domain",
+   "groesse": "600×800"
+  },
+  "33": {
+   "datei": "33.jpg",
+   "maler": "Macke",
+   "werk": "Hutladen (1913)",
+   "quelle": "https://commons.wikimedia.org/wiki/File:August_Macke_-_Hutladen_-_G_13334_-_Lenbachhaus.jpg",
+   "lizenz": "Public domain",
+   "groesse": "647×800"
+  },
+  "34": {
+   "datei": "34.jpg",
+   "maler": "Kirchner",
+   "werk": "Potsdamer Platz (1914)",
+   "quelle": "https://commons.wikimedia.org/wiki/File:Ernst_Ludwig_Kirchner_-_Potsdamer_Platz.jpg",
+   "lizenz": "Public domain",
+   "groesse": "500×670"
+  },
+  "35": {
+   "datei": "35.jpg",
+   "maler": "Van Gogh",
+   "werk": "Sternennacht (1889)",
+   "quelle": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg",
+   "lizenz": "Public domain",
+   "groesse": "800×618"
+  },
+  "36": {
+   "datei": "36.jpg",
+   "maler": "Gauguin",
+   "werk": "Woher kommen wir? Wer sind wir? Wohin gehen wir? (1897)",
+   "quelle": "https://commons.wikimedia.org/wiki/File:Gauguin_-_Where_Do_We_Come_From%3F_What_Are_We%3F_Where_Are_We_Going%3F_(1897-98).jpg",
+   "lizenz": "Public domain",
+   "groesse": "800×294"
+  },
+  "37": {
+   "datei": "37.jpg",
+   "maler": "Kandinsky",
+   "werk": "Komposition VII (1913)",
+   "quelle": "https://commons.wikimedia.org/wiki/File:Vassily_Kandinsky,_1913_-_Composition_7.jpg",
+   "lizenz": "Public domain",
+   "groesse": "800×526"
+  }
+ }
+}
