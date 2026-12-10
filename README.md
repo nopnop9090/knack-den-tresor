@@ -5,6 +5,13 @@
 Remake des Atari-ST-Kunst-Handelsspiels „Knack den Tresor“ von Andreas Langmaack (Public Domain, V1.9)
 für den Browser.
 
+[![Play now](docs/play-now.svg)](https://nopnop9090.github.io/knack-den-tresor/)
+
+Direkt im Browser spielen: **https://nopnop9090.github.io/knack-den-tresor/** (auch auf Tablet und Smartphone,
+installierbar als Web-App).
+
+[![Screenshot: Deckblatt mit Auktionen, Termingeschäften und Kacheln](docs/screenshot.jpg)](https://nopnop9090.github.io/knack-den-tresor/)
+
 - [Plan](docs/PLAN.md)
 - [Was über das Original bekannt ist](docs/original/README.md)
 - [Abweichungen vom Original](docs/DEVIATIONS.md)
