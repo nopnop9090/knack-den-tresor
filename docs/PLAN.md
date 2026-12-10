@@ -130,5 +130,5 @@ Veröffentlichung eine IT-Rechts-Prüfung möglich ist. Die dort gesammelten Fra
 |---|---|
 | 1 Rekonstruktion | Weitgehend fertig: 13 Spezifikationen in `docs/spec/` (alle Systeme und Bildschirme), Spielstandformat vollständig, Zahlentabellen in `data/*.json`, Kernformeln im Emulator geprüft (Börse, Ernte, Transportpreise, Werft, Währungsreform, Kreditzins). Offen: Ballistik des Rebellenspiels, einzelne `[TODO-RE]`-Stellen |
 | 2 Engine | Fertig: alle Regeln in `src/engine/` mit Vitest-Tests, Spielstand speichern und laden, Termingeschäfte samt Auskünften und Gebühren |
-| 3 Oberfläche | Spielbar: alle Bildschirme, Enhanced Mode, Tablet/Smartphone und PWA (`PLAN_MOBIL.md`). Rebellion wie im Original (Aufstellung, Kugelbahnen, Treffer). Offen: Malertexte (DEV-004), gemeinfreies Bilderpaket |
+| 3 Oberfläche | Spielbar: alle Bildschirme, Enhanced Mode, Tablet/Smartphone und PWA (`PLAN_MOBIL.md`). Rebellion wie im Original (Aufstellung, Kugelbahnen, Treffer). Malertexte neu (DEV-004). Offen: gemeinfreies Bilderpaket |
 | 4 Abgleich | Laufend: der Projektinhaber spielt gegen das Original, Abweichungen werden gegen die Disassembly geprüft |

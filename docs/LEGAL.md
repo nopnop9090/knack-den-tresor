@@ -26,7 +26,7 @@ Fragen, damit eine rechtliche Prüfung vor der Veröffentlichung schnell möglic
 | Bildschirmvorlagen (`*.PIC`), Icons, Karten | Langmaack (Karten nach Diercke-Weltatlas 1987 gezeichnet `[UI]`) | Nur als Referenz und optionaler „Original-Modus“ | F1, F3 |
 | Dialog- und Anleitungstexte | Langmaack | Übernahme, sprachlich unverändert | F1 |
 | Geschichtsmeldungen 1960–1979 (ca. 250 Zeilen) | Ausgewählt nach Lehmann, „Die unruhigen 60er“, Hueber `[UI]` | Übernahme | F4 |
-| Malerbiografien (40) | Nach R. Darmstaedter, „Künstler-Lexikon“, Francke 1961 `[UI]` | **Nicht** übernehmen, neu schreiben | F5 |
+| Malerbiografien (40) | Nach R. Darmstaedter, „Künstler-Lexikon“, Francke 1961 `[UI]` | **Nicht** übernommen. Das Remake hat 40 eigene Kurzporträts (`src/ui/malertexte.ts`), nur mit allgemein bekannten Fakten (Lebensdaten, Orte, Werktitel), ohne Anlehnung an Wortlaut oder Aufbau der Lexikontexte | F5 |
 | Wirtschaftsdaten | Nach Diercke Weltwirtschaftsatlas 1983, Fischer Weltalmanach '85, UN Statistical Yearbook 85/86 `[UI]` | Zahlen als Spielwerte übernommen | – |
 | Gemäldeabbildungen | Neu, siehe Abschnitt 3 | Austauschbare Bildpakete | F6, F7 |
 | Zahlentabellen `data/*.json` | Per Skript (`tools/extract/make_data_json.py`) aus dem Datensegment des Originals übernommen (Städte, Fahrzeiten, Waren, Preise, Parameter, Malernamen) | Spielwerte des Remakes | F1, F2 |

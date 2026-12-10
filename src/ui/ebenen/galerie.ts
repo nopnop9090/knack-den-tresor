@@ -8,6 +8,7 @@ import { bildElement } from '../bilder';
 import { h } from '../dom';
 import { frage, jaNein, meldung } from '../dialog';
 import { geld } from '../format';
+import { MALERTEXTE } from '../malertexte';
 import { deckblatt } from './deckblatt';
 
 let epoche = 0;
@@ -61,7 +62,9 @@ export function galerie(app: App): HTMLElement {
       h('div', { class: 'galerie', style: { marginTop: '14px' } }, plaetze.map((x, n) => h('figure', null,
         bildElement(x.platz, x.platz === null),
         h('figcaption', null, h('b', null, `${n + 1}. ${MALER[x.b]}`), x.platz !== null ? h('div', { class: 'blass' }, `Wert ${geld([x.b, x.b + 40].reduce((a, y) => a + (sp.bilder[y]!.stadt === hier ? sp.bilder[y]!.wert : 0), 0))}`) : h('div', { class: 'blass' }, 'nicht hier'),
-          x.platz !== null ? h('button', { class: 'klein', onclick: () => verkaufen(x.b) }, 'Verkaufen') : null)))),
+          h('div', null, x.platz !== null ? h('button', { class: 'klein', onclick: () => verkaufen(x.b) }, 'Verkaufen') : null, ' ',
+            // Information (Original: Lexikontext nach Nummer); Texte neu geschrieben, DEV-004
+            h('button', { class: 'klein', onclick: () => meldung(MALERTEXTE[x.b]!, `${n + 1}. ${MALER[x.b]}`) }, 'Information')))))),
       h('p', { class: 'blass' }, hier === sp0.ausstellungsstadt ? 'Diese Stadt ist die Ausstellungsstadt.' : 'Gezeigt werden nur Bilder, die in dieser Stadt liegen. Verkauf zu 90 % des Wertes.')),
     sp.bilder.some((b) => b.stadt !== KEIN_ORT && b.stadt !== hier) ? h('section', { class: 'papier blass' }, 'Weitere Bilder liegen in anderen Städten (siehe Sammlung).') : null);
 }
