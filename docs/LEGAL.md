@@ -97,6 +97,9 @@ anzeigen. Ob das Einbetten fremd gehosteter Bilder zulässig ist, ist Teil von F
 - **F9** Ist die Analyse des Programms per Disassembly zur Rekonstruktion der Spielregeln zulässig
   (§ 69d/§ 69e UrhG greifen nur eingeschränkt; der Autor hat das Programm als PD mit Weitergabe freigegeben)?
   Das Remake enthält keinen übersetzten oder kopierten Programmcode, nur neu geschriebene Regeln.
+- **F10** Braucht eine öffentliche, nicht-kommerzielle Spielseite (GitHub Pages oder eigener Webspace) ein Impressum
+  bzw. eine Datenschutzerklärung? Das Spiel speichert nur im Browser (localStorage) und lädt nichts von fremden Servern.
+  Dürfen Originaldateien (`original/TRESOR/`) und Emulator-Screenshots in einem öffentlichen Repository liegen?
 
 ## 5. Protokoll
 
